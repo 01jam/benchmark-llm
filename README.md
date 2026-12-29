@@ -109,7 +109,7 @@ Prompt e strumenti sono stati corretti in quattro giri su 11 delle 20 domande, p
 
 ## Limiti
 
-- **I voti in chat li ha dati Claude**, leggendo le risposte e controllando conti, codice e fonti. Sapeva quale modello le aveva scritte. Anche le risposte di riferimento sono di Claude, che conosceva già i criteri di voto.
+- **I voti in chat li hanno dati un operatore umano e Claude, con il modello Opus**, leggendo le risposte e controllando conti, codice e fonti. Claude sapeva quale modello le aveva scritte. Le risposte di riferimento sono di Claude, che conosceva già i criteri di voto.
 - **Le domande in chat sono poche:** contano solo le differenze grandi.
 - **I risultati della chat non si ripetono identici.** La temperatura è 1, nel prompt c'è la data del giorno e le pagine web cambiano.
 - **Il punteggio BFCL non è quello della classifica ufficiale:** usa un campione e solo alcune categorie.
