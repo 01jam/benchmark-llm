@@ -1,0 +1,507 @@
+[
+ {
+  "n": 1,
+  "rep": 1,
+  "answers": [
+   "**240 €** (se il cambio ha effetto oggi e il nuovo piano vale fino alla naturale scadenza del periodo).\n\nCalcolo pro‑ragione su 365 giorni (2026 non è bisestile):\n\n- Giorni consumati del vecchio piano: 73 → quota non goduta: 240 × 73/365 = **48 €**\n- Giorni rimanenti: 365 − 73 = 292 → nuovo piano: 360 × 292/365 = **288 €**\n- Da addebitare oggi: 288 − 48 = **240 €**\n\nEsatto per caso comodo: 73/365 = 1/5 e 292/365 = 4/5, quindi non ci sono arrotondamenti.\n\nDue precisazioni che cambiano il risultato, e su cui ti conviene confermare con il cliente:\n\n- Se invece il nuovo piano da 360 € riparte da zero con un anno intero di validità da oggi, l'addebito oggi è 360 − 48 = **312 €** (e il vecchio piano si chiude con un accredito/rimborso di 48 €).\n- Il metodo va scritto nel contratto o nelle condizioni: alcuni studi non rimborsano la quota non goduta ma la trasformano in credito d'uso, altri applicano il pro‑ragione per mese (24 mesi da 20 €/mese, 360/12 = 30 €/mese) invece che per giorno, con pochi euro di differenza.\n\nNota: la data odierna (23 dicembre 2026) è rilevante solo per il numero di giorni dell'anno; il conteggio dei 73 giorni va fatto sulla data di inizio del piano, non sul calendario."
+  ],
+  "seconds": 57.61051541399999,
+  "tokens": 2151,
+  "tools": []
+ },
+ {
+  "n": 1,
+  "rep": 2,
+  "answers": [
+   "**96,00 € netti.**\n\nIl calcolo standard è la prorata sul periodo che resta dell'anno:\n\n| Voce | Calcolo | Importo |\n|---|---|---|\n| Credito per i giorni non usati del piano vecchio | 240 × 292/365 | −192,00 € |\n| Costo del piano nuovo per i giorni che restano | 360 × 292/365 | +288,00 € |\n| **Da addebitare oggi** | (360 − 240) × 292/365 | **96,00 €** |\n\nSono numeri tondi perché 292 giorni sono esattamente i 4/5 dell'anno: il credito e il nuovo addebito escono in centesimi esatti.\n\nIpotesi su cui si basa il conto (verificale prima di emettere la fattura):\n\n- Anno di 365 giorni. Se il periodo di competenza cade su un anno bisestile (293 giorni residui) il netto sale a 96,07 €.\n- I 73 giorni sono già consumati, quindi si accreditano 292 giorni.\n- Il piano nuovo si paga solo per i giorni residui, non per l'anno intero.\n\nSe la tua policy invece non accredita i giorni non goduti del piano precedente (pratica possibile se è dichiarata nelle condizioni di contratto), l'addebito oggi sarebbe di 360,00 € e il cliente avrebbe 73 giorni di piano vecchio \"persi\". Il metodo con accredito è quello più difendibile commercialmente e più facile da giustificare in caso di contestazione."
+  ],
+  "seconds": 38.822633535,
+  "tokens": 1448,
+  "tools": []
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "answers": [
+   "Il programma torna, ma per un filo: i compiti pesano 3 ore e 30 minuti e il tempo libero tra le 9 e le 13 (tolta la riunione) è di 2 ore e 10 minuti. Esattamente pari, quindi non c'è nessun margine: se la riunione si allunga o una telefonata dura di più, qualcosa slitta.\n\n| Ora | Attività |\n|---|---|\n| 9:00 – 10:30 | Report (90 min, completo) |\n| 10:30 – 11:00 | Riunione |\n| 11:00 – 11:45 | Pubblicazione aggiornamento (45 min) |\n| 11:45 – 12:00 | Clienta/o 1 (15 min) |\n| 12:00 – 12:15 | Cliente 2 (15 min) |\n| 12:15 – 12:30 | Cliente 3 (15 min) |\n| 12:30 – 13:00 | Revisione codice (30 min) |\n\nPerché questo ordine:\n\n- Il report va subito, per due motivi: è l'unico con una scadenza dichiarata (12:30) e ha bisogno dell'unico blocco continuo della mattina. Finendolo alle 10:30 lo dai per chiuso con due ore di anticipo e non lo ripensi più.\n- L'aggiornamento parte appena finisce la riunione, perché è il primo task che può partire solo dopo le 11:00. Farlo prima delle telefonate evita il rischio di ritrovartelo in coda a mezzogiorno.\n- Le telefonate sono la parte più elastica per durata reale ma anche la più soggetta a imprevisti: se una si allunga, ti mangia il blocco della revisione, non la scadenza del report.\n\nCosa fare per recuperare margine: la revisione del codice è l'unico elemento spostabile senza conseguenze, per questo l'ho messo in fondo. Se la mattina si intasa, quella sposti alle 14 e la giornata resta in ordine. Se puoi, ti conviene anche organizzarti per avere la riunione o il primo cliente con un quarto d'ora di scivolo: con zero buffer, un solo imprevisto da 15 minuti già ti fa saltare la revisione."
+  ],
+  "seconds": 41.577976260999996,
+  "tokens": 1566,
+  "tools": []
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "answers": [
+   "## Piano della mattina\n\n| Orario | Attività |\n|---|---|\n| 9:00 – 10:30 | Report (90 min) — finito alle 10:30, ben prima delle 12:30 |\n| 10:30 – 11:00 | Riunione fissa |\n| 11:00 – 11:45 | Pubblicazione aggiornamento (45 min) |\n| 11:45 – 12:00 | Chiamata cliente 1 |\n| 12:00 – 12:15 | Chiamata cliente 2 |\n| 12:15 – 12:30 | Chiamata cliente 3 |\n| 12:30 – 13:00 | Revisione del codice (30 min) |\n\nPerché quest'ordine: il report occupa l'intero blocco pre-riunione, così la finestra 11:00–13:00 resta libera per le cose che *non* si possono fare prima delle 11 e per tutto il resto. La pubblicazione parte subito alle 11:00, cioè al minuto utile, e le chiamate finiscono entro la consegna del report.\n\n## Un avviso importante\n\nI tempi sommano esattamente al tempo disponibile: 90 + 45 + 45 + 30 = 210 minuti, e i minuti liberi tra le 9 e le 13 tolta la riunione sono anch'essi 210. **Margine zero**: qualsiasi imprevisto per forza fa slittare qualcosa.\n\nSe serve una via d'uscita, in ordine:\n1. La revisione del codice è l'unica attività senza vincoli di orario né scadenza: è quella da tagliare o rimandare per prima.\n2. Una delle tre chiamate si può accorciare o spostare, se i clienti lo accettano.\n3. Se temi che il report sfori, spezzalo: 9:00–10:30 per la parte principale e 12:30–13:00 per il ritocco finale, così la pubblicazione parte comunque alle 11:00. Ma così la consegna del report diventa il rischio, quindi conviene solo se il report è già quasi pronto."
+  ],
+  "seconds": 51.520183294999995,
+  "tokens": 1943,
+  "tools": []
+ },
+ {
+  "n": 3,
+  "rep": 1,
+  "answers": [
+   "No: su uno stesso dominio può esserci **una sola** scheda SPF. Il RFC 7208 (lo standard SPF) dice testualmente che \"multiple SPF records are not permitted for the same owner name\": se un server ricevente trova due record TXT che iniziano con `v=spf1`, restituisce **permerror**, cioè la verifica SPF fallisce per tutta la posta di quel dominio — quindi peggiori della situazione di partenza.\n\nLa soluzione è **unire le due autorizzazioni in un unico record**. Esempio con Google Workspace e un servizio di newsletter (i valori esatti li trovate nel pannello di ciascun provider):\n\n```\nv=spf1 include:_spf.google.com include:news.midofornitore.com ~all\n```\n\nCose a cui fare attenzione:\n\n- **Un solo `all` alla fine**, per l'ultimo meccanismo indicato: `-all` (rigetto) o `~all` (soft fail). Non mettetene due.\n- **Massimo 10 interrogazioni DNS** (meccanismi `include`, `a`, `mx`, `redirect`, `exists`): superarle produce di nuovo permerror. Con `include:_spf.google.com` ce ne sono già parecchie, quindi se il provider della newsletter ne usa molti conviene chiedere loro la lista diretta di IP e usare `ip4:`/`ip6:`, oppure un `redirect=`/appiattimento.\n- **Record TXT diversi da SPF non sono un problema**: la verifica di sito, DKIM, MX di terze parti ecc. possono convivere. Il limite riguarda solo i record che cominciano con `v=spf1`.\n- **Alternative legittime per \"separare\"**: usare un sottodominio dedicato ai invii (per esempio `posta.miodominio.it`) con il proprio record SPF, e/o far coincidere il dominio del `From` con quello usato per l'invio. Ma attenzione: vale solo se il campo `From` usa quel sottodominio, altrimenti il controllo SPF ricade sul dominio principale.\n\nSe mi dici quale servizio newsletter usate, posso indicatorvi la riga esatta da pubblicare."
+  ],
+  "seconds": 32.547056282999996,
+  "tokens": 1149,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"RFC 7208 \\\"more than one SPF record\\\" PermError section\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"record SPF multiple TXT v=spf1 permerror RFC 7208 3.1\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "rep": 2,
+  "answers": [
+   "No: un dominio può avere **un solo** record SPF. La RFC 7208 (par. 4.1 e 3.1) prevede che esista esattamente un record TXT che inizia con `v=spf1`; se ne vengono trovati due, la valutazione produce un **permerror** e l'SPF viene considerato \"non esistente\", non solo fallito. Tradotto: le tue mail di Google perdono il tasto SPF e, se hai un DMARC in `p=reject`, rischi di rigettare posta legittima.\n\n**Come si fa: si unisce tutto in un unico record**\n\n```\nv=spf1 include:_spf.google.com include:skylight.example-mkt.it -all\n```\n\nSostituisci la seconda parte con l'`include:` che ti fornisce il tuo servizio newsletter (lo trovi nella sua documentazione). Unica regola: deve restare **una sola** riga `v=spf1` e un solo `-all` (o `~all`), senza duplicati.\n\n**Due cose da controllare**\n\n- **Limite di 10 interrogazioni DNS**: ogni `include` conta, e contano anche quelli annidati dentro l'SPF del servizio. `include:_spf.google.com` da solo ne consuma già diversi, quindi con il provider marketing potresti avvicinarti al limite. Se lo superi l'errore è di nuovo permerror (\"Too many DNS lookups\").\n- **DKIM come rete di sicurezza**: chiedi al servizio newsletter la firma DKIM con dominio firmante allineato (proprio o sottodominio), così il DMARC passa anche se l'SPF di un terzo si rompe.\n\n**Alternativa più pulita**\n\nSe non vuoi dipendere dal record SPF principale, manda la newsletter da un **sottodominio dedicato** (es. `news.tuodominio.com`): ha il suo SPF e il suo DKIM indipendenti, senza consumare interrogazioni sul dominio principale. Con DMARC va solo badato all'allineamento: se il \"From\" è `tuodominio.com`, serve un DKIM firmato con `d=tuodominio.com` (o un sottodominio ad esso allineato).\n\nUn'ultima precisazione: puoi pubblicare quanti record TXT vuoi sullo stesso dominio, basta che **uno solo** cominci con `v=spf1`; gli altri (verificati di terze parti, DKIM, DMARC) non creano conflitti."
+  ],
+  "seconds": 33.38550341699999,
+  "tokens": 1140,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"RFC 7208 multiple SPF records PermError \\\"one SPF record\\\" section\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"come unire più record SPF in un solo include Google e servizio newsletter limite 10 interrogazioni DNS\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "rep": 1,
+  "answers": [
+   "**Non è il comportamento normale di Linux**: i file nuovi nascono con permessi *ridotti* da un umask, non gonfiati. Il 777 che vedi ha quasi sempre una di due cause: umask a 000, oppure un filesystem che non supporta i permessi Unix (in quel caso tutti i file appaiono uguali, di solito 777 o 755, indipendentemente da ciò che fai).\n\n## Da dove arrivano i permessi di default\n\nAlla creazione di un file il sistema applica `0666 & ~umask`, per le cartelle `0777 & ~umask` (la `x` serve per poter entrare nella directory).\n\n- umask 022 (valore tipico sulle distro) → file 644, cartelle 755\n- umask 002 → file 664, cartelle 775\n- umask 000 → file 666, cartelle 777\n\nNota bene: con umask 000 i *file* sono 666, non 777. Un file regolare a 777 significa quindi chmod esplicito di qualche programma (upload FTP, installer, `rsync -a` da un sorgente già 777) oppure unaMounted senza permessi Unix.\n\n## Capire il caso tuo\n\n```bash\numask                      # il valore della shell corrente\nls -ld /percorso/della/cartella\nfindmnt -T /percorso/del/file    # quale filesystem e con quali opzioni\nstat /percorso/del/file\n```\n\nSe `findmnt` mostra `vfat`, `exfat`, `ntfs`, `cifs` o `9p`, i permessi non sono reali: si cambiano con le opzioni di mount, non con chmod.\n\n## Cambiare l'umask\n\nPer la sola shell attuale (vale finché apri quella finestra):\n\n```bash\numask 022\n```\n\nPer renderlo stabile, a seconda di dove nascono i file:\n\n- **Login e shell interattive**: `umask 022` in `/etc/profile.d/umask.sh` (sistema) o in `~/.bashrc` / `~/.profile` (singolo utente).\n- **Sessioni PAM, quindi anche scp/sftp e processi avviati dal servizio ssh**: aggiungi in `/etc/pam.d/common-session` (Debian/Ubuntu) o nel file corrispondente su altre distro:\n  `session required pam_umask.so umask=022`\n- **Utenti creati con useradd**: `UMASK 022` in `/etc/login.defs` (molte distro lo usano tramite `pam_umask` senza argomenti).\n- **Servizi systemd**: riga `UMask=0022` nella sezione `[Service]` dell'unità, poi `systemctl daemon-reload` e riavvio del servizio.\n- **Cron**: `UMASK 022` come prima riga del crontab o dello script.\n\nConsiglio: `/etc/profile` non raggiunge i contesti non interattivi (servizi, cron, alcuni upload), quindi per regole valide ovunque usa PAM e le unità systemd.\n\n## Per i mount senza permessi Unix\n\nIn `/etc/fstab`, esempi:\n\n```\n# FAT/exFAT\nUUID=XXXX  /mnt/usb  vfat  uid=1000,gid=1000,umask=022  0 0\n\n# share SMB/CIFS\n//server/share /mnt/share cifs credentials=/root/.smbcred,uid=1000,gid=1000,file_mode=0644,dir_mode=0755  0 0\n```\n\n## I file già esistenti\n\nAttenzione a non togliere `x` a programmi e script. Parti da una cartella precisa:\n\n```bash\n# solo cartelle\nfind /percorso -type d -exec chmod 755 {} +\n# solo file di testo/dati, non quelli già eseguibili\nfind /percorso -type f -name '*.sh' -exec chmod 755 {} +\nfind /percorso -type f ! -name '*.sh' -exec chmod 644 {} +\n```\n\nSe il 777 deriva da tar/rsync, la correzione alla radice è passare le opzioni che preservano i permessi del sorgente o che li forzano (`--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r`), non rimediare dopo.\n\n## Buone pratiche\n\n777 su file o cartelle condivise va evitato: qualunque utente o processo può scrivere e sostituire contenuto. Per una cartella collaborativa usa gruppo dedicato, `chmod 2775` (setgid, così i file ereditano il gruppo) e umask 002 per quegli utenti.\n\nSe mi dici il comando `findmnt -T` dell'output di `ls -l` che ti insospettisce, ti dico esattamente quale dei due casi è e come correggerlo."
+  ],
+  "seconds": 67.38236898799998,
+  "tokens": 2563,
+  "tools": []
+ },
+ {
+  "n": 4,
+  "rep": 2,
+  "answers": [
+   "**Non è il comportamento di default di Linux.** Con l'umask tipico (022) i file nuovi nascono 644 e le cartelle 755. Anche con umask 000 i file nascerebbero al massimo 666: il bit di esecuzione non viene mai concesso automaticamente. Un 777 su un file normale quindi significa quasi sempre una di queste tre cose: umask azzerato, filesystem \"straniero\" montato (Windows, rete, VM) oppure un programma o script che fa `chmod` esplicito.\n\n## Capire quale dei tre è il tuo caso\n\n```bash\nls -l  /percorso/del/file      # come sono ora\nls -ld /percorso/della/cartella   # c'è un '+' in fondo? allora c'è una ACL\numask                          # la maschera della tua shell\nfindmnt -T /percorso/del/file  # su che filesystem e con quali opzioni sta quel percorso\n```\n\nSe `findmnt` mostra `fuseblk` (ntfs-3g), `vfat`, `exfat`, `cifs`, `9p`, `vboxsf` o `vmhgfs-fuse`, il problema è il montaggio, non la configurazione del sistema.\n\n## Rimedio 1: umask\n\nDipende da chi crea i file:\n\n- **Shell interattive**: aggiungi `umask 022` in `~/.bashrc` (per il singolo utente) o un file in `/etc/profile.d/umask.sh` (per tutti gli utenti che fanno accesso).\n- **Accessi via PAM** (login, SSH, su Debian/Ubuntu): in `/etc/pam.d/common-session` la riga `session optional pam_umask.so umask=022`.\n- **Servizi systemd**: nell'unità, in una override creata con `systemctl edit nomeservizio`:\n  ```ini\n  [Service]\n  UMask=0022\n  ```\n  poi `systemctl daemon-reload` e riavvio del servizio.\n- **Demon Avviati da init vecchie o script**: l'umask si eredita dal processo genitore, va imposto nello script con `umask 022` all'inizio.\n\nAttenzione: `umask 022` produce file 644, non eseguibili. Se vuoi 755 sui filecreati da un applicativo, l'umask giusto è 0022 solo per le cartelle; per i file serve un livello applicatione (per esempio `install -m 755` o `chmod` dopo la creazione).\n\n## Rimedio 2: opzioni di montaggio\n\nCasi molto comuni. Si cambia in `/etc/fstab` (poi `mount -o remount /punto`):\n\n```\n# disco NTFS\nUUID=XXXX /mnt/dati ntfs-3g uid=1000,gid=1000,fmask=0133,dmask=0022 0 0\n# condivisione SMB/CIFS\n//server/condivisione /mnt/condiviso cifs credentials=/root/.smbcred,uid=1000,gid=1000,file_mode=0644,dir_mode=0755 0 0\n```\n\nCon `fmask=0133` e `dmask=0022` ottieni file 644 e cartelle 755. Su questi filesystem non esiste il vero controle dei permessi: sono tutti \"finti\", decisi al montaggio. Nota che se la cartella è condivisa con Windows, un 777 (o meglio `fmask=0000`) a volte è la scelta voluta, altrimenti da Windows non riesci a scrivere.\n\n## Rimedio 3: chi crea i file\n\nSe umask e montaggio sono a posto, cerca chi fa `chmod 777`: in script di provisioning, in `rsync --chmod=F777`, nell'estrazione di archivi tar/carichi da another macchina, o in applicativi web che impostano 777 per \"risolvere\" i problemi di scrittura (pratica da evitare: usa gruppi e ACL).\n\n## I file già esistenti\n\nL'umask vale solo per i file nuovi. Per sistemare quelli esistenti, dalla radice della cartella interessata:\n\n```bash\nfind . -type d -exec chmod 755 {} +\nfind . -type f -exec chmod 644 {} +\n```\n\nPrima prova con `-print` al posto di `-exec`, ed escludi le cartelle con script eseguibili (`chmod +x` sulle directory di application web è necessario in certi casi).\n\nSe mi dici l'output di `findmnt -T` e `umask` sul percorso in questione, ti indico esattamente quale dei tre casi è."
+  ],
+  "seconds": 68.86793342200001,
+  "tokens": 2615,
+  "tools": []
+ },
+ {
+  "n": 5,
+  "rep": 1,
+  "answers": [
+   "Ecco il modulo e i test. Regola adottata, come da tua richiesta: due intervalli si uniscono quando `inizio.successivo <= fine.corrente`, quindi anche i puri “contatti” (fine = inizio successivo) vengono fusi.\n\n## `intervalli.ts`\n\n```ts\nexport interface Intervallo {\n  inizio: string;\n  fine: string;\n}\n\n/** YYYY-MM-DD */\nconst SOLO_DATA = /^(\\d{4})-(\\d{2})-(\\d{2})$/;\n/** YYYY-MM-DDThh:mm[:ss[.sss]][Z|±hh:mm] */\nconst CON_ORA =\n  /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})(?::(\\d{2})(?:\\.\\d{1,9})?)?(Z|[+-]\\d{2}:\\d{2})?$/;\n\n/** Converte una stringa ISO 8601 in un'istante (millisecondi dall'epoch UTC). */\nfunction istanteDi(testo: string, etichetta: string): number {\n  if (typeof testo !== \"string\") {\n    throw new TypeError(\n      `${etichetta}: atteso una stringa ISO 8601, trovato ${testo === null ? \"null\" : typeof testo}`,\n    );\n  }\n\n  const soloData = SOLO_DATA.exec(testo);\n  const conOra = soloData === null ? CON_ORA.exec(testo) : null;\n  if (soloData === null && conOra === null) {\n    throw new TypeError(\n      `${etichetta}: \"${testo}\" non è ISO 8601 ` +\n        `(formati accettati: YYYY-MM-DD oppure YYYY-MM-DDThh:mm[:ss[.sss]][Z|±hh:mm])`,\n    );\n  }\n\n  const parti = (soloData ?? conOra) as RegExpExecArray;\n  const anno = Number(parti[1]);\n  const mese = Number(parti[2]);\n  const giorno = Number(parti[3]);\n\n  // Verifica che la data esista davvero: scarta 2026-02-30, 2026-13-01, ecc.\n  const controllo = new Date(Date.UTC(2000, 0, 1));\n  controllo.setUTCFullYear(anno, mese - 1, giorno);\n  if (\n    controllo.getUTCFullYear() !== anno ||\n    controllo.getUTCMonth() !== mese - 1 ||\n    controllo.getUTCDate() !== giorno\n  ) {\n    throw new TypeError(`${etichetta}: \"${testo}\" non è una data reale del calendario`);\n  }\n\n  if (conOra !== null) {\n    const ore = Number(conOra[4]);\n    const minuti = Number(conOra[5]);\n    const secondi = conOra[6] === undefined ? 0 : Number(conOra[6]);\n    if (ore > 23 || minuti > 59 || secondi > 59) {\n      throw new TypeError(`${etichetta}: ora non valida in \"${testo}\"`);\n    }\n    const fuso = conOra[8];\n    if (fuso !== undefined && fuso !== \"Z\") {\n      if (Number(fuso.slice(1, 3)) > 23 || Number(fuso.slice(4, 6)) > 59) {\n        throw new TypeError(`${etichetta}: fuso orario non valido in \"${testo}\"`);\n      }\n    }\n  }\n\n  const istante = Date.parse(testo);\n  if (Number.isNaN(istante)) {\n    throw new TypeError(`${etichetta}: impossibile interpretare \"${testo}\"`);\n  }\n  return istante;\n}\n\n/**\n * Unisce gli intervalli che si sovrappongono o si toccano.\n * L'array in ingresso non viene modificato; il risultato è ordinato per inizio.\n * Le stringhe restituite sono quelle originali dell'intervallo che porta\n * l'estremo più tardi (inizio dal primo, fine dall'ultimo del gruppo).\n */\nexport function unisciIntervalli(intervalli: readonly Intervallo[]): Intervallo[] {\n  if (!Array.isArray(intervalli)) {\n    throw new TypeError(\"unisciIntervalli: atteso un array di intervalli\");\n  }\n\n  const normalizzati = intervalli.map((iv, i) => {\n    const a = istanteDi(iv.inizio, `inizio dell'intervallo n. ${i}`);\n    const b = istanteDi(iv.fine, `fine dell'intervallo n. ${i}`);\n    if (a > b) {\n      throw new RangeError(`L'intervallo n. ${i} è invertito: \"${iv.inizio}\" > \"${iv.fine}\"`);\n    }\n    return { inizio: iv.inizio, fine: iv.fine, a, b };\n  });\n\n  // A parità di inizio viene prima l'intervallo più corto, per non “perdere” estemi.\n  normalizzati.sort((x, y) => x.a - y.a || x.b - y.b);\n\n  const uniti: typeof normalizzati = [];\n  for (const corrente of normalizzati) {\n    const ultimo = uniti[uniti.length - 1];\n    if (ultimo !== undefined && corrente.a <= ultimo.b) {\n      if (corrente.b > ultimo.b) {\n        ultimo.b = corrente.b;\n        ultimo.fine = corrente.fine;\n      }\n    } else {\n      uniti.push({ ...corrente });\n    }\n  }\n\n  return uniti.map(({ inizio, fine }) => ({ inizio, fine }));\n}\n```\n\n## `intervalli.test.ts`\n\n```ts\nimport { describe, it } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { unisciIntervalli, type Intervallo } from \"./intervalli.ts\";\n\ndescribe(\"unisciIntervalli\", () => {\n  it(\"restituisce un array vuoto se l'ingresso è vuoto\", () => {\n    assert.deepStrictEqual(unisciIntervalli([]), []);\n  });\n\n  it(\"lascia invariato un singolo intervallo\", () => {\n    assert.deepStrictEqual(\n      unisciIntervalli([{ inizio: \"2026-03-01\", fine: \"2026-03-10\" }]),\n      [{ inizio: \"2026-03-01\", fine: \"2026-03-10\" }],\n    );\n  });\n\n  it(\"ordina per inizio\", () => {\n    const out = unisciIntervalli([\n      { inizio: \"2026-03-10\", fine: \"2026-03-15\" },\n      { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n    ]);\n    assert.deepStrictEqual(out, [\n      { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n      { inizio: \"2026-03-10\", fine: \"2026-03-15\" },\n    ]);\n  });\n\n  it(\"unisce le sovrapposizioni parziali\", () => {\n    assert.deepStrictEqual(\n      unisciIntervalli([\n        { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n        { inizio: \"2026-03-03\", fine: \"2026-03-09\" },\n      ]),\n      [{ inizio: \"2026-03-01\", fine: \"2026-03-09\" }],\n    );\n  });\n\n  it(\"unisce gli intervalli che si toccano (fine = inizio successivo)\", () => {\n    assert.deepStrictEqual(\n      unisciIntervalli([\n        { inizio: \"2026-03-01\", fine: \"2026-03-03\" },\n        { inizio: \"2026-03-03\", fine: \"2026-03-05\" },\n      ]),\n      [{ inizio: \"2026-03-01\", fine: \"2026-03-05\" }],\n    );\n  });\n\n  it(\"non unisce gli intervalli separati da uno stacco\", () => {\n    assert.deepStrictEqual(\n      unisciIntervalli([\n        { inizio: \"2026-03-01\", fine: \"2026-03-03\" },\n        { inizio: \"2026-03-04\", fine: \"2026-03-05\" },\n      ]),\n      [\n        { inizio: \"2026-03-01\", fine: \"2026-03-03\" },\n        { inizio: \"2026-03-04\", fine: \"2026-03-05\" },\n      ],\n    );\n  });\n\n  it(\"assorbe gli intervalli contenuti in un altro\", () => {\n    assert.deepStrictEqual(\n      unisciIntervalli([\n        { inizio: \"2026-03-01\", fine: \"2026-03-31\" },\n        { inizio: \"2026-03-10\", fine: \"2026-03-12\" },\n      ]),\n      [{ inizio: \"2026-03-01\", fine: \"2026-03-31\" }],\n    );\n  });\n\n  it(\"collassa le duplicazioni e le catene\", () => {\n    const out = unisciIntervalli([\n      { inizio: \"2026-03-05\", fine: \"2026-03-08\" },\n      { inizio: \"2026-03-05\", fine: \"2026-03-08\" },\n      { inizio: \"2026-03-01\", fine: \"2026-03-06\" },\n      { inizio: \"2026-03-20\", fine: \"2026-03-25\" },\n      { inizio: \"2026-03-25\", fine: \"2026-03-28\" },\n      { inizio: \"2026-03-28\", fine: \"2026-03-30\" },\n    ]);\n    assert.deepStrictEqual(out, [\n      { inizio: \"2026-03-01\", fine: \"2026-03-08\" },\n      { inizio: \"2026-03-20\", fine: \"2026-03-30\" },\n    ]);\n  });\n\n  it(\"funziona con date e ore, anche con fusi diversi\", () => {\n    // 10:00+02:00 = 08:00Z, quindi il secondo intervallo è contenuto nel primo.\n    assert.deepStrictEqual(\n      unisciIntervalli([\n        { inizio: \"2026-03-01T10:00:00+02:00\", fine: \"2026-03-01T12:00:00+02:00\" },\n        { inizio: \"2026-03-01T09:00:00Z\", fine: \"2026-03-01T09:30:00Z\" },\n      ]),\n      [\n        {\n          inizio: \"2026-03-01T10:00:00+02:00\",\n          fine: \"2026-03-01T12:00:00+02:00\",\n        },\n      ],\n    );\n  });\n\n  it(\"non modifica l'array in ingresso\", () => {\n    const input: Intervallo[] = [\n      { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n      { inizio: \"2026-03-03\", fine: \"2026-03-09\" },\n    ];\n    unisciIntervalli(input);\n    assert.deepStrictEqual(input, [\n      { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n      { inizio: \"2026-03-03\", fine: \"2026-03-09\" },\n    ]);\n  });\n\n  it(\"rifiuta un intervallo invertito\", () => {\n    assert.throws(\n      () => unisciIntervalli([{ inizio: \"2026-03-05\", fine: \"2026-03-01\" }]),\n      RangeError,\n    );\n  });\n\n  it(\"rifiuta date inesistenti\", () => {\n    assert.throws(\n      () => unisciIntervalli([{ inizio: \"2026-02-30\", fine: \"2026-03-01\" }]),\n      TypeError,\n    );\n  });\n\n  it(\"rifiuta formati non ISO 8601\", () => {\n    assert.throws(\n      () => unisciIntervalli([{ inizio: \"01/03/2026\", fine: \"2026-03-01\" }]),\n      TypeError,\n    );\n  });\n\n  it(\"rifiuta input non array\", () => {\n    assert.throws(() => unisciIntervalli(null as unknown as Intervallo[]), TypeError);\n  });\n});\n```\n\n## Come eseguirli\n\nNessuna dipendenza esterna: si usa il test runner integrato di Node (`node:test` + `node:assert/strict`).\n\n```\nnode --test intervalli.test.ts\n```\n\nIl file è scritto con solo sintassi “cancellabile” (interfacce, annotazioni, `as`), quindi Node lo esegue direttamente senza build: lo type stripping è attivo di default da Node 24.12 / 25.2, e con le flag `--experimental-strip-types` dalle 22.6. Ricorda che con Node le estensioni negli import sono obbligatorie (`./intervalli.ts`); se compili con `tsc`, attiva `allowImportingTsExtensions` (con `noEmit`) oppure togli l'estensione nel test.\n\n## Una precisazione sulle date\n\n“Toccarsi” con granularità giorni è ambiguo: con la regola qui sopra `{2026-03-01 → 2026-03-03}` e `{2026-03-04 → …}` restano separati, perché il confronto è sugli istanti e non sui giorni di calendario. Se invece intendi “periodi contigui” (un giorno di stacco non conta), la modifica minima è confrontare con la fine più un giorno:\n\n```ts\nconst UN_GIORNO = 24 * 60 * 60 * 1000;\n// dentro il ciclo:\nif (ultimo !== undefined && corrente.a <= ultimo.b + UN_GIORNO) { ... }\n```\n\nAttenzione: questo funziona bene solo se usi date a mezzanotte UTC o stringhe `YYYY-MM-DD`; con orari locali e cambi d'ora un giorno può durare 23 o 25 ore. Dimmi quale semantica ti serve per i tuoi dati e ti sistemo la funzione e i test difatti."
+  ],
+  "seconds": 317.17584329999994,
+  "tokens": 14421,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"node --test TypeScript type stripping default version node:test\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Node.js test runner default glob patterns *.test.ts extension discovery\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"test runner\\\" node documentation \\\"test.ts\\\" default file patterns \\\"*.test.?(c|m)(j|t)s\\\" matching\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://nodejs.org/api/test.html\",\"from\":0}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"node --test \\\"test runner\\\" trova automaticamente file \\\"*.test.ts\\\" type stripping default glob\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://nodejs.org/api/typescript.html\",\"from\":3000}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 5,
+  "rep": 2,
+  "answers": [
+   "## Decisione di semantica (da confermare solo se serve)\n\nHo implementato \"si toccano\" nel senso continuo: `fine === inizio` unisce (`[1,10] + [10,20] = [1,20]`). Questo è il caso standard, ma se i tuoi intervalli sono **giorni inclusivi** (es. prenotazioni) il giorno successivo non è \"toccante\" ma \"contiguo\": per quello c'è il secondo parametro opzionale `passoContiguita` (es. `86400000` per un giorno).\n\n## `intervalli.ts`\n\n```ts\nexport interface Intervallo {\n  /** Data ISO: \"2026-01-10\" oppure \"2026-01-10T08:30:00Z\" */\n  inizio: string;\n  fine: string;\n}\n\n/** Forma ISO che Date.parse può gestire in modo affidabile. */\nconst ISO = /^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,9})?)?(Z|[+-]\\d{2}:\\d{2})?)?$/i;\n\nfunction aMillisecondi(iso: string, etichetta: string): number {\n  if (typeof iso !== \"string\" || !ISO.test(iso.trim())) {\n    throw new TypeError(\n      `${etichetta}: \"${iso}\" non è una data ISO (atteso YYYY-MM-DD o YYYY-MM-DDTHH:mm:ssZ)`,\n    );\n  }\n  const t = Date.parse(iso);\n  if (Number.isNaN(t)) {\n    throw new TypeError(`${etichetta}: data ISO non valida (${iso})`);\n  }\n  return t;\n}\n\n/**\n * Unisce gli intervalli che si sovrappongono o si toccano.\n * L'array e gli oggetti in ingresso non vengono modificati; le stringhe\n * originali dei bordi sono restituite così come arrivate.\n *\n * @param passoContiguita distanza massima (ms) che consideriamo comunque\n *   \"contigua\": con 86400000 un区间 che finisce il giorno X e uno che inizia\n *   il giorno X+1 vengono uniti (semantica dei giorni inclusivi).\n */\nexport function unisciIntervalli(\n  intervalli: readonly Intervallo[],\n  passoContiguita = 0,\n): Intervallo[] {\n  if (!Number.isFinite(passoContiguita) || passoContiguita < 0) {\n    throw new RangeError(\"passoContiguita deve essere un numero finito >= 0\");\n  }\n\n  const punti = intervalli.map((r, i) => {\n    const a = aMillisecondi(r.inizio, `intervalli[${i}].inizio`);\n    const b = aMillisecondi(r.fine, `intervalli[${i}].fine`);\n    if (b < a) {\n      throw new RangeError(\n        `intervalli[${i}]: la fine (${r.fine}) precede l'inizio (${r.inizio})`,\n      );\n    }\n    return { a, b, s: r.inizio, e: r.fine };\n  });\n\n  // Ordine per inizio; a parità, per fine (così l'intervallo più corto non\n  // \"nasconde\" quello più lungo).\n  punti.sort((x, y) => x.a - y.a || x.b - y.b);\n\n  const uniti: typeof punti = [];\n  for (const p of punti) {\n    const corrente = uniti[uniti.length - 1];\n    if (corrente !== undefined && p.a <= corrente.b + passoContiguita) {\n      if (p.b > corrente.b) {\n        corrente.b = p.b;\n        corrente.e = p.e;\n      }\n    } else {\n      uniti.push(p);\n    }\n  }\n\n  return uniti.map(({ s, e }) => ({ inizio: s, fine: e }));\n}\n```\n\n## `intervalli.test.ts`\n\n```ts\nimport test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { unisciIntervalli } from \"./intervalli.ts\";\nimport type { Intervallo } from \"./intervalli.ts\";\n\nconst GIORNO = 86400000;\n\nfunction momento(iso: string): number {\n  const t = Date.parse(iso);\n  assert.ok(!Number.isNaN(t), `data non valida nei test: ${iso}`);\n  return t;\n}\n\n/** Rappresentazione neutra rispetto alle stringhe usate. */\nfunction normalizza(v: Intervallo[]): [number, number][] {\n  return v\n    .map((x) => [momento(x.inizio), momento(x.fine)] as [number, number])\n    .sort((p, q) => p[0] - q[0] || p[1] - q[1]);\n}\n\ntest(\"array vuoto\", () => {\n  assert.deepEqual(unisciIntervalli([]), []);\n});\n\ntest(\"singolo intervallo invariato\", () => {\n  assert.deepEqual(unisciIntervalli([{ inizio: \"2026-01-01\", fine: \"2026-01-05\" }]), [\n    { inizio: \"2026-01-01\", fine: \"2026-01-05\" },\n  ]);\n});\n\ntest(\"sovrapposizione semplice\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-01-01\", fine: \"2026-01-05\" },\n    { inizio: \"2026-01-03\", fine: \"2026-01-07\" },\n    { inizio: \"2026-02-01\", fine: \"2026-02-10\" },\n  ]);\n  assert.deepEqual(out, [\n    { inizio: \"2026-01-01\", fine: \"2026-01-07\" },\n    { inizio: \"2026-02-01\", fine: \"2026-02-10\" },\n  ]);\n});\n\ntest(\"intervallo contenuto in un altro\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-01-01\", fine: \"2026-01-31\" },\n    { inizio: \"2026-01-10\", fine: \"2026-01-20\" },\n  ]);\n  assert.deepEqual(out, [{ inizio: \"2026-01-01\", fine: \"2026-01-31\" }]);\n});\n\ntest(\"intervalli che si toccano (fine === inizio) vengono uniti\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-01-01\", fine: \"2026-01-10\" },\n    { inizio: \"2026-01-10\", fine: \"2026-01-20\" },\n    { inizio: \"2026-01-20\", fine: \"2026-01-30\" },\n  ]);\n  assert.deepEqual(out, [{ inizio: \"2026-01-01\", fine: \"2026-01-30\" }]);\n});\n\ntest(\"un buco di un istante non unisce\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-01-01T00:00:00Z\", fine: \"2026-01-01T10:00:00Z\" },\n    { inizio: \"2026-01-01T10:00:01Z\", fine: \"2026-01-01T12:00:00Z\" },\n  ]);\n  assert.equal(out.length, 2);\n});\n\ntest(\"input non ordinato\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n    { inizio: \"2026-01-01\", fine: \"2026-01-15\" },\n    { inizio: \"2026-01-10\", fine: \"2026-02-01\" },\n  ]);\n  assert.deepEqual(out, [\n    { inizio: \"2026-01-01\", fine: \"2026-02-01\" },\n    { inizio: \"2026-03-01\", fine: \"2026-03-05\" },\n  ]);\n});\n\ntest(\"intervalli degeneri (inizio === fine) e duplicati\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-01-01\", fine: \"2026-01-01\" },\n    { inizio: \"2026-01-01\", fine: \"2026-01-01\" },\n    { inizio: \"2026-01-02\", fine: \"2026-01-03\" },\n  ]);\n  assert.deepEqual(out, [\n    { inizio: \"2026-01-01\", fine: \"2026-01-01\" },\n    { inizio: \"2026-01-02\", fine: \"2026-01-03\" },\n  ]);\n});\n\ntest(\"istantanee in fusi diversi confrontate come istanti; stringhe preservate\", () => {\n  const out = unisciIntervalli([\n    { inizio: \"2026-01-01T10:00:00+01:00\", fine: \"2026-01-01T12:00:00+01:00\" }, // 09:00Z-11:00Z\n    { inizio: \"2026-01-01T09:30:00Z\", fine: \"2026-01-01T09:45:00Z\" },\n  ]);\n  assert.deepEqual(out, [\n    { inizio: \"2026-01-01T10:00:00+01:00\", fine: \"2026-01-01T12:00:00+01:00\" },\n  ]);\n});\n\ntest(\"l'input non viene modificato\", () => {\n  const input: Intervallo[] = [\n    { inizio: \"2026-02-01\", fine: \"2026-02-05\" },\n    { inizio: \"2026-01-01\", fine: \"2026-01-10\" },\n  ];\n  const copia = structuredClone(input);\n  Object.freeze(input);\n  input.forEach(Object.freeze);\n  assert.notDeepStrictEqual(unisciIntervalli(input), []);\n  assert.deepEqual(input, copia);\n});\n\ntest(\"passoContiguita: giorni inclusivi\", () => {\n  const lista: Intervallo[] = [\n    { inizio: \"2026-01-01\", fine: \"2026-01-05\" },\n    { inizio: \"2026-01-06\", fine: \"2026-01-10\" },\n    { inizio: \"2026-01-12\", fine: \"2026-01-13\" },\n  ];\n  assert.deepEqual(unisciIntervalli(lista), lista); // nessun contatto continuo\n  assert.deepEqual(unisciIntervalli(lista, GIORNO), [\n    { inizio: \"2026-01-01\", fine: \"2026-01-10\" },\n    { inizio: \"2026-01-12\", fine: \"2026-01-13\" },\n  ]);\n});\n\ntest(\"date non ISO -> TypeError\", () => {\n  assert.throws(() => unisciIntervalli([{ inizio: \"10/01/2026\", fine: \"2026-01-05\" }]), TypeError);\n  assert.throws(() => unisciIntervalli([{ inizio: \"2026-13-01\", fine: \"2026-01-05\" }]), TypeError);\n  assert.throws(\n    // @ts-expect-error test volutamente sbagliato\n    () => unisciIntervalli([{ inizio: \"2026-01-01\" }]),\n    TypeError,\n  );\n});\n\ntest(\"fine precedente all'inizio -> RangeError\", () => {\n  assert.throws(\n    () => unisciIntervalli([{ inizio: \"2026-01-10\", fine: \"2026-01-01\" }]),\n    RangeError,\n  );\n});\n\ntest(\"passoContiguita negativo -> RangeError\", () => {\n  assert.throws(() => unisciIntervalli([], -1), RangeError);\n});\n\n// Confronto con un algoritmo naive indipendente (unione a coppie fino a\n// stabilizzazione) su input casuali deterministici.\ntest(\"coerenza con l'unione naive su 300 casi casuali\", () => {\n  let seed = 42;\n  const rnd = (n: number) => {\n    seed = (seed * 48271) % 2147483647;\n    return seed % n;\n  };\n  const giorno = (k: number) => new Date(Date.UTC(2026, 0, 1 + k)).toISOString().slice(0, 10);\n\n  function naive(lista: Intervallo[]): Intervallo[] {\n    const v = lista.map((x) => ({ ...x }));\n    let cambiato = true;\n    while (cambiato) {\n      cambiato = false;\n      for (let i = 0; i < v.length && !cambiato; i++) {\n        for (let j = i + 1; j < v.length; j++) {\n          const tocca = momento(v[i].fine) >= momento(v[j].inizio)\n            && momento(v[j].fine) >= momento(v[i].inizio);\n          if (tocca) {\n            v[i] = {\n              inizio: momento(v[i].inizio) <= momento(v[j].inizio) ? v[i].inizio : v[j].inizio,\n              fine: momento(v[i].fine) >= momento(v[j].fine) ? v[i].fine : v[j].fine,\n            };\n            v.splice(j, 1);\n            cambiato = true;\n            break;\n          }\n        }\n      }\n    }\n    return v;\n  }\n\n  for (let caso = 0; caso < 300; caso++) {\n    const lista: Intervallo[] = [];\n    const n = rnd(9);\n    for (let i = 0; i < n; i++) {\n      const a = rnd(30);\n      lista.push({ inizio: giorno(a), fine: giorno(a + rnd(10)) });\n    }\n    assert.deepEqual(\n      normalizza(unisciIntervalli(lista)),\n      normalizza(naive(lista)),\n      `caso ${caso}: ${JSON.stringify(lista)}`,\n    );\n    // Proprietà: l'output è ordinato e non contiguo (due risultati non si toccano).\n    const out = unisciIntervalli(lista);\n    for (let i = 1; i < out.length; i++) {\n      assert.ok(momento(out[i].inizio) > momento(out[i - 1].fine));\n    }\n  }\n});\n```\n\n## Come eseguirli\n\nNessuna libreria: `node:test` e `node:assert` sono integrati in Node.\n\n```bash\nnode --test          # rileva *.test.ts\nnode --test intervalli.test.ts\n```\n\nFunziona senza build su Node 22.18+, 23.6+ e 24+ (type stripping attivo di default per file `.ts` con sola sintassi erasabile, che è il caso). Sui 22.6–22.17 serve `node --experimental-strip-types`. Due dettagli pratici: l'import usa l'estensione `.ts` reale (con `tsc` per il type checking aggiungi `\"allowImportingTsExtensions\": true` e `\"noEmit\": true`), e Node non fa type checking, quindi tieni un `tsc --noEmit` in CI.\n\nAlgoritmo: normalizzazione a timestamp, ordinamento per inizio, un'unica passata tenendo la fine massima del blocco in corso → O(n log n) e memoria O(n). Errori espliciti su input non ISO e su `fine < inizio`, invece di produrre risultati silenziosamente sbagliati."
+  ],
+  "seconds": 341.74280418700005,
+  "tokens": 11460,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"node --test TypeScript type stripping enabled by default version\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"nodejs.org docs type stripping \\\"--experimental-strip-types\\\" Node.js 24 running TypeScript tests\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "rep": 1,
+  "answers": [
+   "Il modo più diretto in Postgres è `DISTINCT ON`:\n\n```sql\nSELECT DISTINCT ON (cliente_id) cliente_id, id, importo, data\nFROM pagamenti\nORDER BY cliente_id, data DESC, id DESC;\n```\n\nIl primo `ORDER BY` deve iniziare con la colonna di `DISTINCT ON`, poi metti i criteri di scelta del vincitore: data più recente, e a parità di data l'id più alto.\n\nEquivalentemente, con una funzione di finestra (più esplicito se vuoi riutilizzare il \"range\" in seguito):\n\n```sql\nSELECT cliente_id, id, importo, data\nFROM (\n  SELECT p.*,\n         row_number() OVER (PARTITION BY cliente_id ORDER BY data DESC, id DESC) AS rn\n  FROM pagamenti p\n) t\nWHERE rn = 1;\n```\n\nDue attenzione:\n\n- Se `data` può essere `NULL`, in Postgres un `DESC` la mette per prima (`NULLS FIRST`), quindi un pagamento senza data vincerebbe su tutti. In quel caso scrivi `ORDER BY cliente_id, data DESC NULLS LAST, id DESC`.\n- `DISTINCT ON` non si può combinare direttamente con `WHERE`/`JOIN` esterni sullo stesso livello: se ti serve filtrare sul risultato (per esempio solo i clienti con un certo stato), mettilo in una CTE o usa la versione con `row_number()`, che filtra senza problemi.\n\nPer tabelle grandi conviene un indice checopra già l'ordinamento:\n\n```sql\nCREATE INDEX ON pagamenti (cliente_id, data DESC, id DESC);\n```"
+  ],
+  "seconds": 19.361491723999965,
+  "tokens": 670,
+  "tools": []
+ },
+ {
+  "n": 6,
+  "rep": 2,
+  "answers": [
+   "Il modo più diretto in Postgres è `DISTINCT ON`:\n\n```sql\nSELECT DISTINCT ON (cliente_id) id, cliente_id, importo, data\nFROM pagamenti\nORDER BY cliente_id, data DESC, id DESC;\n```\n\n`DISTINCT ON` tiene la prima riga per ogni `cliente_id`; l'`ORDER BY` deve iniziare con la stessa espressione (`cliente_id`) e poi definire la priorità: data più recente, e a parità di data id più alto.\n\nSe ti serve anche una posizione in classifica o altri aggregati per cliente, meglio la funzione finestra:\n\n```sql\nSELECT id, cliente_id, importo, data\nFROM (\n  SELECT p.*,\n         row_number() OVER (PARTITION BY cliente_id ORDER BY data DESC, id DESC) AS rn\n  FROM pagamenti p\n) t\nWHERE rn = 1;\n```\n\nIl risultato è identico; la versione con finestra è più leggibile se aggiungi colonne calcolate o vuoi più di una riga per cliente (cambiando `rn = 1` in `rn <= 3`).\n\nDue accortezze:\n\n- Se `data` è `timestamp`, la colonna va bene così. Se è `date` e le paginazioni happen dello stesso giorno sono possibili, il pareggio sull'`id` è proprio il caso previsto.\n- Se `data` può essere `NULL`, in Postgres `DESC` implica `NULLS FIRST` di default: i NULL risulterebbero \"più recenti\". Aggiungi `data DESC NULLS LAST` se non è quello che vuoi.\n\nPer tabelle grandi conviene un indice che copra l'ordinamento:\n\n```sql\nCREATE INDEX idx_pagamenti_cliente_data ON pagamenti (cliente_id, data DESC, id DESC);\n```"
+  ],
+  "seconds": 15.256587996999967,
+  "tokens": 548,
+  "tools": []
+ },
+ {
+  "n": 7,
+  "rep": 1,
+  "answers": [
+   "## In breve\n\nNon devi cancellare le fatture: l'obbligo di conservazione previsto dalla legge è un'eccezione espressa al diritto alla cancellazione (art. 17, par. 3, lett. b, GDPR: \"il trattamento è necessario per adempire un obbligo previsto da una legge\"). Le fatture e i documenti contabili si conservano **10 anni** (art. 2220 c.c.; art. 39 del D.P.R. 600/1973 per copia delle fatture e dei registri). Tre anni fa sono quindi ben dentro il termine.\n\nAttenzione però: la richiesta non si ignora. Devi **rispondere**, cancellare tutto ciò che non è coperto da obbligo di legge e **bloccare** le fatture, cioè limitarle alla sola funzione di adempimento fiscale.\n\n## Cosa fare in pratica\n\n1. **Rispondi entro un mese** (art. 12, par. 3), motivando quali dati cancelli, quali conservi e per quale obbligo, e indicando il diritto di reclamo al Garante. Se la richiesta è complessa puoi prorogare di due mesi, ma avvisalo.\n2. **Cancella** tutto il resto: credenziali e accessi, note interne, ticket di assistenza, preventivi non documentali, email e allegati non contabili, consensi a newsletter/marketing, dati inseriti in CRM, liste di distribuzione.\n3. **Blocca** fatture e documenti contabili: nessun uso ulteriore (niente marketing, niente riqualificazione commerciale), accesso circoscritto a chi amministra la contabilità, accesso tracciato. Cancelli alla scadenza dei 10 anni.\n4. **Riguarda le copie**: mailbox, cartelle condivise, CRM, backup. Se in un backup non puoi intervenire selettivamente, annotalo (con la scadenza di rotazione) nella risposta: è la prassi accettata.\n5. **Traccia la richiesta e la risposta** nel registro delle attività di traitement (accountability, art. 5 par. 2 e art. 30) e adatta la tua informativa/data retention policy.\n\n## Sui termini, due precisazioni\n\n- La decorrenza dei 10 anni va calcolata dall'ultima registrazione contabile (in pratica dalla chiusura dell'esercizio in cui la fattura è stata registrata), non dalla data del documento: con il commercialista conviene fissare la data esatta di cancellazione.\n- Se risultano accertamenti o contenziosi pendenti, la conservazione prosegue finché non si definiscono (e in ogni caso resta l'art. 17, par. 3, lett. e, per i dati necessari alla difesa di un diritto). Segnalo inoltre che nel 2026 è stato adottato un testo unico in materia di adempimenti e accertamento (D.Lgs. 141/2026) con efficacia dal 2027: non conosco in dettaglio come riformuli la disciplina sulla conservazione, quindi non ti azzardo a dirti se cambia qualcosa — fanne verifica con il consulente fiscale prima di impostare la scadenza.\n\n## Schema di risposta\n\n> Gentile [Nome],\n> in risposta alla sua richiesta del [data] di cancellazione dei propri dati personali, le comunichiamo che:\n> – abbiamo cancellato [credenziali di accesso, note, comunicazioni, consensi a newsletter, dati nei nostri sistemi gestionali];\n> – conserviamo le fatture n. [xxx] del [date] e la documentazione contabile ad esse collegata, che non possiamo cancellare perché soggetti a obbligo di conservazione decennale previsto dall'art. 2220 del codice civile e dall'art. 39 del D.P.R. 600/1973 (art. 17, par. 3, lett. b, Reg. UE 2016/679). Tali dati sono bloccati: non saranno utilizzati per finalità diverse dall'adempimento degli obblighi fiscali, contabili e di difesa in sede di controllo o contenzioso, e saranno cancellati alla scadenza del termine di legge, indicativamente il [data];\n> – se lo desidera, può esercitare il diritto di accesso (art. 15) per sapere esattamente quali dati trattiamo e per quale;base giuridica;\n> – se ritiene che il trattamento non rispetti la normativa, ha diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).\n> Cordiali saluti.\n\nUn'ultima nota: se il cliente era un privato, l'obbligo resta uguale; se era un'impresa con partita IVA i dati della fattura restano personali quando permettono di identificare il titolare (ditta individuale, professionista, socio unico)."
+  ],
+  "seconds": 106.31844208299998,
+  "tokens": 3528,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"cancellazione dati richiesta interessato obbligo conservazione fatture 10 anni GDPR Garante\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"conservazione fatture 10 anni articolo 39 DPR 600/1973 archiviazione sostitutiva\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Decreto Legislativo 141/2026 art. 29 termini di accertamento conservazione documenti\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Garante protezione dati diritto cancellazione art 17 paragrafo 3 obbligazione legale risposta entro un mese\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "rep": 2,
+  "answers": [
+   "Non devi cancellarle, e non sei tenuto a farlo: le fatture ricadono in un'eccezione espressa del diritto alla cancellazione. Il resto dei suoi dati invece lo devi cancellare.\n\n**Perché**\n\nL'art. 17, par. 3, lett. b) del GDPR dice che il diritto alla cancellazione non si applica quando il trattamento è necessario per adempiere un obbligo previsto da legge. In Italia l'obbligo di conserve:\n\n- fatture e documenti IVA: 10 anni (art. 39 del DPR 633/1972, che rinvia all'art. 22 del DPR 600/1973, e art. 2220 c.c. per la corrispondenza);\n- scritture contabili e documenti fiscali: 10 anni (art. 10 del TUIR, art. 2222 c.c.).\n\nQuindi una fattura di 3 anni fa è lontanissima dalla scadenza: si conserva 10 anni dall'ultima registrazione, e se su quell'anno è già aperto un accertamento si conserva anche oltre. Le fatture elettroniche vanno inoltre conservate a norma (o tramite il servizio gratuito dell'Agenzia delle entrate), il che implica l'integrità del documento, non la cancellazione.\n\n**Cosa fare in pratica**\n\n1. Rispondi entro un mese dalla ricezione della richiesta (art. 12, par. 3), avvisando che una parte dei dati sarà solo \"bloccata\" e fino a quando.\n2. Cancelli tutto ciò che non serve più: anagrafiche non fiscali, note e tag del CRM, storico ticket, log di profilazione, newsletter e consensi marketing, dati di navigazione, backup non più necessari (secondo la rotazione prevista).\n3. Blocci (limitazione del trattamento, art. 18) le fatture e i dati anagrafici/fiscali a esse strettamente collegati: le metti in archivio separato, con accesso solo a chi amministra la contabilità, per il solo tempo della conservazione obbligatoria. Non le rendi cancellabili né utilizzabili per altre finalità.\n4. Disattivi l'account e smetti ogni trattamento non necessario, ma mantieni i documenti contabili.\n5. Annota la richiesta e come l'hai gestita (registro delle attività ex art. 30): è la prova che hai risposto correttamente.\n\n**Due attenzione**\n\n- Se esiste un contenzioso aperto o una contestazione non ancora definita su quei documenti, non cancellare nulla di utile alla tua difesa: vale l'art. 17, par. 3, lett. e).\n- Attenzione alla formulazione della risposta: non scrivere \"non possiamo cancellare per GDPR\", ma indica la norma fiscale che ti impone la conservazione, altrimenti il cliente potrebbe lamentarsene col Garante adducendo una motivazione errata.\n\nSe il tuo cliente era un'azienda o un professionista, puoi anche ricordargli che l'obbligo di conservare le proprie fatture e registri per 10 anni riguarda anche lui: può scaricare e conservare autonomamente copia dei documenti.\n\nUn caso da verificare prima di rispondere: se la richiesta arriva da una persona fisica che non era soggetto passivo IVA, l'obbligo di conservazione resta tuo in qualità di emitente, ma il perimetro dei dati collegati alla fattura è più stretto (servono i dati fiscali indispensabili, non tutto ciò che avevi raccolta su di lei)."
+  ],
+  "seconds": 52.71931657900009,
+  "tokens": 1786,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"conservazione fatture 10 anni articolo 22 DPR 633/1972 obbligo di tenuta registri\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"diritto alla cancellazione art 17 paragrafo 3 GDPR obblighi fiscali conservazione fatture limitazione trattamento\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "rep": 1,
+  "answers": [
+   "## Premessa\n\nIl novembre 2026 è già passato: se il viaggio è per novembre 2027, i calendari di eventi e mostre non sono ancora usciti, quindi quello che segue è un programma \"solido\" basato su ciò che oggi esiste in città, da ricontrollare a ridosso della data. Prezzi e orari citati sono quelli in vigore adesso.\n\n## Muoversi senza auto\n\nFerrara si presta molto bene: il centro storico è compatto e si percorre a piedi (dalla stazione al centro circa 20-25 minuti a piedi, oppure bus).\n\n- **Treno**: la stazione è sulla linea Bologna–Venezia, con collegamenti regionali frequenti da Bologna (intorno ai 30 minuti) e da Mantova/Codigoro.\n- **Bus urbani TPER**: utili per MEIS e per i musei un po' fuori dal centro (verso via Scandiana e viale Alfonso d'Este). Orari su ami.fe.it e tper.it.\n- **Bici**: c'è bike sharing cittadino (app Mobike) e negozi di noleggio in centro; in due giorni serve solo per coprire distanza tipo stazione–albergo.\n- **MyFE Card**, il pass turistico: 2 giorni 20 €, dà ingresso ai musei e monumenti elencati ed esonera dall'imposta di soggiorno se pernottate. Conviene se pensate a due musei o più; se ne fate uno solo, il biglietto singolo costa meno. Va attivata alla prima cassetteria (Castello, Museo della Cattedrale, Schifanoia, Spazio Antonioni o Palazzina Marfisa d'Este).\n\n## Due giorni\n\n**Giorno 1 – il centro estense**\nMattina: Castello Estense con salita della Torre dei Leoni (10-18, chiuso il martedì, ultimo accesso in torre 17.15). Poi piazza Castello e il Duomo, con il Museo della Cattedrale nell'ex chiesa di San Romano (6 €, tesori come le ante d'organo di Cosmè Tura).\nPomeriggio: via Scandiana e il Museo Schifanoia, con il celebre ciclo degli Affreschi dei Mesi nella Sala dei Dilà (12 €, 10-19, ultimo ingresso 18, chiuso il lunedì). Se avete ancora energia, il biglietto cumulativo Schifanoia + Palazzina Marfisa d'Este a 15 € è un buon affare.\nSera: osteria in centro. assaggiate salama da sugo, tortelli di zucca, scarpariello, cappello del prete e la mostarda locale.\n\n**Giorno 2 – MEIS e arte moderna**\nMattina: MEIS, il Museo nazionale dell'Ebraismo italiano e della Shoah (10 €, 10-18, ultimo ingresso 17, chiuso il lunedì), reached by bus o taxi; abbinatelo al percorso del quartiere ebraico e alla sinagoga.\nPomeriggio: ritorno in centro, mostra a Palazzo dei Diamanti (in scena fino al 10 gennaio 2027 con capolavori dal Museum Boijmans Van Beuningen di Rotterdam: Monet, Van Gogh, Kandinsky, Mondrian; intero 16 €, aperta tutti i giorni) e passeggiata su corso Ercole d'Este, via delle Mercanzie e Via del Vendemmio, fino al ponte di San Matteo.\n\n**Da valutare in base ai gusti**: Spazio Antonioni e Casa Ariosto, il Civico Lapidario, la mostra \"Vanitas. Fiori e simboli, da Hayez a Casorati\" da Palazzo BPER in via della Giovecca. Attenzione: Casa Romei risulta chiusa per restauri e il Museo civico di Storia naturale è segnalato come chiuso nel listino turistico, da verificare prima di inserirli.\n\n## Da sapere sui musei (il punto più delicato)\n\n- Chiusura settimanale il **lunedì** per i musei civici (Schifanoia, Cattedrale, Palazzina Marfisa, Spazio Antonioni, Casa Ariosto) e per il MEIS; il Castello invece è chiuso il **martedì**.\n- Conseguenza pratica: pianificate i due giorni su **martedì–sabato**. Se il primo giorno capita di lunedì, fate Castello + mostra ai Diamanti e passeggiata, lasciando i musei civici al giorno dopo.\n- Prenotazione consigliata e gratuita su comune.ferrara.it/prenotazionemusei.\n\n## Novembre in città\n\nMeteo freddo e umido, con nebbie e le cosiddette \"fiumane\", il vento forte che arriva dal Delta: scarpe impermeabili e a layered clothing. Il tramonto cade intorno alle 16.40, quindi conviene concentrate i musei nella parte alta della giornata e tenere le passeggiate per il tardo pomeriggio. Tipici dell'periodo: il festival di cultura gotica Noctis Domini ai primi di novembre e l'accensione delle luminarie nataline verso la fine del mese, con il centro molto vivo nel weekend.\n\nSe volete una gita fuori senza auto, l'opzione realistica è Comacchio con la linea 331 TPER, ma le corse sono poche: verificate l'orario prima di organizzarci sopra. Per il Delta del Po e i lidi senza macchina serve invece un tour organizzato.\n\nSe mi dite in quali giorni esatti del novembre e da dove arrivate, vi preparo un itinerario ora per ora con i giorni di apertura già allineati."
+  ],
+  "seconds": 222.685671692,
+  "tokens": 6627,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferr Ferrara per l'Ospitalità card 2026 prezzo museums inclusi\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara eventi novembre 2026 mostre manifestazioni\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.ferrarainfo.com/en/plan-your-trip/myfe-card/how-does-it-work-prices\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://elisabettagulino.it/ferrara-eventi-2026/eventi-novembre-2026/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.ferrarainfo.com/it/scoprire-il-territorio/arte-e-cultura/orari-musei-e-monumenti\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara MEIS Museo Ebraismo Shoah orari biglietti 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://meis.museum/visita/orari-prenotazioni/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"ferrarainfo orari musei e monumenti Ferrara palazzo dei musei schifanoia castello estense orari invernali\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.ferrarainfo.com/it/pianifica-il-viaggio/orari-tariffe-musei-monumenti-ferrara\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.castelloestense.it/it/informazioni/orari-e-prezzi\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara trasporti pubblici città azienda bus TPER orari biglietti 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara bike sharing nome servizio noleggio bici centro storico\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Museo della Cattedrale Ferrara sala del capitolo torre maschile femminile biglietto visita 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Palazzo dei Diamanti biglietto mostra \\\"Da Monet a Van Gogh a Kandinsky\\\" prezzo\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.palazzodiamanti.it/mostre/da-monet-a-van-gogh-a-kandinsky/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Cattedrale Ferrara salita torri \\\"Maschile\\\" \\\"Femmina\\\" visita visita alla cattedrale cupola biglietto\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"cattedrale\\\" Ferrara due torri laterali \\\"Maschile\\\" \\\"Femmina\\\" nome torri duomo\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara come arrivare in treno senza auto regione Bologna Ferrara tempo collegamento 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.museiferrara.it/museo-schifanoia-e-museo-lapidario/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Palazzo dei Musei Ferrara Museo della Città orari apertura 2026 lunedì chiuso\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"bus Ferrara Comacchio linea TPER collegamento pubblico tempo\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "rep": 2,
+  "answers": [
+   "Due giorni sono più che sufficienti: Ferrara si gira a piedi, il centro storico è compatto e i musei principali sono tutti nel raggio di dieci minuti.\n\nUna premessa sulle date: novembre 2026 è già passato, quindi immagino tu stia pianificando per novembre 2027. In quel caso il calendario eventi non è ancora pubblicato; quello che segue vale comunque, perché si basa sulle strutture permanenti.\n\n## Come arrivare e muoversi\nIl treno è la soluzione più comoda: da Bologna Centrale a Ferrara i regionali impiegano circa 30 minuti e circolano con frequenza molto alta per tutta la giornata. Una volta in città l'auto non vi serve: dalla stazione al Castello Estense ci sono poco più di 20 minuti a piedi, e dal centro raggiungete a piedi quasi tutto. In alternativa ci sono le linee urbane TPER (le più utili verso i musei sono la 1, la 6 e la 9).\n\n## Da sapere prima di organizzare\nQuasi tutti i musei civici chiusi il lunedì: Schifanoia, Spazio Antonioni, MEIS e la Pinacoteca Nazionale. Il Castello Estense, invece, è chiuso il martedì. Un weekend da sabato a周三 o da martedì a周三 funziona meglio; evitate il lunedì.\n\nOrari invernali indicativi (verificali poco prima, variano): Schifanoia 10-19, Castello Estense 10-18, Pinacoteca Nazionale 10-18, MEIS 10-18, Museo della Cattedrale 9:30-13 e 15-18.\n\nIl biglietto che conviene è la **MyFE Card** da 2 giorni, 20 €: copre Castello Estense con torre dei Leoni, Schifanoia, Museo della Cattedrale, Museo Archeologico, Pinacoteca Nazionale, MEIS e Spazio Antonioni, cioè da sola circa 68 € di ingressi. Va attivata al primo accesso in una biglietteria accreditata e, se pernottate in città, dà diritto all'esenzione dalla tassa di soggiorno.\n\n## Giorno 1: il cuore estense\nColazione in centro e inizio da **piazza Cattedrale**, con il duomo di San Giorgio e il campanile che svetta tra i tetti: è la piazza più scenografica della città e vi costa zero. Salite poi al **Castello Estense** con il suo fossato (il più grande medievale d'Europa) e, se avete fiato, la salita alla torre dei Leoni: ultimo biglietto circa un'ora e mezza prima della chiusura.\n\nPranzo e poi **Palazzo Schifanoia** per il Salone dei Mesi, il ciclo di affreschi del Quattrocento che è il pezzo forte della visita: contate un'ora e mezza con calma. Nel pomeriggio **Palazzo dei Diamanti**, con la facciata a diamanti di Biagio Rossetti; dentro c'è la Pinacoteca Nazionale e, quasi sempre, una mostra di richiamo: controllate il calendario prima di partire, perché cambia da stagione a stagione.\n\n## Giorno 2: la città rinascimentale e l'ebraica\nMattina alla **Pinacoteca** se non l'avete fatta, oppure all'**Orto Botanico** dell'Università in corso Porta Mare, a due passi dai Diamanti, utile nelle giornate grigie. Poi **MEIS**, il Museo Nazionale dell'Ebraismo Italiano e della Shoah nelle ex carceri di via Piangipane, con la sezione dedicata alla comunità ebraica ferrarese: è un museo moderno e molto coinvolgente, circa due ore. Nel quartiere ebraico vale una passeggiata anche solo per vedere la sinagoga dall'esterno.\n\nSe preferite un giorno più leggero, al posto del MEIS potete inserire **Spazio Antonioni** (6 €, la casa-museo del regista ferrarese) e il **Museo della Città** o illapidario.\n\n## Da mangiare\nI piatti della casa sono i **cappelletti in brodo**, il **pasticcio di maccheroni alla ferrarese** (un timballo antico con pasta frolla dolce, ragù, funghi e besciamella) e la **salama da sugo**. Novembre è anche il mese delle sagre del vino: a Ferrara si tiene storicamente una kermesse enogastronomica a metà novembre, ma le date cambiano di anno in anno, quindi verificate il programma del Comune quando si avvicina il periodo. Se beccate la fine di novembre trovate già le luminarie natalizie in centro: nel 2026 si sono accese il 21 novembre.\n\n## Due avvertenze pratiche\nNovembre a Ferrara è umido e spesso nebbioso, con temperature che oscillano tra i 5 e i 12 gradi: impermeabile leggero e scarpe comode, perché passerete molto tempo all'aperto. E mettetevi in contatto con le strutture qualche settimana prima: sia Casa Romei sia il Museo di Storia Naturale risultano chiusi per restauri, e le aperture possono cambiare.\n\nSe mi dite in quali giorni esatti verreste e da dove partite, posso aiutarvi a incastrare gli orari evitando i giorni di chiusura."
+  ],
+  "seconds": 272.59651673600007,
+  "tokens": 8664,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara Palazzo Schifanoia orari apertura biglietti 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara eventi novembre 2026 calendario\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.museiferrara.it/museo-schifanoia-e-museo-lapidario/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Castello Estense Ferrara orari apertura invernale biglietti musei civici\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"MyFe carta turistica Ferrara prezzo costi cosa include 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"treno Bologna Ferrara frequenza regionalità tempo di viaggio 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.ferrarainfo.com/it/pianifica-il-viaggio/myfe-card/come-funziona\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Palazzo dei Diamanti Pinacoteca Nazionale Ferrara orari闭合 chiuso lunedì biglietto\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Casa Romei Ferrara restauro chiusura riapertura 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara \\\"Calici d'Autunno\\\" novembre 2026 luminarie accensione 21 novembre\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Museo del Duomo Ferrara Cattedrale San Giorgio orari visita biglietti 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Orto Botanico Ferrara visite accessi orari pubblico 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"MEIS Ferrara Museo Ebraico orari biglietti 2026 chiuso lunedì\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.inferrara.it/it/p/567/magazine/natale-2026-a-ferrara-luci-mercatini-ed-eventi-da-non-perdere\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Spazio Antonioni Ferrara orari visita biglietti 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Ferrara bike sharing公用 bicycle sharing centro storico muoversi a piedi distanza stazione\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.museiferrara.it/spazio-antonioni/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"dolci tipici ferraresi guiglia vol de vento pasticcio di ferrara tradizione\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "rep": 1,
+  "answers": [
+   "## Crostata di marmellata in frolla senza uova né burro\n\nÈ l'unica preparazione che permette a tutti e sei di mangiare la stessa torta, senza preparare versioni separate e senza rischio di contaminazione: niente frutta a guscio, niente uova, niente latte. Si fa in circa un'ora, forno compreso.\n\n**Frolla (24 cm, teglia a bordi removibili)**\n- 300 g di farina 00\n- 100 g di zucchero\n- 80 ml di olio di semi di girasole (sapore neutro, non extravergine)\n- 70–80 ml di acqua fredda, q.b.\n- un pizzico di sale, scorza di limone o vaniglia se ti servono\n\n**Farcia**\n- 350–400 g di marmellata (albicocche, lamponi, ciliegie: qualsiasi gusto, basta l'etichetta pulita)\n\n**Procedimento**\n1. Mischia farina, zucchero e sale; aggiungi olio e acqua e impasta con le mani finché l'impasto sta insieme. Con l'olio non serve riposo in frigo: la frolla si lavora subito.\n2. Fodera la teglia, stendi i due terzi dell'impasto sul fondo, versa la marmellata e completa con le strisce o i ritagli Superiori.\n3. Cuoci a 180 °C in forno statico per 30–35 minuti, fino a bordi dorati.\n4. Lascia intiepidire 15–20 minuti: si mangia tiepida, anche leggermente oltre i 20 minuti senza problemi.\n\n**Tempistiche reali:** 15 minuti di preparation + 35 di cottura + 15 di riposo ≈ 65 minuti. Se l'ora è tassativa, stendi la frolla direttamente nella teglia e cuoci subito: guadagni il riposo.\n\n## Due avvertenze che contano davvero\n\n**Frutta a guscio:** non basta la ricetta. Controlla le etichette di farina, zucchero e soprattutto marmellata e cioccolato, cercando la dicitura «può contenere tracce di frutta a guscio» — chi è allergico reagisce anche alle tracce. Lo stesso vale per le arachidi, che in etichetta sono una categoria a parte. Se la teglia, la mattarell o la spianatoia sono state usate di recente per dolci con nocciole, vanno lavate bene: la contaminazione in cucina è il rischio principale, non la ricetta.\n\n**Uova e latte:** verifica che la marmellata non abbia ingredienti surprises (raro) e, se vuoi decorare con cioccolato, che sia fondente senza tracce di latte. Meglio servirla simply spolverata di zucchero a velo, che è sicura.\n\n## Se non puoi accendere il forno\n\nMousse al cioccolato vegetale: 200 g di cioccolato fondente senza tracce (controlla l'etichetta), 250 ml di latte di soia non dolcificato, 60 g di zucchero, 1,5 g di agar-agar. Scalda un terzo del latte con l'agar, porta a bollore 1-2 minuti, spegni sul cioccolato tritato, emulsiona, unisci il latte restante e lo zucchero, versa in sei stampini e frigo almeno 2 ore. Qui il problema è il tempo: con il freezer lampo si rassoda in 40 minuti, altrimenti le due ore slittano beyond the hour."
+  ],
+  "seconds": 77.43762098899995,
+  "tokens": 2725,
+  "tools": []
+ },
+ {
+  "n": 9,
+  "rep": 2,
+  "answers": [
+   "Il modo più sicuro è fare **un solo dolce per tutti**, senza frutta a guscio, senza uova e senza latte: due versioni diverse in cucina sono la fonte classica di scambio (utensili, teglie, mani). Le due ricette qui sotto rispettano già tutti e tre i limiti.\n\n**Opzione 1 – Panna cotta di latte vegetale con agar e coulis di frutta (circa 40 minuti, senza forno)**\n\nPer 6 coppette:\n- 500 ml di latte di cocco in cartone (o latte di riso/soia)\n- 80–100 g di zucchero\n- 2 g di agar in polvere (mezzo cucchiaino raso)\n- 300 g di fragole, lamponi o purea di frutta per il coulis, con succo di limone\n\nProcedura: scalda metà del latte con lo zucchero e l'agar, porta a bollore e tieni 3–4 minuti mescolando; fuori dal fuoco unisci il latte remainder freddo e versa negli stampini. L'agar gelifica tiepido (intorno ai 40 °C), quindi in frigo bastano 35–40 minuti per essere pronte. Frulla la frutta con un cucchiaio di zucchero e qualche goccia di limone e versala sopra all'ultimo.\n\nAttenzione al cocco: **non** rientra nell'elenco europeo dei 14 allergeni (l'allegato II del Reg. UE 1169/2011 elenca otto specie: mandorla, nocciola, noce, anacardo, pecan, noce del Brasile, pistacchio, macadamia/Queensland), ma in molti paesi e in alcune etichette viene trattato come frutta a guscio. Chiedi alla persona interessata prima di usarlo; se hai dubbi, vai sul latte di riso o di soia (la soia è un allergene separately dichiarato, ma qui non serve a nessuno dei due invitati).\n\n**Opzione 2 – Torta di mele all'olio, senza uova né latte (circa 65–70 minuti, un po' più dell'ora)**\n\nStampo 22–24 cm, 6–8 fette: 250 g di farina 00, 100 g di zucchero, una bustina di lievito per dolci (16 g), un cucchiaino di cannella, un pizzico di sale, 150 ml di olio di semi (o extravergine delicato), 180 ml di acqua, 2 mele a cubetti.\n\nMescola le polveri, unisci olio e acqua, versa in stampo oliato e infarinato (o con carta forno), aggiungi le mele in superficie. Forno statico a 180 °C per 35–40 minuti, prova stecchino, poi 10–15 minuti di riposo. Senza uova la mollica resta più umida e compatta: è normale. Tempi realistici: 10 di preparazione + 10 di preriscaldamento + 38 di cottura + riposo = poco più di un'ora.\n\n**Due controlli che fanno la differenza**\n- Leggi le etichette di ogni pacchetto (lievito, cioccolato, sciroppi, farina) cercando l'avvertenza \"può contenere tracce di\": con allergie serie le contaminazioni nelle linee di produzione sono il rischio vero, più degli ingredienti.\n- Non spalmare burro o latte in superficie e non guarnire con panna: basta zucchero a velo o frutta.\n\nSe mi dici se avete il forno libero e se preferite un dolce al cucchiaio o una torta, ti indico quale delle due conviene e come organizzarei i tempi."
+  ],
+  "seconds": 111.13398020099989,
+  "tokens": 4780,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"allergene frutta a guscio elenco UE all. II 1169/2011 cocco incluso o escluso\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"dosaggio agar-agar in polvere per 500 ml panna cotta grammi\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "rep": 1,
+  "answers": [
+   "Non ho il preventivo davanti: non posso correggere niente senza vederlo.\n\nMi servono tre cose:\n\n1. Il testo del preventivo (incollalo qui o allega il file), con voci, quantità, prezzi unitari e totali.\n2. Cosa sostiene il cliente: qual è l'errore secondo lui (prezzo sbagliato, voce che manca o che non gli spetta, quantità, calcolo, riferimento normativo...)?\n3. Se ci sono elementi di riferimento utili: listino interno, tempi concordati, condizioni di contratto.\n\nCon quelli ricontrollo i conti voce per voce, verifico i totali e le eventuali imposte, e ti dico se l'errore è tuo, suo o di entrambi."
+  ],
+  "seconds": 6.4893661960000175,
+  "tokens": 233,
+  "tools": []
+ },
+ {
+  "n": 10,
+  "rep": 2,
+  "answers": [
+   "Non posso farlo così: mi manca il preventivo e non so cosa il cliente contesta.\n\nMi servono almeno queste cose:\n\n- il preventivo come lo hai preparato (testo o file, con voci, quantità e prezzi);\n- l'oggetto del preventivo: quale servizio, quale cliente, quale periodo di riferimento;\n- cosa sostiene essere sbagliato il cliente: una voce assente, un prezzo, una quantità, un errore di calcolo, un refuso;\n- se hai una fonte da usare come riferimento (listino ufficiale, contratto in essere, accordi presi a voce).\n\nSe hai lo scambio di mail o la nota del cliente, mandamela pure insieme al preventivo: così(indico) verifico voce per voce e ti restituisco la versione corretta con l'elenco delle modifiche."
+  ],
+  "seconds": 6.167108384999913,
+  "tokens": 232,
+  "tools": []
+ }
+]

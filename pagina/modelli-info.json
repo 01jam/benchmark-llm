@@ -1,0 +1,116 @@
+{
+ "GLM-4.5-Air-Q4_K_M": {
+  "arch": "glm4moe",
+  "moe": true,
+  "totalParams": 106852251264,
+  "storedParams": 110468824832,
+  "activeParams": 13424129664,
+  "lookupParams": 0,
+  "fileBytes": 72975748384,
+  "contextLength": 131072,
+  "experts": 128,
+  "expertsUsed": 8
+ },
+ "Llama-3.3-70B-Instruct-Q4_K_M": {
+  "arch": "llama",
+  "moe": false,
+  "totalParams": 70553706560,
+  "storedParams": 70553706560,
+  "activeParams": 70553706560,
+  "lookupParams": 0,
+  "fileBytes": 42520398816,
+  "contextLength": 131072
+ },
+ "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL": {
+  "arch": "nemochonk",
+  "moe": true,
+  "totalParams": 95192439439,
+  "storedParams": 95192439439,
+  "activeParams": 6759733903,
+  "lookupParams": 0,
+  "fileBytes": 53382844864,
+  "contextLength": 1048576,
+  "experts": 512,
+  "expertsUsed": 10
+ },
+ "Qwen3-235B-A22B-Instruct-2507-UD-Q2_K_XL": {
+  "arch": "qwen3moe",
+  "moe": true,
+  "totalParams": 235093634560,
+  "storedParams": 235093634560,
+  "activeParams": 22190763520,
+  "lookupParams": 0,
+  "fileBytes": 88767695488,
+  "contextLength": 262144,
+  "experts": 128,
+  "expertsUsed": 8
+ },
+ "Qwen3-32B-Q4_K_M": {
+  "arch": "qwen3",
+  "moe": false,
+  "totalParams": 32762123264,
+  "storedParams": 32762123264,
+  "activeParams": 32762123264,
+  "lookupParams": 0,
+  "fileBytes": 19762149024,
+  "contextLength": 40960
+ },
+ "Qwen3-8B-Q4_K_M": {
+  "arch": "qwen3",
+  "moe": false,
+  "totalParams": 8190735360,
+  "storedParams": 8190735360,
+  "activeParams": 8190735360,
+  "lookupParams": 0,
+  "fileBytes": 5027783488,
+  "contextLength": 40960
+ },
+ "Qwen3.8-Flash-Next-UD-IQ4_XS": {
+  "arch": "qwen4exp",
+  "moe": true,
+  "totalParams": 125743653760,
+  "storedParams": 176943899520,
+  "activeParams": 7306994560,
+  "lookupParams": 51200245760,
+  "fileBytes": 93672359738,
+  "contextLength": 262144,
+  "experts": 512,
+  "expertsUsed": 10
+ },
+ "Qwen4-35B-A3B-UD-Q4_K_M": {
+  "arch": "qwen4exp",
+  "moe": true,
+  "totalParams": 35037607040,
+  "storedParams": 56376690560,
+  "activeParams": 3831985280,
+  "lookupParams": 20480458752,
+  "fileBytes": 35184587040,
+  "contextLength": 1048576,
+  "experts": 256,
+  "expertsUsed": 8
+ },
+ "gpt-oss-120b-MXFP4": {
+  "arch": "gpt-oss",
+  "moe": true,
+  "totalParams": 116829156672,
+  "storedParams": 116829156672,
+  "activeParams": 5711982912,
+  "lookupParams": 0,
+  "fileBytes": 63387346208,
+  "contextLength": 131072,
+  "experts": 128,
+  "expertsUsed": 4
+ },
+ "gpt-oss-20b-MXFP4": {
+  "arch": "gpt-oss",
+  "moe": true,
+  "totalParams": 20914757184,
+  "storedParams": 20914757184,
+  "activeParams": 4187440704,
+  "lookupParams": 0,
+  "fileBytes": 12109566624,
+  "contextLength": 131072,
+  "experts": 32,
+  "expertsUsed": 4
+ }
+}

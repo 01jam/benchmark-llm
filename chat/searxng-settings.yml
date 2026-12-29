@@ -1,0 +1,12 @@
+# Impostazioni di SearXNG usate per le prove: solo in locale, con le risposte in JSON.
+use_default_settings: true
+general:
+  instance_name: ricerca
+search:
+  formats: [html, json]
+  default_lang: it
+server:
+  bind_address: 127.0.0.1
+  port: 8888
+  limiter: false
+  secret_key: "cambiami"   # un testo casuale, per esempio: openssl rand -hex 32

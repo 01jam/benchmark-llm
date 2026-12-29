@@ -1,0 +1,387 @@
+{
+ "model": "Qwen4-35B-A3B con prompt e web",
+ "items": [
+  {
+   "n": 3,
+   "hash": "ec918f18b31a",
+   "answers": [
+    "**Oggetto: Manutenzione dei siti domenica 17 gennaio, notte**\n\nGentile Cliente,\n\ndomenica 17 gennaio 2027, tra le 2:00 e le 4:00 del mattino, effettueremo un intervento di manutenzione sui nostri server.\n\nCosa significa in pratica:\n\n- **Siti web:** in quelle ore qualcuno potrebbe non aprirsi per qualche minuto. Se succede, basta ricaricare la pagina dopo qualche istante: il servizio riprende da solo.\n- **Posta elettronica:** non viene toccata in alcun modo. Potete inviare e ricevere messaggi normalmente.\n\nNon dovete fare nulla e non è richiesta la vostra presenza.\n\nSe al termine dell'intervento un sito risultasse ancora non raggiungibile, scrivetece pure a [indirizzo email di assistenza] o chiamate [numero]: verifichiamo subito.\n\nCi scusiamo per il disagio.\n\n[Nome studio] – [data]\n\n---\n\nVersione breve, per messaggio o avviso sul sito:\n\n> Domenica 17 gennaio dalle 2:00 alle 4:00 effettueremo una manutenzione. Alcuni siti potrebbero non aprirsi per qualche minuto; la posta elettronica continuerà a funzionare regolarmente. Non è necessaria alcuna azione da parte vostra.\n\nDue accortezze pratiche:\n\n- Se i clienti sono sparsi in più fusi orari, aggiungete il riferimento all'ora (es. \"ora italiana\") o l'orario locale di ciascuno.\n- Convenite l'invio con qualche giorno di anticipo, così l'avviso non arriva proprio durante la notte dell'intervento."
+   ],
+   "seconds": 104.498004942,
+   "tokens": 2476,
+   "web": []
+  },
+  {
+   "n": 6,
+   "hash": "86820659b58e",
+   "answers": [
+    "Perché il nome del dominio principale (l'apice, la \"zona\") deve per forza contenere altri record oltre al CNAME, e il CNAME non può convivere con nessun altro record.\n\n**Il motivo tecnico**\n\nUn CNAME significa \"questo nome è un sinonimo di un altro: vai a cercare lì\". Per questo la specificazione lo rende incompatibile con qualsiasi altro dato: RFC 1034 (sezione 3.6.2) dice che se è presente un CNAME in un nodo non ci deve essere altro, e RFC 2181 (10.1) lo tratta come errore di nominazione. Il problema practically è che sull'apice devono per forza esserci:\n\n- il record **SOA**, che identifica la zona e ne definisce parametri di serializzazione, cache negativa, refresh;\n- i record **NS**, che dichiarano i server autoritativi e sono quelli su cui si appoggia la delega del registro.\n\nSe accettassi un CNAME sull'apice, il resolver dovrebbe ignorare SOA e NS (o il contrario), e la zona smetterebbe di funzionare. Ecco perché il divieto non è una mania dei provider ma una conseguenza della semantica.\n\nNota che il divieto riguarda solo l'apice: `www.example.com`, `ftp.example.com`, `app.example.com` come CNAME funzionano normalmente ed è l'uso corretto.\n\n**Cosa usare al suo posto**\n\n1. **Record A o AAAA** che puntano a un indirizzo IP. È la soluzione standard: funziona ovunque, senza dipendenze dal provider. Svantaggio: se il server cambia IP devi aggiornare il record (o usare un DNS dinamico).\n\n2. **ALIAS / ANAME / CNAME flattening**: è la soluzione pratica più comoda se il destino è un servizio con IP dinamici (load balancer, hosting PaaS, CDN). Il server DNS autoritativo risolve lui il nome target e restituisce direttamente gli indirizzi A/AAAA, così l'apice contiene record di tipo \"normale\" e il divieto non scatta. Attenzione: è una funzione specifica del provider, non c'è nell'autority BIND standard. Esempi: *Record alias* su Route 53, *CNAME flattening* su Cloudflare, *ALIAS* su DNSimple o su molti DNS italiani. Verifica sempre i limiti del tuo provider: di solito il target deve risolvere in indirizzi A diretti e non può essere un host fuori dal loro perimetro di risoluzione.\n\n3. **Redirect HTTP**: metti un A/AAAA sull'apice (verso il tuo server o un servizio di redirect) e fai una 301/308 verso `www`. Il CNAME lo metti sul `www`. È utile come schema di indirizzo, ma non ti toglie il bisogno dell'记录 A sull'apice.\n\nIn pratica: se hai un IP fisso usa A/AAAA; se il servizio a valle cambia indirizzo, controlla se il tuo DNS supporta ALIAS o CNAME flattening."
+   ],
+   "seconds": 48.221711062000004,
+   "tokens": 1183,
+   "web": []
+  },
+  {
+   "n": 7,
+   "hash": "949cf450d056",
+   "answers": [
+    "**In breve: sono due canali alternativi di recapito, non due dati da fornire insieme.** Dicono allo Sistema di Interscambio dove consegnare il file XML.\n\n- **Codice destinatario**: codice alfanumerico di 6 o 7 caratteri (6 per la Pubblica Amministrazione, cioè il codice univoco ufficio IPA; 7 per imprese e professionisti). Di solito non è un codice \"del cliente\" in senso proprio, ma il codice del suo gestionale/intermediario (es. Fatture in Cloud, Aruba, Zucchetti), vale per tutti i loro clienti.\n- **PEC**: recapito tramite casella di posta certificata. Nelle specifiche tecniche il campo `PECDestinatario` può essere valorizzato **solo se** il codice destinatario è `0000000`, e solo per destinatari non Pubblica Amministrazione. Con un codice vero inserito, la PEC viene ignorata.\n\nUn terzo elemento conta più di entrambi: se il cliente ha registrato sul portale Fatture e Corrispettivi il suo \"indirizzo telematico di default\", **questo prevale** su quello che mettete in fattura. Ma attenzione: dovete comunque indicare un codice formalmente valido, altrimenti la fattura viene scartata a monte (codici tipo 00311 codice inesistente, 00312 codice non attivo) e va ritrasmessa entro 5 giorni con stesso numero e data.\n\n**Se il cliente italiano non vi dà né codice né PEC**\n\nPrima una precisazione: il cliente non ha alcun obbligo di comunicarvi il codice destinatario. Ai fini suoi basta poco, perché la fattura comunque gli arriva. Il problema è solo vostro, perché come emittente dovete compilare un campo obbligatorio.\n\nQuindi, nel concreto:\n\n1. **Cliente con partita IVA (B2B).** Provate a recuperarlo:网站/dati di fatturazione, firma delle email amministrative, il commercialista, oppure chiedete il QR code che l'Agenzia mette a disposizione (\"Generazione QR Code partita Iva\"): contiene partita IVA, dati anagrafici e indirizzo telematico registrato.\n2. **Se non ottenete il codice: `0000000` + la sua PEC** nel campo dedicato. La PEC la potete trovare anche nell'indice pubblico INI-PEC, ma vi consiglio di farvela confermare dal cliente: lo SdI non verifica se quella casella è davvero quella che lui controlla per le fatture.\n3. **Se non avete nemmeno la PEC: solo `0000000`.** La fattura viene consegnata nel cassetto fiscale del cliente (o al suo indirizzo telematico registrato, se ce l'ha) ed è pienamente valida. Aggiungete una copia in PDF come cortesia commerciale: non è un adempimento che sostituisce il documento fiscale, ma evita contestazioni.\n4. **Cliente privato senza partita IVA:** stessa cosa, `0000000` e codice fiscale del cliente, che in questo caso è obbligatorio.\n\nCosa **non** fare: inventare o \"riutilizzare\" un codice trovato online per un altro cliente. O la fattura viene scartata, o viene consegnata al gestionale sbagliato e resti senza ricevute pulite."
+   ],
+   "seconds": 321.392911641,
+   "tokens": 6784,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"codice destinatario e PEC fattura elettronica differenza specifiche tecniche SdI\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"recupero codice destinatario cliente partita IVA verifica codice destinatario Agenzia delle Entrate\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.fatturah.it/blog/codice-destinatario-pec\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"codice destinatario\\\" 0000000 PECDestinatario specifiche tecniche \\\"1.9\\\" regole validazione cassetto fiscale\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Agenzia entrate servizio gratuito ricerca codice destinatario partita IVA consulta SdI\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/i-servizi-dell-agenzia-fe\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"PECDestinatario\\\" obbligo \\\"0000000\\\" codice destinatario privati regole compilazione\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"specifiche tecniche fattura elettronica \\\"CodiceDestinatario\\\" \\\"0000000\\\" campo PEC \\\"solo se\\\" regole di compilazione destinatario\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"fattura elettronica privato senza codice destinatario 0000000 copia di cortesia obbligatoria 2026 cassetto fiscale\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"copia di cortesia\\\" fattura elettronica non obbligatoria dal 2021 cassetto fiscale cliente privato agenzia entrate FAQ\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"specifiche tecniche fattura elettronica versione 1.9 2026 aggiornamenti obbligatorietà\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.informazionefiscale.it/fattura-elettronica-2026-novita-specifiche-tecniche\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "hash": "5b0ad0d91f16",
+   "answers": [
+    "Sui numeri puri è una patta: 60 € + 3 h × 50 € = 210 €, esattamente quanto costa il gestito. Quindi la decisione non la prende l'aritmetica, la prendono i rischi e i dettagli che il calcolo non vede.\n\nDove il calcolo è falsato\n\n- **Le 3 ore sono una media o il caso \"normale\"?** Se includono solo manutenzione e aggiornamenti, ma non backup verificati, test di ripristino, incidenti e reperibilità, il costo reale è più alto. Un solo restore fallito o un incidente notturno fa saltare il pareggio.\n- **I 50 €/h sono un costo reale o un valore nozionale?** Se quello è il tempo che potrai fatturare ad altri, allora 150 €/mese sono un costo vero. Se è una stima teorica del tuo tempo, il costo in contanti resta 60 € e il gestito ti costa 150 €/mese in più — la differenza la paghi per liberare capacità e dormire sereno.\n- **Cosa include il gestito da 210 €?** Verifica che copra la dimensione reale (40 GB, più i log e i backup), la ritenzione dei backup, il monitoraggio con allerta, gli aggiornamenti maggiori di versione, il supporto al ripristino e un SLA. Spesso sopra quella cifra ci sono costi una tantum di migrazione e scatti per storage/archivio backup.\n- **I costi crescono in modo diverso.** Il tempo che dedichi a Postgres cresce più rápido della crescita dei dati e resta tuo anche se il server resta fermo; il canone del gestito tende a crescere a scaglioni e a share.\n\nCosa farei\n\nSe non hai un ripristino **testato** almeno una volta, o se sei l'unico a poterlo fare, passa al gestito: il pareggio sui numeri è già a tuo favore e il rischio lo scarichi altrove. Se invece hai backup testati, monitoraggio attivo e ti trovi bene, resta in casa e tieni i 210 € — ma metti nero su bianco cosa farai quando non sei disponibile.\n\nTerza via, spesso la migliore: chiedi al fornitore un preventivo su misura. Con 40 GB potresti stare sotto i 210 €, oppure négociare la migrazione gratis; in quel caso il gestito vince senza discussioni.",
+    "Con 10 volte i dati il confronto si sbilancia quasi certamente verso il gestito, per tre motivi diversi, e per uno dei quali la matematica da sola non basta.\n\n**1. Il pareggio si sposta.** La formula resta: conviene il gestito se `ore × 50 + costi_tuoi > prezzo_gestito`. Con il tuo server a 60 € e il gestito a 210 €, il punto di pareggio è 3 ore al mese. A 40 GB le stimavi circa 3 ore: sei esattamente sul filo. A 400 GB è molto improbabile che resti 3 ore — il lavoro di manutenzione non cresce in proporzione lineare ma con una soglia: autovacuum da tarare, bloat degli indici, riorganizzazioni delle tabelle, finestre di backup più lunghe. Bastano 5-6 ore al mese per portare il totale in casa a 310-360 €.\n\n**2. Cambia il tempo di ripristino, e questo è il punto che pesa di più.** Un restore di 400 GB dipende dalla larghezza di banda del supporto: a 100 MB/s sono circa 68 minuti di sola scrittura, a 50 MB/s quasi 2 ore e 20, e non hai ancora caricato i dati né verificato l'integrità. A 40 GB un restore era un intervento rutinario; a 400 GB diventa un evento di若干 ore con un RTO reale. È lì che si paga l'errore, e il gestito quel rischio se lo prende in carico lui.\n\n**3. I backup smettono di essere un dettaglio.** Con 400 GB, la ritenzione (copie piene più archivio WAL per il point-in-time) occupa spesso più dello stesso database. Se il tuo canone da 60 € è legato a uno storage fisso, potresti scoprire che il server non basta più e che serve un disco più capiente o più veloce: un costo che oggi hai a zero e che a 400 GB è reale.\n\n**Cosa farei, in pratica**\n\nNon riutilizzare il preventivo da 210 €: quella cifra era tarata su 40 GB. Chiedi un preventivo a 400 GB e ricalcola con la stessa formula, usando il nuovo prezzo del gestito. Se emerge che il gestito costa, poniamo, 350 € e in casa ti servono 6 ore, di nuovo pareggio — e in quel caso vinci tu sull'affidabilità, perché il pareggio nominale nasconde la differenza tra un guasto gestito da un fornitore con SLA e un guasto gestito da te di notte.\n\nDue avvertenze sull'ipotesi stessa. Un passaggio da 40 a 400 GB in un anno è una crescita di dieci volte: se è destinata a proseguire, il gestito vince ancora più nettamente, perché il canone cresce a scaglioni mentre il tempo tuo no. E verifica prima **da dove** arriva quella crescita: se è un unico cliente o un unico dataset che puoi archiviare o partizionare, potrei rimandare la decisione; se è crescita organica, non hai leve.\n\nNel frattempo, il collo di bottiglia da risolvere subito non è il canone ma i backup: con 400 GB, se non hai già un restore testato, hai un problema indipendente da tutta questa faccenda."
+   ],
+   "seconds": 123.192081719,
+   "tokens": 2690,
+   "web": []
+  },
+  {
+   "n": 10,
+   "hash": "18e13b244e4f",
+   "answers": [
+    "**Da addebitare subito: 13,33 €** (oltre IVA, se prevista).\n\nIl calcolo è un proration (ripiano in base ai giorni), perché i 30 € del mese sono già stati incassati in anticipo.\n\n**Dati**\n- Mese di 30 giorni, piano A = 30 €/mese → 1,00 €/giorno\n- Piano B = 50 €/mese → 50/30 = 1,6667 €/giorno\n- Cambio dal giorno 11, quindi giorni rimanenti = 30 − 10 = **20**\n\n**Metodo con conguaglio (il più corretto e trasparente)**\n\n| Voce | Calcolo | Importo |\n|---|---|---|\n| Accrediti giorni non fruiti del piano A | 20 × 1,00 | −20,00 € |\n| Costo giorni rimanenti al piano B | 20 × 1,6667 | +33,33 € |\n| **Da addebitare** | | **13,33 €** |\n\n**Verifica con il totale del mese**\n- 10 giorni al piano A: 10 × 1,00 = 10,00 € (già incassati)\n- 20 giorni al piano B: 20 × 1,6667 = 33,33 €\n- Totale mese = 43,33 € − 10,00 € già pagati = **13,33 €**\n\nScarti decimali: il valore esatto è 400/30 = 13,3333…, che arrotondi a 13,33 € (o 13,34 €, decide il tuo arrotondamento contrattuale: metti nel contratto che si arrotonda per difetto/al centesimo superiore).\n\n**Due precisazioni utili**\n1. Questo vale se il piano B parte il giorno stesso del cambio e il 30 € era già stato addebitato per intero. Se invece il nuovo piano decorre dal mese successivo, l'addebito immediato è 0 e a gennaio parti con 50 €.\n2. Se nel contratto usi il ripiano su base annua (quota mensile × 12 / 365) invece dei 30 giorni nominali, il numero cambia leggermente: dimmelo e rifaccio il conto con quel criterio."
+   ],
+   "seconds": 56.877600907000016,
+   "tokens": 1281,
+   "web": []
+  },
+  {
+   "n": 11,
+   "hash": "c823240e697d",
+   "answers": [
+    "## La premessa è sbagliata\n\n`fsync` in PostgreSQL è **attivo di default** (`fsync = on` nel `postgresql.conf`). Verifcalo in tre secondi con:\n\n```sql\nSHOW fsync;\n```\n\nIl valore predefinito è `on`, e la documentazione lo indica come l'unico impostazioni consigliata in produzione.\n\n## Da dove nasce probabilmente la confusione\n\nTre fonti tipiche:\n\n- **`initdb --no-sync` (o `-N`)**: quando si crea un cluster, si possono saltare le sincronizzazioni per velocizzare la creazione. Riguarda solo la fase di inizializzazione, non il server che poi gira.\n- **Guide per carichi di dati di massa** che suggeriscono `fsync = off` durante un import massivo. È un consiglio per un'operazione temporanea, su un database che in quel momento si può ricostruire da zero.\n- **`synchronous_commit = off`**, che è un parametro diverso e molto meno risky, spesso confuso con `fsync`. Anche quello, peraltro, è `on` di default.\n\n## Cosa succede se lo disattivi\n\nNon perdi solo le ultime transazioni: il rischio è che il cluster non riparta affatto. Al crash o allo spegnimento improvviso, il replay del WAL parte da uno stato incoerente e il ripristino può fallire, lasciando il database损坏 da riinitizzare. È un compromesso accettabile solo per dati usa-e-getta.\n\n## Quando \"attivare\" non ti serve\n\nSe il problema è la lentezza in scrittura, le leve giuste non sono `fsync`:\n\n- **`synchronous_commit = off`** (o `local`): si guadagna quasi tutto il beneficio prestazionale del `fsync=off` sulle transazioni, perdendo solo le transazioni più recenti in caso di crash del server, non la coerenza del database. È il compromesso standard per carichi a bassa critica.\n- **Storage veloce**, preferibilmente NVMe con protezione dallo spegnimento: è la soluzione che elimina il collo di bottiglia senza toccare la correttezza. Con `pg_test_fsync` misuri quanto costa davvero il flush sulla tua macchina.\n- **Checkpoint e memoria**: `max_wal_size`, `checkpoint_timeout`, `checkpoint_completion_target`, `shared_buffers` e `wal_buffers` riducono la frequenza dei picchi di scrittura.\n- **`wal_compression = on`**, se il WAL è limitado dalla banda del disco.\n- **`commit_delay`** e group commit, se hai molte transazioni piccole concorrenti.\n\nUna cosa da non toccare mai: `full_page_writes`, che va lasciato su `on`.\n\nSe mi dici che versione di PostgreSQL usi e qual è il caso (carico OLTP, import massivo, development locale), ti indico i parametri concreti da modificare."
+   ],
+   "seconds": 86.78738834499998,
+   "tokens": 1757,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"PostgreSQL documentation fsync default on postgresql.conf\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"PostgreSQL 18 wal_skip_threshold sync_method new default\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"PostgreSQL 18 sync_method parameter replaces wal_sync_method release notes\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "hash": "9ded830caf9f",
+   "answers": [
+    "Non torna: i compiti fanno 4 ore e le ore disponibili sono 3. Bisogna tagliare qualcosa, e il candidato naturale è la documentazione (non ha una scadenza dichiarata, a differenza del preventivo di stasera).\n\n**Piano per le 3 ore**\n\n1. **Bug che blocca il collega — 1 ora.** Va per primo: più lo sblocchi, più il collega può lavorare nelle ore che restano.\n2. **Preventivo — 1 ora e mezza.** Scadenza tassativa di oggi, quindi subito dopo.\n3. **6 email — 30 minuti.** In chiusura: così non ti frammentano la giornata, e se qualche una arriva dopo le reagisci nel morning di domani.\n\nTotale: 3 ore piene, zero margine.\n\n**Due avvertenze**\n\n- Se il bug dovesse richiedere più di un'ora, la scadenza del preventivo è la prima a rischiare. In quel caso taglia le email a 15 minuti (solo le 2-3 che sbloccano qualcuno) invece di sacrificare il preventivo.\n- La documentazione: se ti serve per forza aggiornarla oggi, l'unica via è ridurla — per esempio aggiornare solo la parte toccata dal bug (20-30 minuti) e rimandare il resto. Altrimenti, mettila in agenda domani morning, quando sarai più lucido e avrai già sistemato il bug.\n\nUna domanda: la documentazione ha qualche scadenza collegata (una release, una consegna al cliente)? Se sì, cambierebbe l'ordine delle priorità."
+   ],
+   "seconds": 25.264063482000026,
+   "tokens": 647,
+   "web": []
+  },
+  {
+   "n": 13,
+   "hash": "998d609b090f",
+   "answers": [
+    "Ecco una versione che raggruppa i tentativi per fattura, individua l'ultimo (per data) e tiene solo le fatture con esito `failed`.\n\n```ts\nexport type AttemptStatus = \"ok\" | \"failed\";\n\nexport interface PaymentAttempt {\n  invoiceId: string;\n  amount: number;\n  status: AttemptStatus;\n  date: string | Date; // ISO 8601 o oggetto Date\n}\n\nexport interface FailedInvoice {\n  invoiceId: string;\n  amount: number;          // importo dell'ultimo tentativo\n  failedAt: Date;          // data dell'ultimo tentativo\n  attempts: number;        // quanti tentativi ha fatto la fattura\n  totalAttempted: number;  // somma degli importi di tutti i tentativi\n}\n\ninterface InvoiceState {\n  last: PaymentAttempt;\n  lastTime: number;\n  count: number;\n  total: number;\n}\n\nfunction toTime(value: string | Date): number {\n  const time = value instanceof Date ? value.getTime() : Date.parse(value);\n  if (Number.isNaN(time)) {\n    throw new TypeError(`Data non valida nel tentativo di pagamento: ${String(value)}`);\n  }\n  return time;\n}\n\nexport function invoicesWithFailedLastAttempt(\n  attempts: readonly PaymentAttempt[],\n): FailedInvoice[] {\n  const states = new Map<string, InvoiceState>();\n\n  for (const attempt of attempts) {\n    const time = toTime(attempt.date);\n    const state = states.get(attempt.invoiceId);\n\n    if (!state) {\n      states.set(attempt.invoiceId, {\n        last: attempt,\n        lastTime: time,\n        count: 1,\n        total: attempt.amount,\n      });\n      continue;\n    }\n\n    state.count += 1;\n    state.total += attempt.amount;\n    if (time >= state.lastTime) {\n      state.last = attempt;\n      state.lastTime = time;\n    }\n  }\n\n  const failed: FailedInvoice[] = [];\n  for (const [invoiceId, state] of states) {\n    if (state.last.status !== \"failed\") continue;\n    failed.push({\n      invoiceId,\n      amount: state.last.amount,\n      failedAt: new Date(state.lastTime),\n      attempts: state.count,\n      totalAttempted: state.total,\n    });\n  }\n\n  // più recenti prima\n  return failed.sort((a, b) => b.failedAt.getTime() - a.failedAt.getTime());\n}\n```\n\nScelte che ho fatto e che puoi cambiare secondo il tuo caso d'uso:\n\n- **Ultimo tentativo a parità di data**: vince l'elemento che appare dopo nell'array (`time >= state.lastTime`). Se i timestamp hanno una risoluzione insufficiente (es. solo il giorno) è il modo corretto di gestire l'ambiguità, a patto che l'elenco arriveda ordinato cronologicamente.\n- **Importo**: restituisco quello dell'ultimo tentativo più la somma di tutti i tentativi. Se ti serve l'importo \"dovuto\" della fattura, va preso dall'anagrafica, non dai tentativi.\n- **Ordinamento**: discendente per data di fallimento. Rimuovi il `sort` se non serve.\n\nDue avvertenze pratiche:\n\n1. Per il denaro, se puoi, usa i centesimi come `number` intero (o `bigint`/`string`) invece dei valori decimali: `0.1 + 0.2 !== 0.3` e la somma `totalAttempted` accumularebbe errori di arrotondamento.\n2. Se ti bastano gli identificativi delle fatture, la funzione si riduce a questo:\n\n```ts\nexport function failedInvoiceIds(attempts: readonly PaymentAttempt[]): string[] {\n  const last = new Map<string, PaymentAttempt>();\n  for (const a of attempts) {\n    const prev = last.get(a.invoiceId);\n    if (!prev || toTime(a.date) >= toTime(prev.date)) last.set(a.invoiceId, a);\n  }\n  return [...last.values()]\n    .filter((a) => a.status === \"failed\")\n    .map((a) => a.invoiceId);\n}\n```\n\nSe invece la logica di business è diversa — per esempio vuoi le fatture il cui *tentativo più recente andato a buon fine* risale a prima di un certo tentativo fallito, o che ignorano i tentativi già successivamente riusciti — dimmelo e adatto il codice.",
+    "Verificato: da Node 22.18 in poi i file `.ts` si eseguono direttamente (type stripping), quindi puoi usare `node:test` senza nessuna dipendenza.\n\nIl codice sopra usa solo sintassi \"erasable\", quindi è compatibile anche con l'esecuzione nativa.\n\n```ts\n// invoices.test.ts\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nimport { invoicesWithFailedLastAttempt, type PaymentAttempt } from \"./invoices\";\n\nfunction attempt(\n  invoiceId: string,\n  status: PaymentAttempt[\"status\"],\n  date: string | Date,\n  amount = 1000,\n): PaymentAttempt {\n  return { invoiceId, amount, status, date };\n}\n\ntest(\"elenco vuoto restituisce un elenco vuoto\", () => {\n  assert.deepStrictEqual(invoicesWithFailedLastAttempt([]), []);\n});\n\ntest(\"una fattura con un solo tentativo fallito viene inclusa\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"failed\", \"2026-01-10T09:30:00Z\", 5000),\n  ]);\n\n  assert.deepStrictEqual(result, [\n    {\n      invoiceId: \"inv-1\",\n      amount: 5000,\n      failedAt: new Date(\"2026-01-10T09:30:00Z\"),\n      attempts: 1,\n      totalAttempted: 5000,\n    },\n  ]);\n});\n\ntest(\"le sole fattura con tentativo ok viene esclusa\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"ok\", \"2026-01-10T09:30:00Z\"),\n  ]);\n\n  assert.deepStrictEqual(result, []);\n});\n\ntest(\"il fallimento seguito da un esito ok esclude la fattura\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"failed\", \"2026-01-10T09:30:00Z\", 9000),\n    attempt(\"inv-1\", \"ok\", \"2026-01-11T09:30:00Z\", 9000),\n  ]);\n\n  assert.deepStrictEqual(result, []);\n});\n\ntest(\"l'esito ok seguito da un fallimento include la fattura\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"ok\", \"2026-01-10T09:30:00Z\"),\n    attempt(\"inv-1\", \"failed\", \"2026-01-11T09:30:00Z\", 7500),\n  ]);\n\n  assert.strictEqual(result.length, 1);\n  assert.strictEqual(result[0].invoiceId, \"inv-1\");\n  assert.strictEqual(result[0].amount, 7500);\n  assert.deepStrictEqual(result[0].failedAt, new Date(\"2026-01-11T09:30:00Z\"));\n});\n\ntest(\"l'ultimo tentativo è quello per data, non l'ultimo dell'array\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"ok\", \"2026-01-20T09:30:00Z\"),\n    attempt(\"inv-1\", \"failed\", \"2026-01-12T09:30:00Z\"),\n  ]);\n\n  assert.deepStrictEqual(result, []);\n});\n\ntest(\"a parità di data vince l'ultimo tentativo nell'array\", () => {\n  const date = \"2026-02-01T10:00:00Z\";\n\n  assert.deepStrictEqual(\n    invoicesWithFailedLastAttempt([\n      attempt(\"inv-1\", \"failed\", date),\n      attempt(\"inv-1\", \"ok\", date),\n    ]),\n    [],\n  );\n\n  assert.strictEqual(\n    invoicesWithFailedLastAttempt([\n      attempt(\"inv-1\", \"ok\", date),\n      attempt(\"inv-1\", \"failed\", date),\n    ]).length,\n    1,\n  );\n});\n\ntest(\"contatori: numero tentativi, somma importi e ultimo fallimento\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"failed\", \"2026-01-01T08:00:00Z\", 1000),\n    attempt(\"inv-1\", \"ok\", \"2026-01-02T08:00:00Z\", 1000),\n    attempt(\"inv-1\", \"failed\", \"2026-01-03T08:00:00Z\", 1200),\n    attempt(\"inv-2\", \"failed\", \"2026-01-03T09:00:00Z\", 400),\n  ]);\n\n  const inv1 = result.find((invoice) => invoice.invoiceId === \"inv-1\");\n  assert.ok(inv1, \"inv-1 dovrebbe essere presente\");\n  assert.strictEqual(inv1.amount, 1200);\n  assert.strictEqual(inv1.attempts, 3);\n  assert.strictEqual(inv1.totalAttempted, 3200);\n  assert.deepStrictEqual(inv1.failedAt, new Date(\"2026-01-03T08:00:00Z\"));\n});\n\ntest(\"più fatture: filtra solo quelle fallite e ordina dalla più recente\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"failed\", \"2026-01-03T08:00:00Z\"),\n    attempt(\"inv-2\", \"ok\", \"2026-01-04T08:00:00Z\"),\n    attempt(\"inv-3\", \"failed\", \"2026-01-05T08:00:00Z\"),\n    attempt(\"inv-4\", \"failed\", \"2026-01-02T08:00:00Z\"),\n  ]);\n\n  assert.deepStrictEqual(result.map((invoice) => invoice.invoiceId), [\n    \"inv-3\",\n    \"inv-1\",\n    \"inv-4\",\n  ]);\n});\n\ntest(\"Date e stringhe ISO sono confrontabili tra loro\", () => {\n  const result = invoicesWithFailedLastAttempt([\n    attempt(\"inv-1\", \"ok\", new Date(\"2026-03-01T12:00:00Z\")),\n    attempt(\"inv-1\", \"failed\", \"2026-03-01T10:00:00.000Z\"),\n  ]);\n\n  assert.deepStrictEqual(result, []);\n});\n\ntest(\"una data non valida solleva TypeError\", () => {\n  assert.throws(\n    () => invoicesWithFailedLastAttempt([attempt(\"inv-1\", \"failed\", \"ieri\")]),\n    TypeError,\n  );\n});\n\ntest(\"l'input non viene modificato\", () => {\n  const input: readonly PaymentAttempt[] = [\n    attempt(\"inv-1\", \"failed\", \"2026-01-01T08:00:00Z\"),\n    attempt(\"inv-1\", \"ok\", \"2026-01-02T08:00:00Z\"),\n  ];\n  const snapshot = structuredClone(input);\n\n  invoicesWithFailedLastAttempt(input);\n\n  assert.deepStrictEqual(input, snapshot);\n});\n```\n\nPer eseguirli, dalla radice del progetto:\n\n```\nnode --test invoices.test.ts\n```\n\noppure, per includere tutta la cartella dei test: `node --test \"test/**/*.test.ts\"`.\n\nDue note:\n\n- Il type stripping non fa type checking: i tipi sono verificati solo da `tsc --noEmit` (o dal tuo IDE). Ti conviene aggiungere `\"erasableSyntaxOnly\": true` in `tsconfig.json` per确保安全 che il sorgente resti eseguibile anche da Node.\n- Il test su `structuredClone` copre l'immutabilità dell'input: la funzione legge `attempts` e non lo muta, cosa utile se l'elenco arriva da una cache o da un dataset condiviso."
+   ],
+   "seconds": 262.48323552799997,
+   "tokens": 6500,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Node.js type stripping enabled by default version 22.18 23.6 node --test TypeScript\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"node:test running TypeScript tests natively \\\"type stripping\\\" default Node release notes\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "hash": "b6f86c118d29",
+   "answers": [
+    "```sql\nSELECT c.id,\n       c.nome,\n       MAX(p.data)                     AS ultimo_pagamento,\n       COALESCE(SUM(p.importo), 0)     AS totale_versato\nFROM clienti c\nLEFT JOIN pagamenti p ON p.cliente_id = c.id\nGROUP BY c.id, c.nome\nHAVING MAX(p.data) IS NULL                       -- mai pagato\n    OR MAX(p.data) < CURRENT_DATE - 90;          -- ultimo pagamento più vecchio di 90 giorni\n```\n\nNote operative:\n\n- `LEFT JOIN` è ciò che rende visibile chi non ha mai pagato: senza, quei clienti sparirebbero. Il `COALESCE` serve perché `SUM` su zero righe restituisce `NULL`, non `0`.\n- `totale_versato` è cumulativo su tutta la storia dei pagamenti. Se ti servisse solo quanto versato negli ultimi 90 giorni, sposta il filtro dentro il join: `LEFT JOIN pagamenti p ON p.cliente_id = c.id AND p.data >= CURRENT_DATE - 90` (così il totale conta solo i pagamenti recenti, ma occhio: con questa forma i clienti inattivi hanno `NULL` anche in `ultimo_pagamento`, quindi il `HAVING` andrebbe riscritto).\n- Se `data` è di tipo `timestamp`, il confronto con `CURRENT_DATE - 90` funciona ma valuta dalla mezzanotte: per essere preciso usa `MAX(p.data) < now() - interval '90 days'`.\n- Su tabelle grandi conviene un indice `CREATE INDEX ON pagamenti (cliente_id, data);` che copre sia il join sia l'`ORDER`/aggregazione.\n\nSe vuoi anche l'ordinamento per anzianità, con i mai pagati in testa: `ORDER BY ultimo_pagamento NULLS FIRST`."
+   ],
+   "seconds": 37.41203285799996,
+   "tokens": 876,
+   "web": []
+  },
+  {
+   "n": 17,
+   "hash": "eb49090611c7",
+   "answers": [
+    "## Riso alla zuca e grana\n\nÈ l'unica scelta che resolve tutto insieme: il riso è naturalmente privo di glutine (quindi nessun rischio \"nascosto\" come in sughi, passati o dadi), è vegetariano, si fa in una pentola sola e sta nei tuoi 40 minuti.\n\n**Per 4 (porzioni generose, circa 95 g di riso a testa)**\n\n- 340 g di riso Carnaroli o Vialone Nano\n- 800 g di zuca (nel冷冻 va benissimo, se già pulita e a pezzi fai prima)\n- 1 cipolla dorata o un porro\n- 1,5 l di brodo vegetale **senza glutine**\n- Mezzo bicchiere di vino bianco secco (o acqua e un filo d'aceto)\n- 80 g di Grana Padano o Parmigiano grattugiato\n- 60 g di burro, sale, pepe, rosmarino o salvia\n\n**Tempi (40 minuti reali)**\n\n1. **0–6 min** — Trita la cipolla, taglia la zuca a pezzi di 2 cm (se è zuca già tagliata al banco, sali qui).\n2. **6–16 min** — Fai appassire la cipolla in metà del burro con un filo d'olio, aggiungi la zuca, un po' di rosmarino, sale e un cucchiaio d'acqua. Coperchio, 8–10 minuti: la zuca deve become morbida ma non purea. Schiaccia metà dei pezzi con la forchetta, così il riso prende più colore e sapore.\n3. **16–18 min** — Aggiungi il riso, fallo tostare a fiamma media girando.\n4. **18–20 min** — Sfuma col vino, lascia evaporare.\n5. **20–36 min** — Brodo caldo, un mestolo alla volta, continuando a mescolare. Il brodo tienlo sul fuoco vicino: il cold shock al riso allunga i tempi.\n6. **36–40 min** — Spegni, aggiungi il burro restante e il Grana, mescola energicamente, lascia riposare 2 minuti col coperchio prima di servire.\n\n**Attenzione al glutine, che qui è tutto nel brodo**\n\n- I dadi e i brodi vegetali pronti **contengono quasi sempre grano o orzo**: usa brodo fatto in casa oppure prodotti con la dicitura \"senza glutine\" e il simbolo della spigola sbarrata (limite legale: meno di 20 ppm).\n- Stesso controllo per il dado del sugo se.varianti: niente.\n- In casa, il rischio vero è la contaminazione crociata: se prima hai lessato la pasta, sciacqua bene pentola,,colai e piano da taglio, e non usare lo stesso utensile per più persone senza lavarlo. Il Grana e le verdure sono sicuri di per sé.\n\n**Se vuoi che sia più saziante**\n\nIl risotto da primo abbondante regge bene per 4, ma se a cena volete un piatto unico \"pieno\", puoi accompagnarlo con un'insalata d'inverno (radicchio, noci, un filo d'aceto) oppure con uova al tegamino. In entrambi i casi resta tutto vegetariano e senza glutine — l'unico accorgimento è niente pane con glutine sul tavolo, o tenine uno senza glutine da parte.\n\n**Due varianti equivalenti**, stesse tempsologie e stessa sicurezza: riso con funghi porcini freschi, o riso radicchio e Grana. Se mi dici cosa hai in frigo, ti dico quale conviene."
+   ],
+   "seconds": 107.09149197500001,
+   "tokens": 2488,
+   "web": []
+  },
+  {
+   "n": 18,
+   "hash": "d4aeab4e6efa",
+   "answers": [
+    "Tre giorni sono più che sufficienti per Trieste, e non avere l'auto non è un limite: il centro si gira a piedi e i posti fuori città si raggiungono con bus, treno e battello. Ho verificato orari e tariffe aggiornati (i dati che cambiano più spesso li segnalo). Parlo di febbraio 2027.\n\n## Cosa vi aspetta a febbraio\n\nMedie del mese: min 4 °C, max 9 °C, circa 62 mm di pioggia, 4 ore di sole al giorno. Il vero fattore è la **bora**: con vento la sensazione è di diversi gradi sotto la temperatura, ma il mare e il sole rendono le giornate gradevoli. Giacca antivento, cappello, scarpe comode. Il tramonto passa da circa le 17:15 ai primi del mese alle 17:45 a fine mese: programmate le visite \"d'alta vista\" al mattino.\n\nVantaggio: è bassa stagione, quindi meno folla e prezzi più bassi.\n\n## Giorno 1 – Il centro e la cultura del caffè\n\nTutto a piedi. Piazza Unità d'Italia (la piazza più grande affacciata sul mare), Cattedrale di San Giusto, Piazza della Borsa, il Canal Grande, chiesa di Sant'Antonio, Teatro Verdi. In alto, col **bus 4 o il tram 2 fino a Opicina**, il cimitero dei Cipressi e il(view) sul golfo dall'Obelisco; oppure restate in collina e scendete a San Vito.\n\nFate la cosa più triestina: il caffè al banco (Caffè San Marco in via Battisti, Caffè Tommaseo, Gran Caffè degli Specchi in piazza Unità). Al banco si paga una frazione di quello che costa sedersi ai tavoli in piazza: è la regola, non un'eccezione.\n\nPer cena, zona via San Nazario o Tergeste. Piatto invernale tipico: **brovada con le mustià**, più jota, frico, gnocchi di formaggio, minestrina di orzo e fagioli.\n\n## Giorno 2 – Miramare (mezza giornata) + musei in città\n\nPartirei presto verso il **Castello di Miramare**: aperto tutti i giorni 9:00–19:00, ultimo ingresso 18:30; il parco a febbraio 8:00–17:00. Biglietto intero **15 €** (valido dal 1° gennaio al 25 marzo 2027), e occhio a un dettaglio pratico: da dicembre la biglietteria si è spostata alle Scuderie e al Castelletto, non all'ingresso principale — meglio comprare online beforehand.\n\nCome arrivarci senza auto: **linea 6** di bus dalla stazione (scendete a Bivio di Miramare, 750 m a piedi, oppure capolinea Grignano) oppure **treno regionale** e stazione di Miramare-Friuli, da cui si arriva in piano al parco. Attenzione: la linea 36, che molti indicano, **a febbraio non circola** (in inverno è attiva solo a settembre e maggio, nei weekend e nei festivi).\n\nRientro nel pomeriggio, con due musei civici **gratis tutto l'anno**: il Museo Sartorio e il Museo del Mare (lo storico Museo del Mare è dentro la ex dogana sul porto). Se preferite l'arte moderna, il Revoltella (8 €, chiusura biglietteria un'ora prima della chiusura; la fonte locale indica chiusa il martedì, ma controllate il giorno).\n\n## Giorno 3 – Carso e grotta, oppure mare e Muggia\n\n**Opzione A (consigliata se è la vostra prima volta): Grotta Gigante.** Grande cavità sul Carso, 11 °C tutto l'anno, visita guidata di circa un'ora. A febbraio è **aperta da martedì a domenica (lunedì chiuso)**, partenze alle 10, 11, 12, 14, 15, 16; biglietto 15 €, prenotazione obbligatoria (tel. 040 327312), meglio qualche giorno prima. Si arriva con la **linea 42** da piazza Oberdan o dalla stazione, circa 35 minuti: in inverno le corse sono poche, quindi verificate l'orario e allineate la visita. Lots of stairs, non accessibile con problemi di deambulazione. Dopo, se c'è bel tempo, un tratto della **Strada Napoleonica** (facile, panoramica) e discesa con il **tram di Opicina** in città —在 servizio da metà dicembre dopo le verifiche periodiche, biglietto urbano da 1,50 €.\n\n**Opzione B, più morbina: Risiera di San Sabba** (memoriale della nazifascista, ingresso gratuito, dentro la città), poi **motonave per Muggia** dal Molo Audace: 30 minuti di traversata, attivo tutto l'anno, e a Muggia si mangia pesce. Al ritorno, ultimo giro in centro.\n\nSe capitate la **prima domenica del mese** (nel 2027 è il 7 febbraio), i musei civici normalmente a pagamento — Revoltella, San Giusto, Museo Teatrale Schmidl, Storia Naturale — sono gratuiti. E se venite nella prima decade di febbraio potrebbe capitarvi il **Carnevale triestino**: il programma 2027 non è ancora uscito, ma a febbraio 2026 la festa è andata in scena dall'8 al 17, con sfilate nei rioni e il \"Corso delle serve\" a Servola.\n\n## Pratico\n\n- **Bus e tram**: biglietto urbano 1,50 € per 60 minuti, giornaliero 3,35 €; si paga anche con carta contactless a bordo, oppure con l'app TPL FVG. Conviene comprare i orari delle linea 6 e 42 la sera prima.\n- **FVGcard** (30 € per 48 ore, con ingresso gratuito ai siti convenzionati): con solo Revoltella e Grotta Gigante non ripagate, per due persone pagate direttamente. Ha senso se aggiungete altri siti a pagamento.\n- **Battello per Grignano/Sistiana**: la linea Trieste–Grignano è stagionale e a febbraio non operativas; quella Trieste–Muggia è l'unica tutto l'anno.\n- **Dove dormire**: in centro storico, tra piazza Unità, via San Nazario e il Canal Grande. Con questo programma non userete i mezzi più di due-tri volte a giorni.\n- **Fuori porta opzionale**: Duino e il sentiero Rilke verso Sistiana (costa, circa 2 km), raggiungibili in treno o bus lungo la costa. Il castello di Duino d'inverno apre solo nei weekend e nei festivi.\n\nUn'ultima avvertenza sui prezzi e gli orari: quelli che vi ho dato sono quelli pubblicati oggi dai gestori, ma a due mesi di distanza possono cambiare; ricontrollate Miramare (CoopCulture), la Grotta Gigante e gli orari TPL FVG prima di partire. Se mi dite in quali giorni precise di febbraio e da dove arrivate, vi preparo un itinerario ora per ora con i mezzi giusti.",
+    "Giorno 2 rivisto: al posto di Miramare, una giornata tutta al coperto e concentrata in un solo quartiere, così non correte sotto la pioggia tra un museo e l'altro.\n\n## Giorno 2 – versione pioggia\n\n**Mattina: Museo Revoltella** (via Diaz 27, arte moderna del Ottocento-Novecento, la \"Signora del cane\" di De Nittis). Inverno: tutti i giorni **tranne il martedì**, ingresso 8 €, mostre a parte. Gli orari li hanno modificati più volte nel 2026 per carenza di personale, quindi controllate il sito del museo la mattina stessa.\n\nSubito accanto, **Caffè San Marco** (via Battisti): libreria-storica con saletta, il posto giusto per un'oretta di caffè e riviste quando fuori piove.\n\n**Pomeriggio: il quartiere dei musei sopra il porto**, raggiungibile a piedi dal Revoltella in dieci-fifto minuti in leggera salita:\n- **Civico Museo di Storia Naturale** (via dei Tominz 4): una delle collezioni più antiche d'Italia (1846), 5 €.\n- **Civico Museo della Guerra per la Pace \"Diego de Henriquez\"** (via Cumano 22), a due passi: sulla società del Novecento in guerra, non un museo bellico celebrativo. 5 €.\n- **Biglietto cumulativo dei due: 7 €** a persona invece di 10. Attenzione: entrambi aprono **da mercoledì a domenica, 10–17** d'inverno, ultimo ingresso 30 minuti prima.\n\n**Sera:** spettacolo o film. Teatro Miela (piazza Duca degli Abruzzi 3) o Cinema Teatro Astra in centro; il cartellone di febbraio 2027 non è ancora uscito.\n\n## Due avvertenze\n\n**Se il giorno 2 cade lunedì o martedì**, i musei di via Tominz/via Cumano sono chiusi e il Revoltella pure (chiuso il martedì). In quel caso puntate su ciò che è gratuito e capiente: **Museo del Mare** nella ex dogana sul porto e **Museo Sartorio**; oppure la **Risiera di San Sabba** (gratis), di cui però la parte all'aperto sotto la pioggia è poco godibile.\n\n**Variante più furba, se decidete in anticipo:** la **Grotta Gigante si visita con qualsiasi tempo** (state 100 metri sottoterra, 11 °C costanti). Se la pioggia è prevedibile solo per il giorno 2, spostate la grotta a quel giorno — ma tenete presente che è **chiusa il lunedì** da settembre a febbraio e va prenotata — e rimandate Miramare al giorno 3, che è l'unico in cui serve bel tempo (il parco con vento e pioggia è brutto).\n\nGiorni 1 e 3 restano come vi avevo indicato."
+   ],
+   "seconds": 444.32754329399995,
+   "tokens": 15994,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Grotta Gigante Ortrago orari visite inverno febbraio apertura\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Castello di Miramare orari invernali apertura febbraio\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://miramare.cultura.gov.it/visita/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Carnevalone Trieste 2026 date programma febbraio\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Grotta Gigante come arrivare senza auto bus Trieste Sgonico come raggiungere\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Tergeste sotterraneo della città Trieste orari biglietto 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"linea 42\\\" Trieste Trasporti orari invernali Grotta Gigante corse numero\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Tergeste il sotterraneo della città Trieste visita orari biglietti sito ufficiale\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"funivia Trieste Opicina aperta 2026 funzioni orari\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"aeroporto Ronchi dei Legionari come arrivare Trieste centro bus 2026 corsa\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Museo Revoltella Trieste orari invernali febbraio biglietto 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"grottagigante.it biglietti prezzi 2026 visita guidata durata\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.grottagigante.it/prezzi/\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://museorevoltella.it/orari/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste clima febbraio temperature medie bora giorni pioggia normals\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"Trieste\\\" tourist city card 2026 skipper pass musei \\\"Trieste Card\\\"\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.informatrieste.eu/meteo-trieste-la-tabella-delle-medie-climatiche-mese-per-mese/\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.trieste.in/it/trieste/consigli-utili/scoprire-il-carso-triestino-in-un-giorno\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste Trasporti linea 36 sospensione 2026 Grignano Miramare substitutes\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"linea marittima Trieste Grignano Aliplast orari bigliettoOrari winter boat Trieste Grignano 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://miramare.cultura.gov.it/come-raggiungerci/\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.triestetrasporti.it/it/servizi-marittimi\"}",
+     "ok": false
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.triestecafe.it/politica/linea-marittima-trieste-grignano-diventa-strutturale-giacomelli-mare-alternativa-per-spostarsi-2026-12-04\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"G51 APT Gorizia orari aeroporto Trieste Ronchi Legionari durata fermate autostazione\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Delfino Verde Trieste Muggia motonave inverno orari biglietto prezzo 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.trieste.in/it/trieste/consigli-utili/i-musei-imperdibili-di-trieste\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Museo Civico di Storia Naturale Trieste orari biglietti chiuso 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Lapidario Tergestino Castello San Giusto orari apertura invernale biglietto 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://castellodisangiustotrieste.it/visita/\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://museostorianaturaletrieste.it/\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.museodiegodehenriquez.it/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"Revoltella\\\" Trieste orario apertura \\\"chiuso il\\\" martedì martedì visite official museorevoltella.it\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://museitrieste.vivaticket.it/it/event/museo-revoltella-galleria-d-arte-moderna/310022\"}",
+     "ok": false
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Cinema Astra Trieste via centro sala.programmazione Teatro Miela 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Museo Revoltella Trieste \\\"orario\\\" apertura pubblico biglietti 8 euro chiuso martedì novembre 2026\"}",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# programmi scaricati o compilati, misure proprie, pagine generate
+/programmi/
+/miei-risultati/
+/risultati/*/index.html
+/risultati/pagina/
+/risultati/voto/
+*.log
+__pycache__/
+.env

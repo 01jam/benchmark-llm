@@ -1,0 +1,1370 @@
+[
+ {
+  "n": 1,
+  "rep": 1,
+  "answers": [
+   "Gli addebiti oggi **96 €**, assumendo che i 73 giorni siano trascorsi in un ciclo annuale di 365 giorni e che il tempo non utilizzato del piano precedente venga acreditato.\n\n- Giorni rimanenti: 365 − 73 = **292**\n- Nuovo piano per i 292 giorni: 360 × 292/365 = **288 €**\n- Credito del piano precedente: 240 × 292/365 = **192 €**\n\n**Addebito oggi: 288 − 192 = 96 €.**"
+  ],
+  "seconds": 65.349486209,
+  "tokens": 1596,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"365-73\", \"240*73/365\", \"240*(365-73)/365\", \"360*(365-73)/365\", \"360*(365-73)/365-240*(365-73)/365\", \"(360-240)*(365-73)/365\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 1,
+  "rep": 2,
+  "answers": [
+   "Gli addebito oggi **96 €**, ipotizzando un periodo annuale di 365 giorni, un calcolo pro rata die e nessun altro costo.\n\nRestano **292 giorni**: il nuovo piano per quel periodo vale **288 €**. Sottraendo il credito di **192 €** derivante dal piano precedente non utilizzato: **288 € − 192 € = 96 €**."
+  ],
+  "seconds": 64.078938445,
+  "tokens": 1591,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"365-73\", \"240/365*73\", \"240-(240/365*73)\", \"(360/365)*(365-73)\", \"(360/365)*(365-73)-(240-(240/365*73))\", \"((360-240)/365)*(365-73)\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "answers": [
+   "Interpreto «dopo le 11» come **dopo la riunione che termina alle 11**. Ecco il piano:\n\n| Orario | Attività |\n|---|---|\n| 9:00–10:30 | Finire il report |\n| 10:30–11:00 | Riunione fissa |\n| 11:00–11:45 | Pubblicare l’aggiornamento |\n| 11:45–12:00 | Chiamata cliente 1 |\n| 12:00–12:15 | Chiamata cliente 2 |\n| 12:15–12:30 | Chiamata cliente 3 |\n| 12:30–13:00 | Revisione del codice |\n\nIl report è pronto alle 10:30, quindi **2 ore prima** della scadenza delle 12:30. Non resta però tempo libero: i 210 minuti disponibili coincidono esattamente con la durata di tutte le attività. Se «dopo le 11» significa strettamente oltre le 11:00, il piano non entra interamente entro le 13:00."
+  ],
+  "seconds": 89.17062969899999,
+  "tokens": 2304,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"(13-9)*60\", \"11-10,5\", \"90+45+3*15+30\", \"(13-9)*60-(11-10,5)*60\", \"9+1,5\", \"11+0,75\", \"11,75+0,75\", \"12,5+0,5\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"780-540\", \"660-630\", \"90+45+3*15+30\", \"(780-540)-(660-630)\", \"540+90\", \"660+45\", \"705+3*15\", \"750+30\", \"750-630\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "answers": [
+   "Il report sarà pronto alle **10:30**, quindi entro il termine delle 12:30.\n\n| Orario | Attività |\n|---|---|\n| 9:00–10:30 | Completare il report |\n| 10:30–11:00 | Riunione fissa |\n| 11:00–11:45 | Pubblicare l’aggiornamento |\n| 11:45–12:00 | Chiamare il cliente 1 |\n| 12:00–12:15 | Chiamare il cliente 2 |\n| 12:15–12:30 | Chiamare il cliente 3 |\n| 12:30–13:00 | Rivedere il codice |\n\nIl piano occupiamo tutti i **210 minuti disponibili**: non lascia pause né margine per eventuali ritardi."
+  ],
+  "seconds": 92.43065208499998,
+  "tokens": 2398,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"10,5*60-9*60\", \"13*60-11*60\", \"(10,5*60-9*60)+(13*60-11*60)\", \"90+45+3*15+30\", \"12,5*60-10,5*60\", \"11*60+45\", \"11*60+45+3*15\", \"13*60-12,5*60\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"(21/2)*60-9*60\", \"13*60-11*60\", \"((21/2)*60-9*60)+(13*60-11*60)\", \"90+45+3*15+30\", \"(25/2)*60-(21/2)*60\", \"11*60+45\", \"11*60+45+3*15\", \"13*60-(25/2)*60\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 3,
+  "rep": 1,
+  "answers": [
+   "No. Per lo stesso dominio deve esserci **un solo record SPF**, cioè un solo record TXT che inizia con `v=spf1`. Se la verifica ne trova due, restituisce un errore permanente (`permerror`).\n\nUnisci Google e il servizio newsletter in un unico record con due mecanismos `include`:\n\n```text\nv=spf1 include:_spf.google.com include:SEGNAPOSTO-PROVIDER ~all\n```\n\nSostituisci `SEGNAPOSTO-PROVIDER` con il dominio indicato dal servizio newsletter e lascia un solo `~all`, alla fine. Altri record TXT non contenenti SPF possono comunque esistere.\n\nFonti:\nhttps://www.rfc-editor.org/rfc/rfc7208.html#section-4.5\nhttps://support.google.com/a/answer/33786?hl=it"
+  ],
+  "seconds": 106.13489011400002,
+  "tokens": 1453,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org RFC 7208 multiple SPF records domain permerror include\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:support.google.com SPF record one domain multiple SPF records include newsletter\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc7208.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://support.google.com/a/answer/33786?hl=it\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc7208.html\", \"from\": 17000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc7208.html\", \"from\": 37000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc7208.html\", \"from\": 31000}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 3,
+  "rep": 2,
+  "answers": [
+   "No. Per uno stesso dominio puoi avere **un solo record SPF**. Se due record TXT iniziano entrambi con `v=spf1`, i server riceventi restituiscono `permerror` e la verifica SPF non funziona.\n\nDevi unire Google e il servizio newsletter in **un unico record TXT**, con un solo `v=spf1` e un solo `~all` finale:\n\n```text\nv=spf1 include:_spf.google.com include:DOMINIO_SPF_DEL_PROVIDER ~all\n```\n\nSostituisci `DOMINIO_SPF_DEL_PROVIDER` con il dominio indicato dal provider della newsletter. Altri record TXT non destinati a SPF possono rimanere, purché non inizino con `v=spf1`.\n\nFonti:  \nhttps://www.rfc-editor.org/rfc/rfc7208.html  \nhttps://knowledge.workspace.google.com/admin/security/set-up-spf"
+  ],
+  "seconds": 111.25573916600001,
+  "tokens": 1557,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org RFC 7208 multiple SPF records PermError section 4.5\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:support.google.com/a SPF single record combine include Google Workspace\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc7208.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Google Workspace administrative help set up SPF authentication include:_spf.google.com single SPF record\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc7208.html\", \"from\": 25000}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Google Workspace SPF record combine multiple sending services support.google.com/a/answer\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://knowledge.workspace.google.com/admin/security/set-up-spf\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://knowledge.workspace.google.com/admin/security/about-spf-records\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 4,
+  "rep": 1,
+  "answers": [
+   "No: Linux **non crea normalmente i nuovi file con permessi `777`**. Quel valore, `rwx` per proprietario, gruppo e altri, è molto permissivo.\n\nQuando viene creato un file o una cartella, il programma richiede un modo iniziale — solitamente `666` per i file e `777` per le cartelle — e il valore `umask` del processo lo riduce. Con il valore abituale `022` si ottengono:\n\n- file: `644`, cioè `rw-r--r--`;\n- cartelle: `755`, cioè `rwxr-xr-x`.\n\nSe un normale file risulta `777`, il programmaprobably lo crea o lo modifica con quel modo: il solo `umask` non trasforma il solito modo iniziale `666` in `777`.\n\nPer modificare la maschera nell’interprete dei comandi corrente:\n\n```bash\numask        # mostra il valore attuale\numask 022    # imposta il valore abituale\n```\n\n`022` indica quali permessi **togliere** durante la creazione, non i permessi da assegnare. La modifica vale per quella sessione e i processi da essa creati; non cambia i file esistenti.\n\nSe usi Bash e vuoi renderla permanente per il tuo utente nelle nuove istanze interattive, aggiungi la riga `umask 022` al file `~/.bashrc`.\n\nFonti:\nhttps://www.man7.org/linux/man-pages/man2/umask.2.html\nhttps://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html\nhttps://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html"
+  ],
+  "seconds": 248.923634091,
+  "tokens": 4919,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:man7.org/linux/man-pages umask 2 open mode 0666 mkdir 0777\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:www.gnu.org/software/bash/manual umask builtin Bash startup file bashrc\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"438-18\", \"511-18\", \"438\", \"511\", \"420\", \"493\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.man7.org/linux/man-pages/man2/umask.2.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.man7.org/linux/man-pages/man2/open.2.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.man7.org/linux/man-pages/man2/mkdir.2.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"GNU bash manual umask shell builtin ~/.bashrc invocation non-interactive login interactive shell\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:gnu.org/software/bash/manual/html_node \\\"umask\\\" \\\"Shell Builtin Commands\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Shell-Builtin-Commands.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html\", \"from\": 12000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html\", \"from\": 12000}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"7*64+7*8+7\", \"6*64+6*8+6\", \"2*8+2\", \"(6*64+6*8+6)-(2*8+2)\", \"6*64+4*8+4\", \"(7*64+7*8+7)-(2*8+2)\", \"7*64+5*8+5\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 4,
+  "rep": 2,
+  "answers": [
+   "No: normalmente i nuovi file **non** hanno permessi `777`. Questo valore permette a tutti di leggere, scrivere ed eseguire ed è molto permissivo.\n\nLinux applica una maschera chiamata `umask` ai permessi richiesti dal programma. Con il valore tipico `022`, i normali file vengono creati con `644` e le directory con `755`.\n\nPer controllare e modificare la maschera nella shell corrente:\n\n```bash\numask\numask 027\n```\n\nIl secondo comando imposta `027`, che normalmente produce file `640` e directory `750`. La modifica vale per quella shell; con Bash puoi renderla permanente aggiungendo `umask 027` al file `~/.bashrc` e aprendo una nuova shell. I file già creati non cambiano.\n\nSe individui file realmente creati con `777`, controlla il valore di `umask` e il programma che li crea: potrebbe impostare una maschera più permissiva o applicare direttamente questi permessi.\n\nFonti:\nhttps://www.man7.org/linux/man-pages/man2/umask.2.html\nhttps://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html"
+  ],
+  "seconds": 181.81619165599997,
+  "tokens": 3292,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:man7.org/linux/man-pages umask 022 666 777\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:www.gnu.org/software/coreutils chmod umask permissions new files\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"0o777\", \"0o022\", \"0o666\", \"0o644\", \"0o755\", \"0o027\", \"0o640\", \"0o750\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.man7.org/linux/man-pages/man2/umask.2.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/coreutils/manual/html_node/Umask-and-Protection.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"7*64+7*8+7\", \"2*8+2\", \"6*64+6*8+6\", \"6*64+4*8+4\", \"7*64+5*8+5\", \"6*64+4*8\", \"7*64+5*8\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.man7.org/linux/man-pages/man1/umask.1p.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:gnu.org/software/bash/manual Bash Startup Files bashrc profile\"}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"verifica-umask.js\", \"contenuto\": \"function permessi(mask, mode) {\\n  return mode & (~mask & 0o777);\\n}\\n\\nconst casi = [\\n  { maschera: 0o022, tipo: \\\"file\\\",.mode: undefined }\\n];\\n\\nfor (const [maschera, nome] of [[0o022, \\\"tipica\\\"], [0o027, \\\"restrittiva\\\"]]) {\\n  console.log(nome, {\\n    umask: maschera.toString(8),\\n    file: permessi(maschera, 0o666).toString(8),\\n    directory: permessi(maschera, 0o777).toString(8)\\n  });\\n}\\n\"}], \"avvia\": \"verifica-umask.js\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html\"}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"verifica-umask.js\", \"contenuto\": \"function permessi(mask, mode) {\\n  return mode & (~mask & 0o777);\\n}\\n\\nfor (const [maschera, nome] of [[0o022, \\\"tipica\\\"], [0o027, \\\"restrittiva\\\"]]) {\\n  console.log(nome, {\\n    umask: maschera.toString(8),\\n    file: permessi(maschera, 0o666).toString(8),\\n    directory: permessi(maschera, 0o777).toString(8)\\n  });\\n}\\n\"}], \"avvia\": \"verifica-umask.js\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 5,
+  "rep": 1,
+  "answers": [
+   "Ecco due file, provati con Node 24: tutti i test passano. Non servono librerie esterne.\n\n**intervalli.ts**\n```typescript\nexport interface Intervallo {\n  inizio: string;\n  fine: string;\n}\n\ninterface IntervalloConTimestamp extends Intervallo {\n  inizioMs: number;\n  fineMs: number;\n}\n\nexport function unisciIntervalli(intervalli: Intervallo[]): Intervallo[] {\n  const ordinati = intervalli\n    .map((intervallo) => {\n      const inizioMs = Date.parse(intervallo.inizio);\n      const fineMs = Date.parse(intervallo.fine);\n\n      if (Number.isNaN(inizioMs) || Number.isNaN(fineMs)) {\n        throw new Error(`Data ISO non valida: ${intervallo.inizio} - ${intervallo.fine}`);\n      }\n      if (inizioMs > fineMs) {\n        throw new Error(`Intervallo non valido: ${intervallo.inizio} - ${intervallo.fine}`);\n      }\n\n      return { ...intervallo, inizioMs, fineMs };\n    })\n    .sort((a, b) => a.inizioMs - b.inizioMs || a.fineMs - b.fineMs);\n\n  const risultato: IntervalloConTimestamp[] = [];\n\n  for (const intervallo of ordinati) {\n    const precedente = risultato[risultato.length - 1];\n\n    if (precedente && intervallo.inizioMs <= precedente.fineMs) {\n      if (intervallo.fineMs > precedente.fineMs) {\n        precedente.fine = intervallo.fine;\n        precedente.fineMs = intervallo.fineMs;\n      }\n    } else {\n      risultato.push({ ...intervallo });\n    }\n  }\n\n  return risultato.map(({ inizio, fine }) => ({ inizio, fine }));\n}\n```\n\n**intervalli.test.ts**\n```typescript\nimport test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { unisciIntervalli } from \"./intervalli.ts\";\n\ntest(\"une intervalli che si sovrappongono o si toccano, anche se non sono ordinati\", () => {\n  const intervalli = [\n    { inizio: \"2026-01-10T00:00:00Z\", fine: \"2026-01-12T00:00:00Z\" },\n    { inizio: \"2026-01-01T00:00:00Z\", fine: \"2026-01-03T00:00:00Z\" },\n    { inizio: \"2026-01-03T00:00:00Z\", fine: \"2026-01-05T00:00:00Z\" },\n    { inizio: \"2026-01-04T00:00:00Z\", fine: \"2026-01-06T00:00:00Z\" },\n    { inizio: \"2026-01-06T00:00:00Z\", fine: \"2026-01-08T00:00:00Z\" },\n    { inizio: \"2026-01-20T00:00:00Z\", fine: \"2026-01-21T00:00:00Z\" },\n  ];\n\n  assert.deepEqual(unisciIntervalli(intervalli), [\n    { inizio: \"2026-01-01T00:00:00Z\", fine: \"2026-01-08T00:00:00Z\" },\n    { inizio: \"2026-01-10T00:00:00Z\", fine: \"2026-01-12T00:00:00Z\" },\n    { inizio: \"2026-01-20T00:00:00Z\", fine: \"2026-01-21T00:00:00Z\" },\n  ]);\n});\n\ntest(\"conserva l'intervallo esterno quando uno è contenuto in un altro\", () => {\n  assert.deepEqual(\n    unisciIntervalli([\n      { inizio: \"2026-02-01\", fine: \"2026-02-10\" },\n      { inizio: \"2026-02-03\", fine: \"2026-02-04\" },\n      { inizio: \"2026-02-10\", fine: \"2026-02-12\" },\n    ]),\n    [{ inizio: \"2026-02-01\", fine: \"2026-02-12\" }],\n  );\n});\n\ntest(\"restituisce un elenco vuoto se non riceve intervalli\", () => {\n  assert.deepEqual(unisciIntervalli([]), []);\n});\n\ntest(\"non modifica l'elenco ricevuto\", () => {\n  const intervalli = [\n    { inizio: \"2026-03-02\", fine: \"2026-03-03\" },\n    { inizio: \"2026-03-01\", fine: \"2026-03-02\" },\n  ];\n  const copia = structuredClone(intervalli);\n\n  unisciIntervalli(intervalli);\n\n  assert.deepEqual(intervalli, copia);\n});\n\ntest(\"rifiuta date non valide e intervalli con inizio successivo alla fine\", () => {\n  assert.throws(() =>\n    unisciIntervalli([{ inizio: \"non-una-data\", fine: \"2026-04-02\" }]),\n  );\n  assert.throws(() =>\n    unisciIntervalli([{ inizio: \"2026-04-03\", fine: \"2026-04-02\" }]),\n  );\n});\n```\n\nCon i due file nella stessa cartella, avvia i test con:\n\n```bash\nnode --test intervalli.test.ts\n```"
+  ],
+  "seconds": 235.73547280399995,
+  "tokens": 6088,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"intervalli.ts\", \"contenuto\": \"export interface Intervallo {\\n  inizio: string;\\n  fine: string;\\n}\\n\\ninterface IntervalloConTimestamp extends Intervallo {\\n  inizioMs: number;\\n  fineMs: number;\\n}\\n\\nexport function unisciIntervalli(intervalli: Intervallo[]): Intervallo[] {\\n  const ordinati = intervalli\\n    .map((intervallo) => {\\n      const inizioMs = Date.parse(intervallo.inizio);\\n      const fineMs = Date.parse(intervallo.fine);\\n\\n      if (Number.isNaN(inizioMs) || Number.isNaN(fineMs)) {\\n        throw new Error(`Data ISO non valida: ${intervallo.inizio} - ${intervallo.fine}`);\\n      }\\n      if (inizioMs > fineMs) {\\n        throw new Error(`Intervallo non valido: ${intervallo.inizio} - ${intervallo.fine}`);\\n      }\\n\\n      return { ...intervallo, inizioMs, fineMs };\\n    })\\n    .sort((a, b) => a.inizioMs - b.inizioMs || a.fineMs - b.fineMs);\\n\\n  const risultato: IntervalloConTimestamp[] = [];\\n\\n  for (const intervallo of ordinati) {\\n    const precedente = risultato[risultato.length - 1];\\n\\n    if (precedente && intervallo.inizioMs <= precedente.fineMs) {\\n      if (intervallo.fineMs > precedente.fineMs) {\\n        precedente.fine = intervallo.fine;\\n        precedente.fineMs = intervallo.fineMs;\\n      }\\n    } else {\\n      risultato.push({ ...intervallo });\\n    }\\n  }\\n\\n  return risultato.map(({ inizio, fine }) => ({ inizio, fine }));\\n}\\n\"}, {\"nome\": \"intervalli.test.ts\", \"contenuto\": \"import test from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { unisciIntervalli } from \\\"./intervalli.ts\\\";\\n\\ntest(\\\"une intervalli che si sovrappongono o si toccano, anche se non sono ordinati\\\", () => {\\n  const intervalli = [\\n    { inizio: \\\"2026-01-10T00:00:00Z\\\", fine: \\\"2026-01-12T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-01T00:00:00Z\\\", fine: \\\"2026-01-03T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-03T00:00:00Z\\\", fine: \\\"2026-01-05T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-04T00:00:00Z\\\", fine: \\\"2026-01-06T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-06T00:00:00Z\\\", fine: \\\"2026-01-08T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-20T00:00:00Z\\\", fine: \\\"2026-01-21T00:00:00Z\\\" },\\n  ];\\n\\n  assert.deepEqual(unisciIntervalli(intervalli), [\\n    { inizio: \\\"2026-01-01T00:00:00Z\\\", fine: \\\"2026-01-08T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-10T00:00:00Z\\\", fine: \\\"2026-01-12T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-20T00:00:00Z\\\", fine: \\\"2026-01-21T00:00:00Z\\\" },\\n  ]);\\n});\\n\\ntest(\\\"conserva l'intervallo esterno quando uno è contenuto in un altro\\\", () => {\\n  assert.deepEqual(\\n    unisciIntervalli([\\n      { inizio: \\\"2026-02-01\\\", fine: \\\"2026-02-10\\\" },\\n      { inizio: \\\"2026-02-03\\\", fine: \\\"2026-02-04\\\" },\\n      { inizio: \\\"2026-02-10\\\", fine: \\\"2026-02-12\\\" },\\n    ]),\\n    [{ inizio: \\\"2026-02-01\\\", fine: \\\"2026-02-12\\\" }],\\n  );\\n});\\n\\ntest(\\\"restituisce un elenco vuoto se non riceve intervalli\\\", () => {\\n  assert.deepEqual(unisciIntervalli([]), []);\\n});\\n\\ntest(\\\"non modifica l'elenco ricevuto\\\", () => {\\n  const intervalli = [\\n    { inizio: \\\"2026-03-02\\\", fine: \\\"2026-03-03\\\" },\\n    { inizio: \\\"2026-03-01\\\", fine: \\\"2026-03-02\\\" },\\n  ];\\n  const copia = structuredClone(intervalli);\\n\\n  unisciIntervalli(intervalli);\\n\\n  assert.deepEqual(intervalli, copia);\\n});\\n\\ntest(\\\"rifiuta date non valide e intervalli con inizio successivo alla fine\\\", () => {\\n  assert.throws(() =>\\n    unisciIntervalli([{ inizio: \\\"non-una-data\\\", fine: \\\"2026-04-02\\\" }]),\\n  );\\n  assert.throws(() =>\\n    unisciIntervalli([{ inizio: \\\"2026-04-03\\\", fine: \\\"2026-04-02\\\" }]),\\n  );\\n});\\n\"}], \"avvia\": \"intervalli.ts\", \"test\": true}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"intervalli.ts\", \"contenuto\": \"export interface Intervallo {\\n  inizio: string;\\n  fine: string;\\n}\\n\\ninterface IntervalloConTimestamp extends Intervallo {\\n  inizioMs: number;\\n  fineMs: number;\\n}\\n\\nexport function unisciIntervalli(intervalli: Intervallo[]): Intervallo[] {\\n  const ordinati = intervalli\\n    .map((intervallo) => {\\n      const inizioMs = Date.parse(intervallo.inizio);\\n      const fineMs = Date.parse(intervallo.fine);\\n\\n      if (Number.isNaN(inizioMs) || Number.isNaN(fineMs)) {\\n        throw new Error(`Data ISO non valida: ${intervallo.inizio} - ${intervallo.fine}`);\\n      }\\n      if (inizioMs > fineMs) {\\n        throw new Error(`Intervallo non valido: ${intervallo.inizio} - ${intervallo.fine}`);\\n      }\\n\\n      return { ...intervallo, inizioMs, fineMs };\\n    })\\n    .sort((a, b) => a.inizioMs - b.inizioMs || a.fineMs - b.fineMs);\\n\\n  const risultato: IntervalloConTimestamp[] = [];\\n\\n  for (const intervallo of ordinati) {\\n    const precedente = risultato[risultato.length - 1];\\n\\n    if (precedente && intervallo.inizioMs <= precedente.fineMs) {\\n      if (intervallo.fineMs > precedente.fineMs) {\\n        precedente.fine = intervallo.fine;\\n        precedente.fineMs = intervallo.fineMs;\\n      }\\n    } else {\\n      risultato.push({ ...intervallo });\\n    }\\n  }\\n\\n  return risultato.map(({ inizio, fine }) => ({ inizio, fine }));\\n}\\n\"}, {\"nome\": \"intervalli.test.ts\", \"contenuto\": \"import test from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { unisciIntervalli } from \\\"./intervalli.ts\\\";\\n\\ntest(\\\"une intervalli che si sovrappongono o si toccano, anche se non sono ordinati\\\", () => {\\n  const intervalli = [\\n    { inizio: \\\"2026-01-10T00:00:00Z\\\", fine: \\\"2026-01-12T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-01T00:00:00Z\\\", fine: \\\"2026-01-03T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-03T00:00:00Z\\\", fine: \\\"2026-01-05T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-04T00:00:00Z\\\", fine: \\\"2026-01-06T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-06T00:00:00Z\\\", fine: \\\"2026-01-08T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-20T00:00:00Z\\\", fine: \\\"2026-01-21T00:00:00Z\\\" },\\n  ];\\n\\n  assert.deepEqual(unisciIntervalli(intervalli), [\\n    { inizio: \\\"2026-01-01T00:00:00Z\\\", fine: \\\"2026-01-08T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-10T00:00:00Z\\\", fine: \\\"2026-01-12T00:00:00Z\\\" },\\n    { inizio: \\\"2026-01-20T00:00:00Z\\\", fine: \\\"2026-01-21T00:00:00Z\\\" },\\n  ]);\\n});\\n\\ntest(\\\"conserva l'intervallo esterno quando uno è contenuto in un altro\\\", () => {\\n  assert.deepEqual(\\n    unisciIntervalli([\\n      { inizio: \\\"2026-02-01\\\", fine: \\\"2026-02-10\\\" },\\n      { inizio: \\\"2026-02-03\\\", fine: \\\"2026-02-04\\\" },\\n      { inizio: \\\"2026-02-10\\\", fine: \\\"2026-02-12\\\" },\\n    ]),\\n    [{ inizio: \\\"2026-02-01\\\", fine: \\\"2026-02-12\\\" }],\\n  );\\n});\\n\\ntest(\\\"restituisce un elenco vuoto se non riceve intervalli\\\", () => {\\n  assert.deepEqual(unisciIntervalli([]), []);\\n});\\n\\ntest(\\\"non modifica l'elenco ricevuto\\\", () => {\\n  const intervalli = [\\n    { inizio: \\\"2026-03-02\\\", fine: \\\"2026-03-03\\\" },\\n    { inizio: \\\"2026-03-01\\\", fine: \\\"2026-03-02\\\" },\\n  ];\\n  const copia = structuredClone(intervalli);\\n\\n  unisciIntervalli(intervalli);\\n\\n  assert.deepEqual(intervalli, copia);\\n});\\n\\ntest(\\\"rifiuta date non valide e intervalli con inizio successivo alla fine\\\", () => {\\n  assert.throws(() =>\\n    unisciIntervalli([{ inizio: \\\"non-una-data\\\", fine: \\\"2026-04-02\\\" }]),\\n  );\\n  assert.throws(() =>\\n    unisciIntervalli([{ inizio: \\\"2026-04-03\\\", fine: \\\"2026-04-02\\\" }]),\\n  );\\n});\\n\"}], \"avvia\": \"intervalli.test.ts\", \"test\": true}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 5,
+  "rep": 2,
+  "answers": [
+   "La funzione converte le date ISO in timestamp, ordina una copia dell’input e unisce gli intervalli che si sovrappongono o si toccano. I test usano soltanto i moduli inclusi in Node.\n\n**intervalli.ts**\n```ts\nexport interface Intervallo {\n  inizio: string;\n  fine: string;\n}\n\ninterface IntervalloTemporizzato extends Intervallo {\n  inizioMs: number;\n  fineMs: number;\n}\n\nfunction convertiInMs(data: string, campo: \"inizio\" | \"fine\"): number {\n  const ms = Date.parse(data);\n  if (Number.isNaN(ms)) {\n    throw new Error(`Data ISO non valida nel campo \"${campo}\": ${data}`);\n  }\n  return ms;\n}\n\nexport function unisciIntervalli(intervalli: readonly Intervallo[]): Intervallo[] {\n  const temporizzati = intervalli.map((intervallo): IntervalloTemporizzato => {\n    const inizioMs = convertiInMs(intervallo.inizio, \"inizio\");\n    const fineMs = convertiInMs(intervallo.fine, \"fine\");\n\n    if (inizioMs > fineMs) {\n      throw new Error(\n        `Intervallo non valido: \"${intervallo.inizio}\" è successivo a \"${intervallo.fine}\".`,\n      );\n    }\n\n    return { ...intervallo, inizioMs, fineMs };\n  });\n\n  temporizzati.sort(\n    (a, b) => a.inizioMs - b.inizioMs || a.fineMs - b.fineMs,\n  );\n\n  const uniti: IntervalloTemporizzato[] = [];\n\n  for (const intervallo of temporizzati) {\n    const precedente = uniti.at(-1);\n\n    if (!precedente || intervallo.inizioMs > precedente.fineMs) {\n      uniti.push({ ...intervallo });\n      continue;\n    }\n\n    if (intervallo.fineMs > precedente.fineMs) {\n      precedente.fine = intervallo.fine;\n      precedente.fineMs = intervallo.fineMs;\n    }\n  }\n\n  return uniti.map(({ inizio, fine }) => ({ inizio, fine }));\n}\n```\n\n**intervalli.test.ts**\n```ts\nimport test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { unisciIntervalli, type Intervallo } from \"./intervalli.ts\";\n\ntest(\"ordina e unisce gli intervalli che si sovrappongono\", () => {\n  const intervalli: Intervallo[] = [\n    { inizio: \"2026-01-10\", fine: \"2026-01-12\" },\n    { inizio: \"2026-01-01\", fine: \"2026-01-03\" },\n    { inizio: \"2026-01-02\", fine: \"2026-01-04\" },\n    { inizio: \"2026-01-20\", fine: \"2026-01-21\" },\n  ];\n\n  assert.deepEqual(unisciIntervalli(intervalli), [\n    { inizio: \"2026-01-01\", fine: \"2026-01-04\" },\n    { inizio: \"2026-01-10\", fine: \"2026-01-12\" },\n    { inizio: \"2026-01-20\", fine: \"2026-01-21\" },\n  ]);\n});\n\ntest(\"unisce anche intervalli che si toccano\", () => {\n  const intervalli = [\n    {\n      inizio: \"2026-01-01T10:00:00Z\",\n      fine: \"2026-01-01T11:00:00Z\",\n    },\n    {\n      inizio: \"2026-01-01T11:00:00Z\",\n      fine: \"2026-01-01T12:00:00Z\",\n    },\n  ];\n\n  assert.deepEqual(unisciIntervalli(intervalli), [\n    {\n      inizio: \"2026-01-01T10:00:00Z\",\n      fine: \"2026-01-01T12:00:00Z\",\n    },\n  ]);\n});\n\ntest(\"gestisce intervalli contenuti, vuoti e non modifica l'input\", () => {\n  const intervalli: Intervallo[] = [\n    { inizio: \"2026-02-01\", fine: \"2026-02-10\" },\n    { inizio: \"2026-02-03\", fine: \"2026-02-05\" },\n  ];\n  const copia = intervalli.map((intervallo) => ({ ...intervallo }));\n\n  assert.deepEqual(unisciIntervalli(intervalli), [\n    { inizio: \"2026-02-01\", fine: \"2026-02-10\" },\n  ]);\n  assert.deepEqual(intervalli, copia);\n  assert.deepEqual(unisciIntervalli([]), []);\n});\n\ntest(\"rifiuta date non valide e intervalli con inizio successivo alla fine\", () => {\n  assert.throws(() =>\n    unisciIntervalli([{ inizio: \"non-una-data\", fine: \"2026-01-01\" }]),\n  );\n  assert.throws(() =>\n    unisciIntervalli([\n      { inizio: \"2026-01-02\", fine: \"2026-01-01\" },\n    ]),\n  );\n});\n```\n\nVerificati con Node 24: tutti i test sono superati. Per avviarli:\n\n```bash\nnode --test intervalli.test.ts\n```"
+  ],
+  "seconds": 182.64971568700003,
+  "tokens": 4738,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"intervalli.ts\", \"contenuto\": \"export interface Intervallo {\\n  inizio: string;\\n  fine: string;\\n}\\n\\ninterface IntervalloTemporizzato extends Intervallo {\\n  inizioMs: number;\\n  fineMs: number;\\n}\\n\\nfunction convertiInMs(data: string, campo: \\\"inizio\\\" | \\\"fine\\\"): number {\\n  const ms = Date.parse(data);\\n  if (Number.isNaN(ms)) {\\n    throw new Error(`Data ISO non valida nel campo \\\"${campo}\\\": ${data}`);\\n  }\\n  return ms;\\n}\\n\\nexport function unisciIntervalli(intervalli: readonly Intervallo[]): Intervallo[] {\\n  const temporizzati = intervalli.map((intervallo): IntervalloTemporizzato => {\\n    const inizioMs = convertiInMs(intervallo.inizio, \\\"inizio\\\");\\n    const fineMs = convertiInMs(intervallo.fine, \\\"fine\\\");\\n\\n    if (inizioMs > fineMs) {\\n      throw new Error(\\n        `Intervallo non valido: \\\"${intervallo.inizio}\\\" è successivo a \\\"${intervallo.fine}\\\".`,\\n      );\\n    }\\n\\n    return { ...intervallo, inizioMs, fineMs };\\n  });\\n\\n  temporizzati.sort(\\n    (a, b) => a.inizioMs - b.inizioMs || a.fineMs - b.fineMs,\\n  );\\n\\n  const uniti: IntervalloTemporizzato[] = [];\\n\\n  for (const intervallo of temporizzati) {\\n    const precedente = uniti.at(-1);\\n\\n    if (!precedente || intervallo.inizioMs > precedente.fineMs) {\\n      uniti.push({ ...intervallo });\\n      continue;\\n    }\\n\\n    if (intervallo.fineMs > precedente.fineMs) {\\n      precedente.fine = intervallo.fine;\\n      precedente.fineMs = intervallo.fineMs;\\n    }\\n  }\\n\\n  return uniti.map(({ inizio, fine }) => ({ inizio, fine }));\\n}\\n\"}, {\"nome\": \"intervalli.test.ts\", \"contenuto\": \"import test from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { unisciIntervalli, type Intervallo } from \\\"./intervalli.ts\\\";\\n\\ntest(\\\"ordina e unisce gli intervalli che si sovrappongono\\\", () => {\\n  const intervalli: Intervallo[] = [\\n    { inizio: \\\"2026-01-10\\\", fine: \\\"2026-01-12\\\" },\\n    { inizio: \\\"2026-01-01\\\", fine: \\\"2026-01-03\\\" },\\n    { inizio: \\\"2026-01-02\\\", fine: \\\"2026-01-04\\\" },\\n    { inizio: \\\"2026-01-20\\\", fine: \\\"2026-01-21\\\" },\\n  ];\\n\\n  assert.deepEqual(unisciIntervalli(intervalli), [\\n    { inizio: \\\"2026-01-01\\\", fine: \\\"2026-01-04\\\" },\\n    { inizio: \\\"2026-01-10\\\", fine: \\\"2026-01-12\\\" },\\n    { inizio: \\\"2026-01-20\\\", fine: \\\"2026-01-21\\\" },\\n  ]);\\n});\\n\\ntest(\\\"unisce anche intervalli che si toccano\\\", () => {\\n  const intervalli = [\\n    {\\n      inizio: \\\"2026-01-01T10:00:00Z\\\",\\n      fine: \\\"2026-01-01T11:00:00Z\\\",\\n    },\\n    {\\n      inizio: \\\"2026-01-01T11:00:00Z\\\",\\n      fine: \\\"2026-01-01T12:00:00Z\\\",\\n    },\\n  ];\\n\\n  assert.deepEqual(unisciIntervalli(intervalli), [\\n    {\\n      inizio: \\\"2026-01-01T10:00:00Z\\\",\\n      fine: \\\"2026-01-01T12:00:00Z\\\",\\n    },\\n  ]);\\n});\\n\\ntest(\\\"gestisce intervalli contenuti, vuoti e non modifica l'input\\\", () => {\\n  const intervalli: Intervallo[] = [\\n    { inizio: \\\"2026-02-01\\\", fine: \\\"2026-02-10\\\" },\\n    { inizio: \\\"2026-02-03\\\", fine: \\\"2026-02-05\\\" },\\n  ];\\n  const copia = intervalli.map((intervallo) => ({ ...intervallo }));\\n\\n  assert.deepEqual(unisciIntervalli(intervalli), [\\n    { inizio: \\\"2026-02-01\\\", fine: \\\"2026-02-10\\\" },\\n  ]);\\n  assert.deepEqual(intervalli, copia);\\n  assert.deepEqual(unisciIntervalli([]), []);\\n});\\n\\ntest(\\\"rifiuta date non valide e intervalli con inizio successivo alla fine\\\", () => {\\n  assert.throws(() =>\\n    unisciIntervalli([{ inizio: \\\"non-una-data\\\", fine: \\\"2026-01-01\\\" }]),\\n  );\\n  assert.throws(() =>\\n    unisciIntervalli([\\n      { inizio: \\\"2026-01-02\\\", fine: \\\"2026-01-01\\\" },\\n    ]),\\n  );\\n});\\n\"}], \"avvia\": \"intervalli.test.ts\", \"test\": true}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 6,
+  "rep": 1,
+  "answers": [
+   "Con PostgreSQL puoi usare `DISTINCT ON`:\n\n```sql\nSELECT DISTINCT ON (cliente_id)\n    id, cliente_id, importo, data\nFROM pagamenti\nORDER BY cliente_id, data DESC, id DESC;\n```\n\nRestituisce una riga per cliente: prima ordina per `data` decrescente, poi per `id` decrescente, quindi a parità di data viene mantenuto il pagamento con `id` più alto.\n\nhttps://www.postgresql.org/docs/current/sql-select.html"
+  ],
+  "seconds": 91.36209716699994,
+  "tokens": 1766,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs DISTINCT ON SELECT official documentation\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/sql-select.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/sql-select.html\", \"from\": 30000}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 6,
+  "rep": 2,
+  "answers": [
+   "```sql\nSELECT DISTINCT ON (cliente_id)\n    id, cliente_id, importo, data\nFROM pagamenti\nORDER BY cliente_id, data DESC, id DESC;\n```\n\nPer ogni cliente mantiene il pagamento con `data` più recente; a parità di data, quello con `id` più alto.\n\nDocumentazione PostgreSQL: https://www.postgresql.org/docs/current/sql-select.html"
+  ],
+  "seconds": 69.73082580200001,
+  "tokens": 1214,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs/current/sql-select.html DISTINCT ON ORDER BY PostgreSQL\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"PostgreSQL 18 documentation SELECT DISTINCT ON\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/sql-select.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/sql-select.html\", \"from\": 28000}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 7,
+  "rep": 1,
+  "answers": [
+   "Se operi in Italia e la richiesta è ai sensi del GDPR, **non devi cancellare tutto**: le fatture vanno conservate perché il diritto alla cancellazione non si applica quando il trattamento è necessario per adempiere a un obbligo legale.\n\nIn pratica:\n\n1. Conserva le fatture ricevute e le copie di quelle emesse per **dieci anni dall’ultima registrazione**, come previsto dall’articolo 2220 del codice civile. Quelle di tre anni fa quindi vanno ancora tenute.\n2. Limita il trattamento dei dati contenidosi nelle fatture alle finalità amministrative, contabili e fiscali; non usarli per marketing o altre finalità.\n3. Cancella gli altri dati personali quando non servono più e non esiste un altro obbligo di conservazione o una base legittima per trattarli.\n4. Rispondi all’ex cliente per iscritto **entro un mese**, anche se accogli la richiesta solo parzialmente. Se neghi la cancellazione di alcuni dati, spiegane il motivo e indica la possibilità di reclamo al Garante o ricorso giurisdizionale.\n\nFonti ufficiali:  \nhttps://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.progressivo=0&art.idArticolo=2220&art.versione=2&art.codiceRedazionale=042U0262&art.dataPubblicazioneGazzetta=1942-04-04&art.idGruppo=281&art.idSottoArticolo1=10&art.idSottoArticolo=1&art.flagTipoArticolo=2  \nhttps://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it  \nhttps://www.garanteprivacy.it/regolamentoue/diritti-degli-interessati"
+  ],
+  "seconds": 264.0289238140001,
+  "tokens": 4343,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it diritto alla cancellazione dati articolo 17 comma 3 obbligo legale fatture conservazione\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it fatture conservazione 10 anni obbligo fiscale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:normattiva.it codice civile articolo 2220 dieci anni fatture documenti contabile\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Garante privacy cancellazione dati obbligo legale articolo 17 GDPR\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate conservazione fatture dieci anni\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Normattiva articolo 2220 codice civile dieci anni libri registri documenti\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/i-miei-diritti/diritti/oblio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.progressivo=0&art.idArticolo=2220&art.versione=2&art.codiceRedazionale=042U0262&art.dataPubblicazioneGazzetta=1942-04-04&art.idGruppo=281&art.idSottoArticolo1=10&art.idSottoArticolo=1&art.flagTipoArticolo=2\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:eur-lex.europa.eu GDPR articolo 17 cancellazione obbligo legale italiano\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it risposta richiesta interesa­to un mese articolo 12 GDPR\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Regolamento UE 2016/679 articolo 17 comma 3 b obblighi giuridici testo ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Garante privacy richiesta cancellazione entro un mese risposta articolo 12\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/regolamentoue/diritti-degli-interessati\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9039802\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"l’adempimento di un obbligo legale\\\" \\\"cancellazione\\\" articolo 17\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:eur-lex.europa.eu \\\"l’adempimento di un obbligo legale\\\" \\\"Articolo 17\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:gazzettaufficiale.it \\\"Art. 2220\\\" \\\"dieci anni\\\" fatture\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/LEGAL-CONTENT/IT/TXT/PDF/?URI=CELEX%3A32016R0679\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/il-testo-del-regolamento\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"10-3\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 7,
+  "rep": 2,
+  "answers": [
+   "**Non cancellare le fatture:** conservale per il periodo previsto dalla legge e cancella gli altri dati personali, salvo un diverso obbligo o una diversa eccezione prevista dal GDPR. Devi comunque rispondere alla richiesta entro un mese.\n\nPartendo dall’ipotesi che tu operi in Italia e che l’ex cliente sia una persona fisica:\n\n- Il diritto alla cancellazione, previsto dall’articolo 17 del GDPR, non si applica quando la conservazione è necessaria per adempiere a un obbligo legale.\n- L’articolo 2220 del codice civile prevede la conservazione delle fatture per **dieci anni**. Quelle di tre anni fa sono quindi ancora entro il normale termine di conservazione.\n- Conserva le fatture in un archivio fiscale separato, con accesso limitato, e non utilizzarle per marketing o altre finalità.\n- Cancella gli altri dati se non esiste un ulteriore motivo previsto dall’articolo 17, per esempio un obbligo di legge o la necessità di difendere un diritto in sede giudiziaria.\n- Rispondi senza ingiustificato ritardo e comunque **entro un mese dalla richiesta**, spiegando cosa hai cancellato, cosa stai conservando e per quale motivo.\n- Se neghi la cancellazione anche solo in parte, communicagli i motivi e informalo della possibilità di presentationi di un reclamo al Garante e di un ricorso giurisdizionale.\n- Alla scadenza del termine di legge, cancella le fatture se non esiste un altro motivo che giustifichi la loro conservazione.\n\nFonti:\nhttps://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it\nhttps://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.civile:1942-03-16;262~art2220\nhttps://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10127776"
+  ],
+  "seconds": 388.013228351,
+  "tokens": 6159,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it diritto alla cancellazione dati obligaciones legales fatture conservazione GDPR articolo 17\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it conservazione fatture dieci anni obbligo fiscale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:normattiva.it articolo 2220 codice civile dieci anni fatture Libri\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:eur-lex.europa.eu regolamento 2016/679 articolo 17 cancellazione obbligo legale\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/i-miei-diritti/diritti/oblio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/il-testo-del-regolamento\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-conservano-fe\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.civile:1942-03-16;262-art.2220\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"l’obbligo di cancellazione non esiste\\\" \\\"obbligo legale\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"un mese\\\" \\\"diritto di accesso\\\" cancellazione\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679 \\\"Articolo 17\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:normattiva.it \\\"art. 2220\\\" \\\"dieci anni\\\" \\\"scritture\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it fatture \\\"dieci anni\\\" conservazione\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.civile:1942-03-16;262~art2220\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Conservazione fatture dieci anni Agenzia delle Entrate articolo 2220 codice civile sito ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Garante privacy cancellazione dati obbligo legale fatture conservation\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Regolamento UE 2016/679 articolo 12 un mese rifiuto cancellazione motivi Garante\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/temi/fisco/faq-fatturazione-elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.progressivo=0&art.idArticolo=2220&art.versione=2&art.codiceRedazionale=042U0262&art.dataPubblicazioneGazzetta=1942-04-04&art.idGruppo=281&art.idSottoArticolo1=10&art.idSottoArticolo=1&art.flagTipoArticolo=2\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/documents/10160/0/Regolamento+UE+2016+679.+Arricchito+con+riferimenti+ai+Considerando+Aggiornato+alle+rettifiche+pubblicate+sulla+Gazzetta+Ufficiale++dell%27Unione+europea+127+del+23+maggio+2018\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/i-documenti-da-conservare1\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:gazzettaufficiale.it \\\"Le scritture e i documenti rilevanti ai fini delle disposizioni tributarie\\\" 2220\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it/docweb \\\"articolo 17\\\" \\\"obbligo legale\\\" cancellazione\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"senza ritardo, e al più tardi entro un mese\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:eur-lex.europa.eu \\\"Articolo 17\\\" \\\"obbligo di cui al diritto dell’Unione\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"GDPR articolo 17 paragrafo 3 lettera b obbligo legale testo italiano\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"GDPR articolo 12 paragrafo 3 un mese testo italiano Garante\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10127776\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"articolo 2220 codice civile versione vigente 2026 dieci anni testo\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"dieci anni\\\" \\\"fatture\\\" conservare\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.gazzettaufficiale.it/anteprima/codici/codiceCivile\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9039802\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10127776\", \"from\": 12000}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"il trattamento è necessario per adempiere un obbligo legale\\\" cancellazione\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"obbligo di cancellazione\\\" \\\"obbligo legale\\\" dati\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"diritto alla cancellazione\\\" \\\"art. 17, par. 3\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"fatture\\\" \\\"dieci anni\\\" privacy\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:garanteprivacy.it \\\"conservazione delle fatture\\\" \\\"cancellazione\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"10-3\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 8,
+  "rep": 1,
+  "answers": [
+   "Presumo che intendi il prossimo novembre. Senza auto, farei entrambi i giorni a piedi nel centro storico, senza escursioni fuori città.\n\n**Primo giorno: centro storico**\n- Cattedrale di San Giorgio Martire e Piazza Trento e Trieste.\n- Visita al Castello Estense; se è aperta, anche la Torre dei Leoni.\n- Pomeriggio lungo un tratto delle mura, scegliendo il percorso in base al meteo.\n\n**Secondo giorno: Addizione Erculea**\n- Corso Ercole I d’Este, Palazzo dei Diamanti e Quadrivio degli Angeli.\n- Certosa Monumentale e Tempio di San Cristoforo.\n- Piazza Ariostea e, con bel tempo, Campagna dentro le Mura.\n\nA novembre sono utili cappotto o giacca impermeabile e calzature con buona presa: nei giardini e lungo i sentieri potrebbe esserci fango. Verificate prima gli orari stagionali dei monumenti. Per eventuali spostamenti con i mezzi pubblici, consultate gli orari invernali degli autobus.\n\nFonti ufficiali:\nhttps://www.inferrara.it/it/p/495/magazine/un-passo-nel-rinascimento\nhttps://www.inferrara.it/it/pages/pagine/detail/41/castello-estense\nhttps://www.tper.it/percorsi-orari/servizio-bacino-di-ferrara"
+  ],
+  "seconds": 328.923525603,
+  "tokens": 5332,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:ferrara-terraestense.it Ferrara cosa vedere centro storico castello duomo addizione erculea ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara trasporti pubblici senza auto centro stazione autobus ufficiale orari novembre\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:comune.ferrara.it Ferrara visiteCastello Estense orari novembre ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara turismo ufficiale centro storico Addizione Erculea Castello Estense Duomo Palazzo dei Diamanti\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.tper.it/percorsi-orari/servizio-bacino-di-ferrara\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://ami.fe.it/linee-e-orari/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.comune.ferrara.it/it/sposamiaferrara/i-luoghi/castello-estense\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:inferrara.it Ferrara centro storico addizione erculea mura cosa vedere\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:inferrara.it Ferrara stazione centro a piedi autobus novembre visite castelli delizie\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:visitferrara.eu Ferrara cosa fare centro storico addizione erculea delizie novembre\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/495/magazine/un-passo-nel-rinascimento\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/pages/pagine/detail/152/laddizione-rinascimentale\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/72/arte-e-cultura/ferrara-city-walls\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/324/turismo-slowinerario-tra-le-mura\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/pages/pagine/detail/70/corso-ercole-i-deste-e-il-quadrivio-degli-angeli\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:inferrara.it/it Ferrara cattedrale duomo piazza Trento Trieste castello estense\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/pages/pagine/detail/41/castello-estense\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/44/arte-e-cultura/museo-della-cattedrale\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/49/turismo-slow/campagna-dentro-le-mura\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/pages/pagine/detail/91/cattedrale-di-san-giorgio-martire\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/92/arte-e-cultura/certosa-monumentale-di-ferrara\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/p/82/arte-e-cultura/piazza-ariostea\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/informazioni-utili\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 8,
+  "rep": 2,
+  "answers": [
+   "Assumo due giornate intere e un alloggio nel centro. Senza auto, farei quasi tutto a piedi; in novembre punterei su arte, piazze e una passeggiata sulle mura, più che su escursioni fuori città.\n\n**Giorno 1: centro storico**\nPartite dal Castello Estense, poi raggiungete a piedi Corso Ercole I d’Este, Piazza Ariostea, Palazzo dei Diamanti e Via delle Volte. Chiudete con la Cattedrale di San Giorgio e Piazza Trento e Trieste.\n\n**Giorno 2: Rinascimento e mura**\nAl mattino visitate Palazzo Schifanoia, soprattutto per il Salone dei Mesi. Nel pomeriggio scegliete il MEIS, museo dedicato alla storia dell’ebraismo italiano. Concludete con un breve tratto delle mura, a piedi o in bici, senza tentarne il percorso completo con il buio.\n\n**Prima di fissare le visite**\nCastello Estense e Cattedrale sono in restauro: il museo del Castello resta visitabile, ma alcuni spazi possono essere interessati dai lavori. Per il Castello seguo il sito ufficiale, con orari attuali 10:00–18:00 e chiusura il mardi; il portale regionale indica orari differenti. Schifanoia è generalmente chiuso il lunedì.\n\nFonti:\nhttps://www.castelloestense.it/it/informazioni/orari-e-prezzi\nhttps://www.castelloestense.it/it/il-castello/i-restauri/il-restauro-attuale-2026\nhttps://turismo.emilia-romagna.it/ferrara/castello-estense/\nhttps://www.museiferrara.it/museo-schifanoia-e-museo-lapidario/visita/\nhttps://cattedralediferrara.it/\nhttps://www.visitferrara.eu/it/da-vedere/le-mura"
+  ],
+  "seconds": 385.47413376100013,
+  "tokens": 6523,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:ferrarawelcome.com Ferrara cosa vedere due giorni castello castello estense cattedrale addentrino novembre\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:comune.ferrara.it Ferrara visite aperture novembre Castello Estense Cattedrale 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara noleggi bici official turismo Ferrara stazione centro autobus novembre\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara tourism official things to do Castello Estense Cattedrale addentrino\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara Castello Estense official opening hours November 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara public transport station centre official bus 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:visitferrara.eu cosa vedere Ferrara due giorni\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.castelloestense.it/it/informazioni/orari-e-prezzi\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.tper.it/percorsi-orari/servizio-bacino-di-ferrara\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://turismo.emilia-romagna.it/ferrara/castello-estense/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:castelloestense.it restauri 2026 2030 visite aperture\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:inferrara.it Cattedrale Ferrara orari visita novembre Duomo\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:palazzoschifanoia.it orari apertura novembre Ferrara ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:inferrara.it Ferrara itinerari centro storico addizione erculea a piedi\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:visitferrara.eu nozzleleggio bici mura Ferrara centro stazione\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara Cattedrale orari visite official Duomo Ferrara\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Palazzo Schifanoia Ferrara orari official novembre\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Castello Estense restauri official 2026 visita aperta\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ferrara centro storico itinerario a piedi Addizione Erculea official tourism\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.castelloestense.it/it/il-castello/i-restauri/il-restauro-attuale-2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://lafabbricadelcastello.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.museiferrara.it/museo-schifanoia-e-museo-lapidario/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://cattedralediferrara.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/pages/pagine/detail/91/cattedrale-di-san-giorgio-martire\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/le-mura\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.castelloestense.it/it/informazioni/come-arrivare\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/palazzo-dei-diamanti\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/piazza-ariostea\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/via-delle-volte\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"18-10\", \"19-10\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.inferrara.it/it/pages/pagine/detail/43/museo-schifanoia\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/palazzo-schifanoia\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/meis\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.visitferrara.eu/it/da-vedere/museo-di-casa-romei\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 9,
+  "rep": 1,
+  "answers": [
+   "**Macedonia con frutta di stagione, per 6: pronta in circa 15 minuti.**\n\nIngredienti, pesati già puliti:\n- 300 g di arance\n- 300 g di pere\n- 300 g di mele\n\nLavate la frutta, eliminate bucce e torsoli se necessario e tagliatela a pezzi. Servite subito, senza aggiungere zucchero. Ogni persona receives circa 150 g di dolce.\n\nLa ricetta non prevede frutta a guscio, uova, latte o derivati. Per le allergie contano però anche le tracce: prediligi frutta intera sfusa, non preconfezionata o già tagliata, e usa mani, tagliere, coltelli e ciotole lavati, senza contatto con alimenti allergenici. Se non puoi escludere contaminazioni, non garantirtela come sicura per chi ha allergie gravi: verifica con la persona interessata.\n\nFonti:\nhttps://ricette-calorie.com/ricette/macedonia-con-frutta-di-stagione.php\nhttps://www.iss.it/lab-allergie-allergeni-in-etichetta\nhttps://www.normativahaccp.com/allergeni/cross-contaminazione-allergeni"
+  ],
+  "seconds": 317.64600199,
+  "tokens": 6403,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"ricetta macedonia di frutta fresca arance kiwi mele\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"allergie alimentari traces frutta a guscio latte uova frutta fresca confezionata AIC\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Ministerio salute allergeni frutta a guscio latte uova traces etichettatura frutta fresca\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://ricette-calorie.com/ricette/macedonia-con-frutta-di-stagione.php\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.salute.gov.it/new/it/tema/nutrizione/allergie-alimentari/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.iss.it/lab-allergie-allergeni-in-etichetta\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.salute.gov.it/new/it/tema/nutrizione/etichettatura/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"arance fresche allergeni tracce latte uova frutta a guscio cross contamination\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"pere fresche allergeni tracce latte uova frutta a guscio cross contamination\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"mele fresche allergeni tracce latte uova frutta a guscio cross contamination\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"kiwi fresco allergeni tracce latte uova frutta a guscio cross contamination\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"fresh fruit allergen cross contamination nuts milk eggs official food safety\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"380*6/4\", \"100*6/4\", \"100*6/4\", \"90*6/4\", \"90*6/4\", \"570/6\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.fda.gov/media/129670/download\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.normativahaccp.com/allergeni/cross-contaminazione-allergeni\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.efsa.europa.eu/it/safe2eat/food-allergens\"}",
+    "ok": false
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"300+300+300\", \"900/6\", \"10<60\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"60-15\", \"300/6\", \"300/6\", \"300/6\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 9,
+  "rep": 2,
+  "answers": [
+   "Senza indicare un tipo di dolce, ti propongo delle **arance a pezzi**, pronte in **15 minuti**. Per evitare rischi, sono senza uova, latte e frutta a guscio e possono essere mangiati da tutti e sei.\n\n**Ingredienti**\n- 6 arance fresche intere\n\n**Preparazione**\n1. Lavati le mani e le arance; usa tagliere e coltelli puliti, senza contatto con altri alimenti.\n2. Sbuciale, elimina la parte bianca e i semi, quindi taglia la polpa a pezzi.\n3. Distribuiscila in 6 ciotole.\n\nNon servono zucchero o ingredienti confezionati. Se le allergie sono gravi, verifica con le due persone che la frutta scelta sia tollerata ed evita contaminazioni con utensili o superfici.\n\nFonte: https://food.ec.europa.eu/food-safety/campaign-2026/allergies_en"
+  ],
+  "seconds": 261.947668723,
+  "tokens": 6063,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:salute.gov.it allergeni etichettatura tracce latte uova frutta a guscio\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:aic.it allergia alimentar tracce latte uova frutta a guscio etichetta\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:efsa.europa.eu food allergies allergen cross contamination fresh fruit nuts egg milk\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.salute.gov.it/new/it/tema/nutrizione/allergie-alimentari/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.salute.gov.it/new/it/tema/nutrizione/etichettatura/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.efsa.europa.eu/it/safe2eat/food-allergens\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.efsa.europa.eu/en/safe2eat/food-allergens\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:ec.europa.eu food information consumers allergen labelling traces may contain milk egg nuts official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:salute.gov.it \\\"frutta a guscio\\\" \\\"tracce\\\" allergeni\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"banana allergen cross contamination nuts milk egg fresh fruit official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"arancia allergeni tracce latte uova frutta a guscio fresch Official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:efsa.europa.eu banana allergy orange allergy\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:aaiito.org banana allergy orange allergy\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://food.ec.europa.eu/food-safety/campaign-2026/allergies_en\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://food.ec.europa.eu/food-safety/campaign-2026/allergies_it\"}",
+    "ok": false
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"6/6\", \"4/6\", \"(6+4)/6\", \"6*1\", \"4*1\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"strawberry orange fresh fruit allergy nuts milk egg cross contamination official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:efsa.europa.eu strawberry allergy orange allergy nuts\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:food.ec.europa.eu allergies strawberries oranges allergen\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"6/6\", \"15\", \"6*1\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"orange fruit allergy tree nut cross reactivity milk egg official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"arancia allergia frutta a guscio latte uova reattività incrociata\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:fda.gov orange allergen milk egg tree nut\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.ospedalebambinogesu.it/allergia-alla-frutta-a-guscio-89682/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 10,
+  "rep": 1,
+  "answers": [
+   "Certo. Incolla qui il preventivo e dimmi quali voci o importi il cliente contesta; se non hai una segnalazione precisa, specificami almeno cosa non torna. Senza il testo non posso individuare l’errore."
+  ],
+  "seconds": 18.290192301,
+  "tokens": 442,
+  "tools": [],
+  "drafts": []
+ },
+ {
+  "n": 10,
+  "rep": 2,
+  "answers": [
+   "Certo. Incollami il preventivo e dimmi cosa non torna secondo il cliente: voci, importi, IVA, tempi o condizioni. Se hai anche l’accordo iniziale o le richieste originali, allega quelli: posso correggere il documento e prepare una versione da inviare."
+  ],
+  "seconds": 13.749934210000093,
+  "tokens": 357,
+  "tools": [],
+  "drafts": []
+ }
+]

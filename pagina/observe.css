@@ -1,0 +1,131 @@
+/* observe — tutto lo stile della pagina, su elementi e attributi data-*. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #101314);
+  --ink: light-dark(#14181a, #eceff0);
+  --soft: light-dark(#5a6367, #9aa4a8);
+  --line: light-dark(#dde1e3, #2a3033);
+  --field: light-dark(#f1f3f4, #1b2022);
+  --bar: light-dark(#0f6cbd, #4a9fe8);
+  --gutter: max(16px, calc((100vw - 1180px) / 2));
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+header, main, footer { padding-inline: var(--gutter); }
+
+/* Titolo: la risposta */
+header { padding-block: clamp(24px, 3vw, 40px) clamp(20px, 2.5vw, 28px); }
+header p { margin: 0; color: var(--soft); }
+h1 { margin: 8px 0 12px; max-width: 24ch; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+h1 + p { max-width: 65ch; font-size: 17px; color: var(--ink); }
+
+/* Viste e filtri su una riga */
+[data-toolbar] { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+nav { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; padding: 12px 0 10px; border-bottom: 3px solid transparent; color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--bar); }
+form { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 6px; }
+form[hidden] { display: none; }
+input, select { height: 40px; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: var(--field); color: inherit; font: inherit; }
+input { width: 180px; }
+label { display: flex; gap: 8px; align-items: center; color: var(--soft); }
+label select { color: var(--ink); }
+:is(a, button, input, select):focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+
+/* Vista: una nota e una tabella. Con lo script attivo il titolo è già nella scheda scelta. */
+section { padding-top: 20px; }
+section[hidden], [data-tabs] h2 { display: none; }
+h2 { margin: 0 0 4px; font-size: 22px; }
+section > p { margin: 0 0 12px; max-width: 78ch; color: var(--soft); font-size: 15px; }
+[data-use] { color: var(--ink); }
+figure { margin: 0; overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 0 12px 20px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--line); }
+:is(tbody th, th[data-col="0"]) { position: sticky; left: 0; z-index: 1; padding-left: 0; padding-right: 8px; background: var(--bg); text-align: left; }
+thead th { vertical-align: bottom; padding-block: 8px; font-size: 14px; font-weight: 500; line-height: 1.25; color: var(--soft); }
+tbody th { font-weight: 600; white-space: nowrap; }
+th small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+td { white-space: nowrap; }
+td[data-empty] { color: var(--soft); font-size: 14px; }
+td[data-best] span { font-weight: 700; }
+
+/* Barra sotto il numero: lunghezza = valore, stessa scala in tutta la vista */
+td[data-bar]::after {
+  content: ""; display: block; height: 6px; margin-top: 6px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(var(--bar) 0 0) no-repeat left / calc(var(--v) * 100%) 100%, var(--field);
+}
+
+/* Colonne larghe uguali: solo così le barre si confrontano anche tra una colonna e l'altra */
+:is(#generazione, #lettura, #strumenti, #agenti) table { table-layout: fixed; min-width: 900px; }
+:is(#generazione, #lettura, #strumenti, #agenti) thead th:first-child { width: 210px; }
+:is(#generazione, #lettura, #strumenti, #agenti) td[data-empty] { white-space: normal; }
+
+/* La panoramica ha poche colonne: barre larghe, numeri grandi, tutto allineato a sinistra */
+#panoramica :is(td, thead th) { text-align: left; }
+#panoramica table { table-layout: fixed; }
+#panoramica th[data-col="0"] { width: 230px; }
+#panoramica th[data-col="1"] { width: 17%; }
+#panoramica th:last-child { width: 22%; }
+#panoramica td { padding-left: 28px; }
+#panoramica td[data-empty] { white-space: normal; }
+#panoramica thead th:not([data-col="0"]) { padding-left: 28px; }
+#panoramica td[data-bar] span { font-size: 20px; line-height: 1.2; }
+#panoramica td[data-bar]::after { height: 10px; }
+
+/* Più misure nella stessa cella: etichetta, barra e numero su una riga */
+td[data-stack] > div { display: grid; grid-template-columns: 44px 1fr 44px; gap: 0 10px; align-items: center; line-height: 24px; }
+td[data-stack] small { font-size: 13px; color: var(--soft); }
+td[data-stack] span { grid-area: 1 / 3; text-align: right; }
+td[data-stack] > [data-v]::after {
+  content: ""; grid-area: 1 / 2; height: 10px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(var(--bar) 0 0) no-repeat left / calc(var(--v) * 100%) 100%, var(--field);
+}
+td[data-stack] > [data-empty] span { grid-area: 1 / 2 / auto / 4; text-align: left; font-size: 14px; white-space: normal; color: var(--soft); }
+td[data-stack] > [data-best] span { font-weight: 700; }
+thead th > div { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 2px; }
+
+/* Tabelle semplici: voti in chat, prima e dopo */
+h3 { margin: 36px 0 4px; font-size: 18px; }
+[data-tabs] #qualita h3:first-of-type { margin-top: 20px; }
+h3 + p, figure + p { margin: 0 0 12px; max-width: 78ch; color: var(--soft); font-size: 15px; }
+figure + p { margin-top: 12px; }
+td small { display: block; font-size: 13px; color: var(--soft); }
+[data-plain] { min-width: 720px; }
+[data-plain] thead th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; background: var(--bg); text-align: left; }
+[data-prose] :is(td, th) { text-align: left; white-space: normal; }
+[data-prose] :is(td, th):first-child { width: 150px; }
+
+/* Intestazioni ordinabili */
+[data-col] > button { all: unset; cursor: pointer; }
+[data-col] > button:hover, [data-sort] > button { color: var(--ink); }
+[data-col] > button:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+[data-sort="ascending"] > button::after { content: " ↑"; }
+[data-sort="descending"] > button::after { content: " ↓"; }
+
+footer { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; padding-block: 28px 40px; font-size: 14px; color: var(--soft); }
+footer p { margin: 0; }
+[data-running]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--bar); }
+
+@media (max-width: 640px) {
+  :is(#generazione, #lettura, #strumenti, #agenti) table { min-width: 760px; }
+  :is(#generazione, #lettura, #strumenti, #agenti) thead th:first-child { width: 132px; }
+  form { width: 100%; }
+  input { flex: 1 1 100%; }
+  select { flex: 1 1 auto; }
+  tbody th { white-space: normal; overflow-wrap: anywhere; min-width: 118px; }
+  th, td { padding-left: 14px; }
+  #panoramica :is(td, thead th:not([data-col="0"])) { padding-left: 12px; }
+  #panoramica th[data-col="0"] { width: 112px; }
+  #panoramica table { min-width: 470px; }
+  #panoramica th[data-col="1"] { width: 84px; }
+  #panoramica th:last-child { width: 90px; }
+  label { flex: 1 1 100%; }
+  #panoramica tbody th { min-width: 0; }
+  td[data-stack] > div { grid-template-columns: 36px 1fr 34px; gap: 0 6px; }
+  #panoramica td[data-bar] span { font-size: 17px; }
+}

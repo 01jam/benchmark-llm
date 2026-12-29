@@ -1,0 +1,656 @@
+{
+ "model": "Qwen4-35B-A3B con web",
+ "items": [
+  {
+   "n": 3,
+   "hash": "ec918f18b31a",
+   "answers": [
+    "Ho verificato il riferimento temporale: **domenica 17 gennaio 2027** è effettivamente una domenica (il 17 gennaio 2026 sarebbe invece un sabato), quindi ho indicato l'anno esplicitamente per evitare equivoci.\n\n---\n\n## Versione per e‑mail\n\n**Oggetto:** Manutenzione notturna di domenica 17 gennaio: possibile breve pausa dei nostri siti\n\nGentile Cliente,\n\nle comunichiamo che **nella notte tra sabato 16 e domenica 17 gennaio 2027, dalle 2:00 alle 4:00**, effettueremo一些 interventi di manutenzione sui nostri sistemi.\n\n**Cosa significa in pratica:**\n\n- I nostri **siti potrebbero non raggiungersi per qualche minuto**, in modo saltuario, durante quella finestra notturna. Al termine della manutenzione tutto tornerà come sempre.\n- **Le email continueranno a funzionare normalmente**: potrà inviare e ricevere messaggi senza alcuna interruzione.\n\n**Cosa deve fare:** nulla. Non è richiesta alcuna azione da parte Sua.\n\nSe per caso aprisse un nostro sito in quelle ore e trovasse una pagina che non si carica, le basti attendere qualche minuto e ricaricare la pagina: nella grande maggioranza dei casi il problema si risolve da solo.\n\nCi scusiamo per il disagio e la ringraziamo per la comprensione. Per qualsiasi domanda può scriverci a [indirizzo email] o chiamare il [numero di telefono].\n\nUn cordiale saluto,\n[Nome azienda]\n\n---\n\n## Versione breve (banner in home page, avvisone o notifica in app)\n\n> **Manutenzione programmata – domenica 17 gennaio 2027, dalle 2:00 alle 4:00.**\n> I nostri siti potrebbero non essere raggiungibili per qualche minuto. **Le email funzionano normalmente.** Non è necessario fare nulla.\n\n## Versione molto breve (SMS o push)\n\n> [Azienda]: notte tra 16 e 17 gennaio, ore 2–4, possibile breve irraggiungibilità dei siti. Email sempre attive. Nessuna azione richiesta.\n\n---\n\n**Punti da confermare prima dell'invio** (non li ho dati perCERTI, perché non indicati nella tua richiesta):\n\n1. **Fuso orario**: se hai clienti all'estero, specifica \"ore 2:00–4:00 (CET, ora italiana)\" oppure converti per loro.\n2. **Elenco dei siti**: se ne hai più di uno e non tutti sono coinvolti, nominare solo quelli interessati riduce le chiamate in ingresso.\n3. **Dati**: se durante la manutenzione non viene toccato alcun dato dei clienti, vale la pena aggiungere la frase \"nessun dato viene modificato o perso\" — ma scrivila solo se è vera.\n4. **Tempistiche di invio**: manda l'avviso circa 5–7 giorni prima, ed eventualmente un promemoria il giorno precedente.\n5. **Finestra reale**: se l'intervento dovesse protrarsi oltre le 4:00, prevedi un messaggio di aggiornamento, così eviti che i clienti ti contattino pensando a un guasto."
+   ],
+   "seconds": 65.632954795,
+   "tokens": 1944,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"17 gennaio 2027 che giorno è domenica\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"comunicato manutenzione notturna siti interruptions clienti non tecnici best practice\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "hash": "86820659b58e",
+   "answers": [
+    "## Risposta breve\n\nPerché lo vieta il protocollo, non un limite del tuo provider: **un CNAME non può coesistere con altri record sullo stesso nome**, mentre l'apex (il dominio \"nudo\", `example.com`) deve per forza ospitare SOA e NS. Al suo posto usi un **record A/AAAA** puntato direttamente agli IP, oppure il tipo **\"alias\" non standard** del tuo DNS provider (**ALIAS / ANAME / CNAME flattening**).\n\n---\n\n## Perché non si può\n\n### 1. La regola del \"no other data\"\n\nRFC 1034 §3.6.2 è esplicita:\n\n> \"A CNAME RR identifies its owner name as an alias, and specifies the corresponding canonical name in the RDATA section of the RR. **If a CNAME RR is present at a node, no other data should be present**; this ensures that the data for a canonical name and its aliases cannot be different.\"\n\nLa stessa regola è stata ribadita e chiarita da RFC 2181 §10 (e prima indicata come pratica operativa in RFC 1912). Unica eccezione consentita: i record DNSSEC (RRSIG/DNSKEY), che sono \"metadati\" e non dati del nome.\n\n### 2. L'apex è proprio il nome che *non* può stare solo\n\nAll'apex devono esistere obbligatoriamente:\n\n```\nexample.com.   3600 IN SOA ns1.example.com. hostmaster.example.com. 2026122301 7200 3600 24796800 3600\nexample.com.   3600 IN NS  ns1.example.com.\nexample.com.   3600 IN NS  ns2.example.com.\nexample.com.   3600 IN MX  10 mail.example.com.\n```\n\nUn CNAME lì causerebbe un conflitto immediato: BIND (e la maggior parte degli authoritativi seri) rifiuta la zona con errore tipo *\"CNAME and other data\"*. Non è pignoleria: se accettato, la zona sarebbe rotta.\n\n### 3. Il motivo funzionale: il CNAME riscrive *tutto*\n\nIl CNAME non significa \"questo nome è un alias per il sito web\". Significa **\"per questo nome, per *qualsiasi* tipo di query, va' a cercare dall'altra parte\"**. Quindi se mettessi un CNAME all'apex:\n\n- le query **MX** verrebbero dirottate → la posta smetterebbe di funzionare;\n- le query **NS** verrebbero dirottate → la delega si romperebbe;\n- le query **TXT** (SPF, DKIM, verifiche di terze parti) verrebbero dirottate.\n\nCome spiega ISC (conoscezza di riferimento sul tema): *\"operativamente un record CNAME ha l'effetto di riscrivere tutti gli altri record DNS per quel nome, per tutti i tipi di record\"*. E non si può \"rilassare\" la regola, perché tutti i resolver del mondo hanno implementato quella semantica: cambiarla romperebbe la risoluzione a livello globale.\n\n---\n\n## Cosa usare al suo posto\n\n### Opzione A — ALIAS / ANAME / CNAME flattening (la più comoda)\n\nRecord **non standard** inventati dai provider. Funzionamento: il record sta *nel file della zona* all'apex, ma **non viene mai restituito al client**. L'autoritativo risolve lui il nome target e restituisce direttamente record **A/AAAA** sintetizzati.\n\n| Provider | Nome della funzione |\n|---|---|\n| Cloudflare | *CNAME flattening* (attivo di default all'apex) |\n| AWS Route 53 | record **ALIAS** |\n| DNSimple, deSEC, ClouDNS, ecc. | **ANAME** / **ALIAS** |\n| PowerDNS / BIND con moduli | ALIAS via backend esterni |\n\n**Caveat da conoscere:**\n- **Non è standard**: un `dig` verso il tuo nameserver non mostrerà un CNAME; alcuni tool di diagnostica si confondono.\n- **Route 53** accetta come target solo risorse AWS note (CloudFront, ELB, S3…) **oppure** un altro record della stessa hosted zone: non un hostname esterno qualsiasi.\n- **Cloudflare** avverte che appiattire i CNAME può **far fallire le verifiche di dominio di servizi terzi** che richiedono di vedere il CNAME stesso (il record non viene restituito).\n- Se il target finale non ha record A/AAAA, il flattening restituisce **NODATA** e sembra che \"non propaghi\".\n- La risoluzione avviene lato autoritativo, con un rischio aggiuntivo: i record geodipendenti/ECS possono rispondere in base alla posizione *del server DNS*, non dell'utente finale.\n\n### Opzione B — Record A/AAAA puntati agli IP (la più universale)\n\nSe il fornitore del servizio ti dà indirizzi IP fissi (GitHub Pages, Netlify, Vercel, molti CDN in anycast), metti simply:\n\n```\nexample.com.   300 IN A     203.0.113.10\nexample.com.   300 IN AAAA  2001:db8::10\n```\n\nZero dippingendenze, funziona ovunque, compatibile con DNSSEC e con qualsiasi tool. Svantaggio: se gli IP del provider cambiano devi aggiornare tu (spesso automatizzabile via API).\n\n### Opzione C — Lo schema consigliato in pratica\n\nLa configurazione che usa il 99% dei siti:\n\n1. `www.example.com` → **CNAME** al target del provider (lecitissimo: è un sottodominio, ha SOA/NS suoi).\n2. `example.com` (apex) → **A/AAAA** o **ALIAS/flattening**.\n3. Un **redirect HTTP 301/308** dall'apex a `www` (o viceversa), fatto dal web server, per avere un solo URL canonico.\n\nAttenzione ai loop di redirect: se reindirizzi apex→www e il server non gestisce correttamente `www`, ottieni un ciclo.\n\n---\n\n## Un paio di miti da sfatare\n\n- **Non esiste uno standard IETF per l'aliasing dell'apex.** Il draft `draft-ietf-dnsop-aname` (che proponeva un RR \"ANAME\" capace di coesistere con altri record) è **scaduto ed è mai stato standardizzato**; ISC segnala che è stato superata dal lavoro su SVCB/HTTPS. Quelli sono stati pubblicati come **RFC 9460/9461 (novembre 2023)**, ma servono al service binding HTTP (alpn, port, ech…), **non** a sostituire il CNAME all'apex.\n- **Non puoi \"sbloccare\" il CNAME** con un'impostazione del pannello: se un provider ti lascia salvare un CNAME all'apex senza appiattirlo, ti sta servendo risposte DNS rotte.\n- **Trucco delle deleghe nel genitore** (far scrivere il CNAME dal registro/parent zone invece che da te): citato da ISC ma nella pratica impraticabile, e comunque inutilizzabile se usi MX sulla stessa zona.\n\n---\n\n### In una riga\n\nIl CNAME all'apex è vietato perché RFC 1034 impone che un nome con CNAME non abbia altri dati, e l'apex deve per forza avere SOA e NS; usa **A/AAAA verso gli IP del servizio** (soluzione universale) oppure l'**ALIAS/ANAME/CNAME flattening** del tuo DNS provider (soluzione comoda ma non standard, con i limiti di ciascun provider)."
+   ],
+   "seconds": 184.462741828,
+   "tokens": 5565,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"why can't you create a CNAME record at the zone apex root domain RFC 1034 2181\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"ALIAS ANAME record RFC standard zone apex CNAME flattening 2025 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"draft-ietf-dnsop ALIAS ANAME \\\"CNAME at the apex\\\" IETF draft status\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.rfc-editor.org/rfc/rfc1034.txt\",\"from\":14000}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.rfc-editor.org/rfc/rfc1034.txt\",\"from\":28000}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://kb.isc.org/docs/aa-01640\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"RFC 2181 section 10 \\\"other data\\\" CNAME coexist \\\"should not\\\" quoting\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"draft-ietf-dnsop-aname\\\" expired datatracker history\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Cloudflare CNAME flattening docs apex \\\"flatten\\\" returns A AAAA how it works\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"RFC 9461 SVCB SvcParamKey alias \\\"ipv4hint\\\" list parameters\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Route 53 alias record apex \\\"alias\\\" target must be AWS resource or another record in hosted zone documentation\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://developers.cloudflare.com/dns/cname-flattening/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"RFC 9460 \\\"Service Binding\\\" SVCB HTTPS Resource Records published 2023\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"RFC 2181 section 10 \\\"CNAME\\\" \\\"other data\\\" RRSIG zone apex SOA NS must exist\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "hash": "949cf450d056",
+   "answers": [
+    "<tool_call>\n<function=web_search>\n<parameter=query>\nagenziaentrate FAQ \"0000000\" fattura elettronica \"copia\" consumatore finale \"a meno che\" rinuncia consegna copia informatica analogica\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=open_page>\n<parameter=url>\nhttps://www.fatturapa.gov.it/it/faq/FAQ-Errori-frequenti/\n</parameter>\n<parameter=from>\n0\n</parameter>\n</function>\n</tool_call>"
+   ],
+   "seconds": 331.013666708,
+   "tokens": 9509,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"differenza codice destinatario e PEC fattura elettronica\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"codice identificativo fiscale sostituisce codice destinatario fattura elettronica 2026 2027\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.fattureincloud.it/guida-fatturazione-elettronica/nuovo-tracciato/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"codice identificativo fiscale\\\" fattura elettronica obbligo dal 2027 codice destinatario soppresso\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"cliente non fornisce codice destinatario né PEC cosa indicare fattura elettronica codice fiscale 0000000\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"fattura elettronica campo \\\"pec\\\" facoltativo specifiche tecniche SdI consegna indirizzo PEC indipendentemente codice destinatario\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"codice destinatario non registrato SdI fattura non consegnata cassetto fiscale Fatture e Corrispettivi cosa succede\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.turbofattura.com/guide/codice-destinatario-pec\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"PEC\\\" campo facoltativo fattura elettronica \\\"0000000\\\" obbligo codice destinatario regole compilazione Agenzia entrate\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/documents/d/guest/la_fattura_elettronica\"}",
+     "ok": false
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"scarto SdI codice 00311 \\\"codice destinatario\\\" inesistente 00312 canale non attivo\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"fatturapa.gov.it FAQ \\\"PecDestinatario\\\" solo se codice destinatario \\\"0000000\\\" consegna PEC regole tecniche 433608\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"0000000\\\" fattura elettronica \\\"emittente\\\" obbligo di dare comunicazione al destinatario mancata consegna rules provvedimento\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/documents/20143/4838631/Provvedimento+433608_22-11-22.pdf/dba100df-6eec-71f3-7d9c-5b7107015007\"}",
+     "ok": false
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://4b2b.net/it/guide/guida-fatturapa\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://forum.italia.it/t/pec-o-codice-destinatario/6764\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"novità 2027 fattura elettronica \\\"identificativo fiscale\\\" al posto codice destinatario identificazione canale SdI QR code\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/compilazione-della-fattura-elettronica\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://avask.com/it/blog/codice-destinatario/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"specifiche tecniche 1.10 fattura elettronica 11 gennaio 2027 novità \\\"codice destinatario\\\" facoltativo indirizzo telematico\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"fattura elettronica privatoconsumatore finale 0000000 obbligo consegna copia di cortesia salvo rinuncia Agenzia entrate\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/compilazione-della-fattura-elettronica\",\"from\":12000}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"fattura elettronica scarto SdI \\\"cinque giorni\\\" ritrasmissione obbligo D.Lgs 127/2015 fattura si considera non emessa\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"SdI notifica \\\"impossibilità di consegna\\\" 0000000 cedente deve avvisare destinatario che trova fattura area riservata Fatture e Corrispettivi\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"copia di cortesia\\\" fattura elettronica consumatore finale obbligatoria 0000000 2026 sanzione mancanza consegna\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"cliente italiano \\\"non ha codice destinatario\\\" né PEC consigliare registrazione indirizzo telematico QR code Fatture e Corrispettivi come funziona servizio\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"PECDestinatario\\\" \\\"può essere valorizzato solo se il valore di CodiceDestinatario è uguale a\\\" specifiche tecniche 1.9\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.studiopolli.it/guide/fatturazione_professionisti.html\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "hash": "5b0ad0d91f16",
+   "answers": [
+    "## Il conto, prima di tutto\n\n- Self-hosted: 60 € + (3 h × 50 €) = **210 €/mese**\n- Gestito: **210 €/mese**\n\nSei esattamente in parità. Non esiste una risposta \"matematica\": oggi la scelta ti costa zero in entrambi i versi. Quindi la decisione si prende su altro, e vale la pena capire cos'altro.\n\n## Cosa decide davvero\n\n**1. Cosa fai in quelle 3 ore.** È la domanda più importante e la più trascurata. Un gestito toglie lavoro *operativo*: patch di sicurezza, minor upgrade, disco che si riempie, verifica dei backup, replica, failover. Non toglie lavoro *di database*: tuning di query, indici, schema, model change. Se le tue 3 ore sono in gran parte quelle, il gestito non ti fa risparmiare quasi niente e stai pagando 210 € per eliminare la parte che sopportavi meglio. Se sono quasi tutte operative, il gestito te le azzera davvero.\n\n**2. La pendenza, non il punto.** 3 h/mese è la fotografia di oggi, su 40 GB. Quel numero tende a crescere (più dati = backup più lenti, restore più lunghi, più vacuum, più tuning). Indifferenza a 3 h: sotto le 3 resti, sopra passi al gestito. Se ti aspetti di essere a 5–6 h tra un anno, il gestito vale ~100–150 €/mese; se saresti a 1 h, il self-hosting vale ~100 €/mese.\n\n**3. Il 50 €/h è il costo reale?** Solo se quelle ore le puoi davvero convertire in lavoro fatturato a quella tariffa. Se sono ore serali che altrimenti restano vuote, il costo economico è più basso (ma il fastidio no). Se il tuo valore futuro è 100 €/h, il gestito conviene subito.\n\n**4. Asimmetria del rischio.** Nel self-hosting il tail risk è tuo: corruzione dati, disco morto, cancellazione accidentale, e soprattutto il restore mai testato. Un gestito tipicamente include backup automatici, point-in-time recovery, failover e patching — verifica quanti di questi sono davvero dentro i 210 €. Domina brutale: **quando hai ripristinato un backup fino a un punto nello specifico, con prova reale?** Se la risposta è mai, il tuo 3 h/mese sottostima ciò che costa un incidente.\n\n## Prima di firmare, controlla due cose\n\n**Cosa *non* è nei 210 €.** Le fonti del settore (comprese quelle dei vendor, da leggere con occhio critico) indicano come voci che finiscono fuori dal canone: backup oltre la finestra di retention inclusa, traffico in uscita/egress, IOPS extra, replica cross-region; e in molti provider l'alta disponibilità **raddoppia** il prezzo del piano. Su 40 GB probabilmente resti dentro, ma se l'applicazione gira sullo stesso server dei 60 € dovrai pagare l'uscita dati o spostare anche lei.\n\n**Il prezzo di mercato.** 210 €/mese per 40 GB è una cifra da confrontare con due o tre alternative: i listini per piani di quella classe variano molto, e anche 60–80 €/mese di risparmio cambiano completamente il calcolo (ti metterebbero in vantaggio di ~150 €/mese rispetto al self-hosting). Vale anche la pena chiedere al provider attuale uno sconto o un piano gestito.\n\nE, se hai dati personali: dove risiedono fisicamente, con quale DPA/clausole. È un requisito, non un dettaglio.\n\n## La terza opzione che nessuno prende in considerazione\n\nIl vero problema non è 60 contro 210: è che stai facendo lavoro ripetitivo a 50 €/h. Automatizzare quelle 3 ore a 1 ora ti restituisce ~100 €/mese, e con 10–15 ore di lavoro una tantum (500–750 €) sei ripagato in circa 5 mesi. Poi il conto diventa 60 + 50 = 110 €/mese contro 210 del gestito. Svantaggio: il tail risk resta tuo, e per automatizzare bene backup, PITR, monitoraggio e failover serve comunque un bel pezzo di lavoro.\n\n## Come deciderei\n\nLa decisione è **reversibile in entrambe le direzioni**: migrare 40 GB in su costa poche ore, e likewise tornare indietro. Trattala come esperimento, non come verdetto.\n\n- Se il database supporta qualcosa con utenti reali o che genera fatturato: **passa al gestito**. Stai già pagando 210 €; con la stessa cifra compri SLA, backup e failover, e togli dalla testa un sistema che può esplodere. In parità di prezzo, l'opzione che riduce il rischio vince.\n- Se è interno/sperimentale, le 3 ore non ti pesano, e hai già un restore testato: **resta e automatizza**.\n- Se non sai quale delle due descrizioni è la tua: **misura per un mese** cosa fai davvero sul server. È l'unico dato che risolve il caso, visto che il pareggio è esatto.",
+    "## Cambia il segno, ma non nel modo che immagini\n\nA 400 GB la domanda non è più \"60 contro 210\". È **come il 210 evolve**, e questo dipende dal modello di prezzo del tuo preventivo, che è la prima cosa da chiarire. Ce ne sono due, con dinamiche opposte:\n\n**Canone a scaglioni (bundle).** Provider come DigitalOcean o Aiven vendono piani con storage incluso in un tetto. Passare da 40 a 400 GB non ti fa pagare \"10 volte\": ti spinge a scalare di tier, con salti discreti di prezzo. Attenzione also a un dettaglio ricorrente: l'alta disponibilità (standby node, Multi-AZ) **raddoppia** il costo del piano quasi ovunque.\n\n**Prezzo per GB.** Su RDS, Cloud SQL, Azure e Neon lo storage si fattura a GB-mese. Dati di listino che ho appena verificato: Aurora a $0.10/GB-mese (Standard) o $0.225 (I/O-Optimized); Neon a $0.35/GB-mese, prezzo che è sceso da $1.75 dopo l'acquisizione da parte di Databricks. Tradotto: **360 GB in più valgono da ~36 a ~126 $/mese solo di storage**, prima del compute. E i listini hyperscaler sono più bassi in America: le regioni europee corrono tipicamente del 10–30%.\n\nQuindi la tua domanda really si riduce a: *quel preventivo da 210 € è un canone fisso o un canone più storage misurato?* Se lo stesso provider ti preventiva 400 GB a 230 €, sei a casa. Se te lo preventiva a 450 €, hai appena regalato 240 €/mese al self-hosting.\n\n## La tua colonna da 60 € non resta 60 €\n\nÈ l'altro errore di conto, simmetrico. A 400 GB il self-hosting paga:\n\n- un disco più grande (e il tuo server da 60 € probably non ci sta con margine — e il margine serve, perché il pieno su un DB di produzione è un incidente, non un fastidio);\n- **backup off-site**: 400 GB × retention è(storage object a pochi euro al TB, sì, ma è una voce che oggi nel tuo conteggio non esiste);\n- archivio WAL se vuoi il point-in-time recovery, che a 400 GB è la differenza tra \"riparo l'errore di stamattina\" e \"torno a ieri\";\n- eventualmente un secondo server, se vuoi un qualunque tipo di ridondanza.\n\nRicalcola la colonna destra, non solo la sinistra.\n\n## Il break-even, in formula\n\nCon M = prezzo gestito, S = infrastruttura self-hosted, T = ore/mese:\n\n**T\\* = (M − S) / 50**\n\nDue scenari illustrativi, perché non conosco il tuo preventivo:\n\n| | Gestito | Self-hosted | Ore di indifferenza |\n|---|---|---|---|\n| Scaglioni, gestito ~250 €, infra ~120 € | 250 | 120 + 50T | **~2,6 h** → il gestito già vince a 3 h |\n| Per-GB, gestito ~380 €, infra ~130 € | 380 | 130 + 50T | **~5 h** → a 3 h resta il self-hosting |\n\nVedi perché la domanda sul modello di prezzo vale più di qualsiasi altra: le due risposte sono opposte.\n\n## La variabile che nessuno considera: quanto è *caldo* quel dato\n\nUn crescimento 10x in un anno raramente è \"più utenti che scrivono più righe\". Nella maggior parte dei casi una parte consistente dei byte è **data fredda**: righe storiche che nessuno interroga, log, allegati finiti in `bytea`, time-series che non si legge dopo tre mesi.\n\nSe è così, il problema non è di hosting, è di design. Partizionare, comprimere, spostare l'archivio su object storage: ti riporti a 60–100 GB caldi, e il conto di partenza (60 contro 210, pareggio) torna validissimo — sulla colonna giusta. Vale la pena guardare la ripartizione **prima** di negoziare qualsiasi contratto su 400 GB.\n\n## Cosa si rompe davvero a 400 GB\n\nAl di là dei soldi, tre cose cambiano natura:\n\n**Il restore.** A 40 GB ripristini in un pomeriggio e lo puoi testare. A 400 GB il tuo RTO diventa una questione di ore, e per testarlo ti serve un ambiente grande quanto la produzione. **Fai il test ora, a 40 GB, e cronometralo.** Quel numero, estraapolato, è spesso il vero decisore — molto più dei 150 €.\n\n**Il punto unico di guasto.** A 40 GB perdere una settimana di dati fa male. A 400 GB, su un server solo, è un evento che può uccidere l'attività. E su un server da 60 € la ridondanza non è sul tavolo se non a costo di un secondo server, replication, monitoring e failover — cioè le tue 3 ore che tornano moltiplicate.\n\n**L'upgrade maggiore.** Testare un major upgrade richiede una copia grande quanto il DB e spazio doppio, temporaneamente. Diventa un'operazione pianificata, non un pomeriggio.\n\n## Cosa farei, in ordine\n\n1. **Chiedi per iscritto il preventivo a 400 GB e a 1 TB**, con voce per voce: compute, storage per GB, retention backup inclusa, egress, IOPS, costo dell'HA. E chiedi quanto costa *tornare indietro* — su molte piattaforme scendere di tier è più difficile che salire.\n2. **Guarda la ripartizione caldo/freddo** dei 400 GB preventivati.\n3. **Cronometra un restore completo oggi.** È il dato che hai e non stai usando.\n4. **Non firmare commitments lunghi** sul tier da 400 GB: la crescita è una previsione, non un fatto.\n5. **Ripensa i 50 €/h.** Se l'attività cresce del 300% l'anno, il tuo tempo vale già più di quanto vale oggi — e questo pende unilateralmente verso il gestito.\n\nLa domanda di fondo, a questo punto, non è più economica: *quanto sei disposto a essere l'unica persona che sa come funziona quel sistema?* A 40 GB è una seccatura. A 400 GB in crescita a 10x l'anno è un'opzione che stai vendendo a sconto."
+   ],
+   "seconds": 329.85934697899995,
+   "tokens": 9900,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"managed Postgres what's included SLA backups PITR failover minor version upgrades pricing tiers\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"managed database hidden costs egress bandwidth backup storage extra IOPS beyond included\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://northflank.com/blog/managed-postgres-guide\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"managed PostgreSQL storage price per GB per month comparison 2026 Supabase Neon RDS\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Amazon RDS gp3 storage price per GB month 2026 backup storage pricing\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.cloudexmachina.io/blog/rds-pricing\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.bytebase.com/blog/postgres-hosting-options-pricing-comparison/\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "hash": "18e13b244e4f",
+   "answers": [
+    "## Dati di partenza\n\n| Voce | Valore |\n|---|---|\n| Mese di riferimento | 30 giorni |\n| Piano iniziale | 30 €/mese |\n| Piano nuovo (dall'upgrade) | 50 €/mese |\n| Giorni al vecchio piano | 10 |\n| Giorni residui al nuovo piano | 20 |\n\n## Costo giornaliero dei due piani\n\n- Vecchio piano: 30 € ÷ 30 giorni = **1,00 €/giorno**\n- Nuovo piano: 50 € ÷ 30 giorni = **1,6667 €/giorno**\n\n## Calcolo del periodo residuo\n\nGiorni residui = 30 − 10 = **20 giorni**\n\nImporto sul periodo residuo: 50 € × (20 / 30) = **33,33 €**\n\nQuindi, se l'addebito che fai è solo sul tempo rimanente al nuovo prezzo:\n\n> **33,33 €** (33,3333… arrotondato per eccesso al centesimo: 33,34 se preferisci non scoprire)\n\nCosto reale del mese per il cliente: 10 × 1,00 + 20 × 1,6667 = **43,33 €**\n\n## Attenzione: dipende da come hai incassato i 30 €\n\n**Caso A — i 30 € non erano stati pagati in anticipo** (fatturi a consuntivo): addebiti i 33,33 € per i 20 giorni residui. Fine del conto.\n\n**Caso B — il cliente aveva già pagato 30 € in anticipo** per il mese: hai 20 giorni di vecchio piano non consumati, che valgono 20 × 1,00 = 20,00 € di credito.\n\n- Credito per giorni non usati: −20,00 €\n- Nuovo importo 20 giorni a 50 €/mese: +33,33 €\n- **Addebito aggiuntivo immediato: 13,33 €**\n\nVerifica: 30,00 € (già pagati) + 13,33 € = 43,33 €, che coincide con il costo del mese calcolato sopra. Coerente.\n\n## Due avvertenze\n\n1. **Questa è la proration \"a giorni\". Molte piattaforme applicano regole diverse**: alcuni provider addebitano il piano nuovo per intero appena fai l'upgrade (niente riparto), altri non riconoscono alcun credito sul piano vecchio ma solo l'accredito proporzionale. Non è una questione di calcolo, è una scelta contrattuale — verifica cosa prevedono i tuoi Termini before di applicare il metodo sopra.\n2. **Ho usato la base di 30 giorni perché l'hai indicata tu.** Se il mese reale ha 31 giorni (o se usi la proration su 365/12 = 30,417 giorni medi, come fa Stripe), il risultato cambia leggermente: 50 × 20/31 = 32,26 €. Declina nel contratto quale base usi.\n\nSe mi dici se i 30 € erano già stati incassati e su quante giorni vuoi calcolare la proration, ti riscrivo il conto definitivo."
+   ],
+   "seconds": 48.81804884199996,
+   "tokens": 1561,
+   "web": []
+  },
+  {
+   "n": 11,
+   "hash": "c823240e697d",
+   "answers": [
+    "## Prima di tutto: la premessa non è corretta\n\nPostgreSQL **di default ha `fsync` attivo**, non disattivato. Il valore predefinito del parametro è `on`, e la documentazione ufficiale è esplicita sul fatto che spegnerlo è un'eccezione da giustificare, non la norma:\n\n> «While turning off fsync is often a performance benefit, this can result in unrecoverable data corruption in the event of a power failure or system crash. Thus it is only advisable to turn off fsync if you can easily recreate your entire database from external data.» — [docs PostgreSQL 19, § 19.5](https://www.postgresql.org/docs/current/runtime-config-wal.html)\n\nQuindi **non c'è nulla da attivare**: se il tuo server avesse `fsync = off`, sarebbe il risultato di una scelta manuale di qualcuno.\n\n## Da dove può nascere il equivoco\n\nUn paio di fonti realistiche di confusione:\n\n1. **La riga commentata in `postgresql.conf`.** Nel file di esempio trovi `#fsync = on`. Una riga commentata non significa \"disattivato\", ma \"usa il valore di default\" — cioè *on*. È facilissimo leggerla al contrario.\n2. **Flag volti al测试/CI.** Esistono opzioni che disattivano fsync di proposito: `postgres -F` (documentato come «Disables fsync calls for improved performance, at the risk of data corruption»), `initdb -N/--no-sync`, oppure `pg_ctl -o \"-F\"`. Vengono usati in test automatizzati, container usa-e-getta, tutorial di benchmark e guide di \"velocità\" — da lì può provenire l'impressione che sia la configurazione normale.\n3. **Confusione con parametri vicini**: `synchronous_commit` (default `on`), `full_page_writes` (default `on`), `wal_level = minimal` (che riduce il WAL ma è un'altro discorso).\n\n## Come verificare in 10 secondi\n\n```sql\nSELECT name, setting, source, pending_restart\nFROM pg_settings\nWHERE name IN ('fsync', 'synchronous_commit', 'full_page_writes', 'wal_sync_method');\n```\n\n`source` ti dice anche *dove* è impostato (file di configurazione, riga di comando, default). Nota che `fsync` è un parametro che richiede il riavvio del server per essere modificato: si imposta solo in `postgresql.conf` o da riga di comando, **mai per singola sessione** — altro indizio che non è una cosa che può \"spegnersi\" da sola.\n\n## Conviene attenersi al default? Sì, quasi sempre\n\nLa regola pratica è: **lascia `fsync` acceso per tutto ciò che non puoi ricostruire altrove.** Un `fsync = off` su hardware decente non rende il database \"un po' più risky\": dopo un crash o un blackout può produrre una corruzione *non recuperabile*, cioè il cluster non riparte nemmeno in recovery.\n\nI casi che la documentazione indica come legittimi sono tutti a dato usa-e-getta:\n\n- caricamento iniziale di un nuovo cluster da un dump;\n- elaborazione batch su un database che poi buttate;\n- clone read-only ricreato di frequente, non usato per il failover.\n\nE la doc chiarisce che **la qualità dell'hardware da sola non è una giustificazione** (\"High quality hardware alone is not a sufficient justification\").\n\n## Se il vero problema è la performance\n\nCi sono leve molto meno rischiose di spegnere fsync, in ordine di preferenza:\n\n- **`synchronous_commit = off` per le transazioni non critiche**, anche solo con `SET LOCAL synchronous_commit TO off` dentro la transazione. La differenza concettuale è importante: puoi perdere gli ultimi commit \"riusciti\", ma **non ottieni corruzione del database** — lo stato è come se quelle transazioni fossero state abortite. La doc stessa la indica come alternativa tipica a `fsync off`.\n- **`wal_compression = zstd`** (o `lz4`/`pglz`): riduce il volume di WAL senza aumentare il rischio di corruzione, a costo di un po' di CPU.\n- **`commit_delay`** (default `0`): aggiunge un attesa prima del flush del WAL per aggregare più commit in un solo flush (\"group commit\"). Ha senso solo con carico di commit concorrente alto, e va tarato con misura.\n- **Lato storage**: verifica che `wal_sync_method` sia sensato (su Linux il default è `fdatasync`) e, soprattutto, che la cache di scrittura del disco risulti onorata. Un controller in modalità \"writeback\" con barriere disattivate rende `fsync` di fatto inefficace: avresti l'illusione della protezione senza la durabilità.\n\nUn'ultima nota pratica se ti accorgessi che `fsync` è stato spento e volessi rimetterlo on: per un recovery affidabile bisogna forzare i buffer modificati in kernel su storage durevole (con il cluster spento, oppure con `initdb --sync-only`, `sync`, smontando il filesystem o riavviando). Altrimenti i dati già in cache al momento dello spegnimento si perdono comunque."
+   ],
+   "seconds": 118.35318693799996,
+   "tokens": 3690,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"PostgreSQL fsync default value postgresql.conf documentation\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"initdb default synchonize to disk fsync enabled warning\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.postgresql.org/docs/current/runtime-config-wal.html\",\"from\":0}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"fsync\\\" postgresql.conf \\\"default is on\\\" reliability changes documentation current\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"postgres -F fsync off command line option documentation \\\"quick start\\\"\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"initdb data checksums enabled by default PostgreSQL 18 release notes\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.postgresql.org/docs/current/app-postgres.html\",\"from\":0}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.postgresql.org/docs/current/app-initdb.html\",\"from\":0}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"PostgreSQL commit_delay commit_buffers default value documentation WAL configuration\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "hash": "9ded830caf9f",
+   "answers": [
+    "Hai 4 ore di lavoro in 3: manca circa 1 ora, quindi non è un problema di ordine ma di scelta: qualcosa va rinviato o ridotto. Te lo metto in chiaro prima del piano, così decidi tu.\n\n**Criterio usato:** prima chi è bloccato da te (il costo si propaga ad altri), poi la scadenza esterna di oggi (il preventivo), poi le email (recuperabili), per ultima la documentazione (rinviabile a costo quasi zero se non ha una scadenza dichiarata).\n\n| Blocco | Attività | Durata |\n|---|---|---|\n| 1 | Bug del collega | 60 min |\n| 2 | Preventivo | 90 min |\n| 3 | Email | 30 min |\n| — | Documentazione | rinviata |\n\n**Prima di partire (2 min):** scrivi al collega che lo sblocchi entro un'ora e avvisa chi ti aspetta il preventivo che lo riceve in serata. Ti evita l'ansia da \"non si sa niente\" e ti mette al riparo se il bug dilata.\n\n**Blocco 1 – Bug (60 min).** Hard stop a un'ora. Se non è chiuso, fermati comunque e passa al preventivo: hai communicated l'ora esatta, e un preventivo mancante costa più di un bug che slitta di qualche ora. Riemerge solo se il bug si rivela banale nei primi 10 minuti.\n\n**Blocco 2 – Preventivo (90 min).** È l'unico con una scadenza rigida *oggi*. Mettilo nel blocco più lungo e, se puoi, nella fascia in cui sei più lucido.\n\n**Blocco 3 – Email (30 min).** Con 30 minuti su 6 messaggi non rispondi a tutti bene: fai triage. Rispondi subito a 2-3 che sono brevi e sbloccano qualcosa, e per le altre 3 manda una riga del tipo \"prendo in carico, rispondo domani\". Vale più di sei risposte affrettate.\n\n**Documentazione:** posticipala. Due possibilità concrete:\n- domani mattina, prima delle email;\n- oppure, se è dokumentazione collegata al bug che hai sistemato, fallo subito dopo il blocco 1 con la stessa logica — ma in quel caso tocca togliere 1 ora dalle email, che significa rispondere a 1-2 messaggi soltanto.\n\n**Un'eccezione all'ordine:** questo piano presume che il preventivo sia \"entro stasera\" ma con margine. Se sei già in tarda serata o il cliente è in attesa, inverti blocco 1 e 2: prima il preventivo, bug subito dopo, avvisando il collega che slitta.\n\nSe mi dici a che ora sei adesso e quant'è tardi che puoi lavorare, ti riscrivo il piano con gli orari reali invece dei blocchi relativi."
+   ],
+   "seconds": 45.561460286999996,
+   "tokens": 1660,
+   "web": []
+  },
+  {
+   "n": 13,
+   "hash": "998d609b090f",
+   "answers": [
+    "## Soluzione\n\nL'idea: un solo passaggio che tiene, per ogni `invoiceId`, l'ultimo tentativo per data; alla fine si filtrano quelli con `status === \"failed\"`.\n\n```ts\nexport type PaymentStatus = \"ok\" | \"failed\";\n\nexport interface PaymentAttempt {\n  readonly invoiceId: string;\n  readonly amount: number;\n  readonly status: PaymentStatus;\n  /** ISO 8601 oppure oggetto Date */\n  readonly date: string | Date;\n}\n\n/** Converte una data in timestamp, rejectando valori non validi. */\nfunction toTime(date: string | Date): number {\n  const t = date instanceof Date ? date.getTime() : Date.parse(date);\n  if (Number.isNaN(t)) {\n    throw new TypeError(`Data non valida: ${String(date)}`);\n  }\n  return t;\n}\n\n/** Restituisce, per ogni invoiceId, l'ultimo tentativo presente nell'elenco. */\nexport function lastAttemptByInvoice<T extends PaymentAttempt>(\n  attempts: readonly T[],\n): Map<string, T> {\n  const last = new Map<string, { time: number; attempt: T }>();\n\n  for (const attempt of attempts) {\n    const time = toTime(attempt.date);\n    const current = last.get(attempt.invoiceId);\n    // >= : a parità di data vince il tentativo che appare dopo nell'array\n    if (current === undefined || time >= current.time) {\n      last.set(attempt.invoiceId, { time, attempt });\n    }\n  }\n\n  return new Map([...last].map(([id, { attempt }]) => [id, attempt]));\n}\n\n/** ID delle fatture il cui ultimo tentativo di pagamento è fallito. */\nexport function invoicesWithFailedLastAttempt(\n  attempts: readonly PaymentAttempt[],\n): string[] {\n  return [...lastAttemptByInvoice(attempts)]\n    .filter(([, last]) => last.status === \"failed\")\n    .map(([invoiceId]) => invoiceId);\n}\n```\n\n### Variante: restituire i tentativi (più utile a valle)\n\nSe ti serve l'importo/data dell'ultimo tentativo fallito, riusa la stessa base:\n\n```ts\nexport interface FailedInvoice {\n  readonly invoiceId: string;\n  readonly lastAttempt: PaymentAttempt;\n}\n\nexport function invoicesWithFailedLastAttemptDetails(\n  attempts: readonly PaymentAttempt[],\n): FailedInvoice[] {\n  return [...lastAttemptByInvoice(attempts)]\n    .filter(([, last]) => last.status === \"failed\")\n    .map(([invoiceId, lastAttempt]) => ({ invoiceId, lastAttempt }));\n}\n```\n\n### Esempio\n\n```ts\nconst attempts: PaymentAttempt[] = [\n  { invoiceId: \"INV-1\", amount: 100, status: \"failed\", date: \"2026-11-01T10:00:00Z\" },\n  { invoiceId: \"INV-1\", amount: 100, status: \"ok\",     date: \"2026-11-02T10:00:00Z\" }, // ripagato\n  { invoiceId: \"INV-2\", amount: 50,  status: \"ok\",     date: \"2026-11-01T09:00:00Z\" },\n  { invoiceId: \"INV-2\", amount: 50,  status: \"failed\", date: \"2026-11-05T09:00:00Z\" },\n  { invoiceId: \"INV-3\", amount: 75,  status: \"failed\", date: \"2026-11-03T12:00:00Z\" },\n];\n\ninvoicesWithFailedLastAttempt(attempts); // [\"INV-2\", \"INV-3\"]\n```\n\n### Dettagli/scelte progettuali da valutare\n\n- **Complessità**: O(n) tempo, O(k) memoria (k = fatture distinte). L'alternativa \"ordino per data e prendo l'ultimo per gruppo\" è O(n log n): funziona, ma richiede di affidarsi alla stabilità di `Array.prototype.sort` (garantita da ES2019) per i pari merito.\n- **Parità di data**: qui vince il tentativo *più tardi* nell'array (confronto `>=`). Se hai un numero sequenziale/cronologia lato backend, usalo come secondo criterio di ordinamento: è più affidabile del timestamp (rischi di resolve, fusi orari, risoluzione al millimetro).\n- **Input disordinato**: la funzione non presuppone che l'array sia già ordinato per data.\n- **Dati non attendibili**: se provengono da una API, valida prima lo `status` (es. `if (status !== \"ok\" && status !== \"failed\") …`), altrimenti un valore imprevisto come `\"pending\"` verrebbe trattato come \"non fallito\".\n- **`amount`**: non serve alla logica richiesta, ma con `invoicesWithFailedLastAttemptDetails` puoi sommare facilmente l'esposizione totale.\n- **Ambiguità da chiarire col business**: una fattura con tentativi *parziali* (es. 3 tentativi da 30 € su 100 €) è \"fallita\"? Se sì, serve una regola sul totale againsted; se no, la logica sopra basta.",
+    "Niente librerie esterne: uso il test runner integrato (`node:test`, stable dal Node 20) con `node:assert/strict`.\n\n## `payments.test.ts`\n\n```ts\nimport { describe, it } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nimport {\n  invoicesWithFailedLastAttempt,\n  invoicesWithFailedLastAttemptDetails,\n  lastAttemptByInvoice,\n  type PaymentAttempt,\n  type PaymentStatus,\n} from \"./payments.ts\";\n\nfunction mk(\n  invoiceId: string,\n  status: PaymentStatus,\n  date: string | Date,\n  amount = 100,\n): PaymentAttempt {\n  return { invoiceId, amount, status, date };\n}\n\ndescribe(\"invoicesWithFailedLastAttempt\", () => {\n  it(\"restituisce [] su elenco vuoto\", () => {\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt([]), []);\n  });\n\n  it(\"include una fattura con un unico tentativo fallito\", () => {\n    const attempts = [mk(\"INV-1\", \"failed\", \"2026-11-01T10:00:00Z\")];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), [\"INV-1\"]);\n  });\n\n  it(\"esclude una fattura fallita poi ripagata\", () => {\n    const attempts = [\n      mk(\"INV-1\", \"failed\", \"2026-11-01T10:00:00Z\"),\n      mk(\"INV-1\", \"ok\", \"2026-11-02T10:00:00Z\"),\n    ];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), []);\n  });\n\n  it(\"include una fattura pagata poi fallita (es. storno/riconciliazione)\", () => {\n    const attempts = [\n      mk(\"INV-1\", \"ok\", \"2026-11-01T10:00:00Z\"),\n      mk(\"INV-1\", \"failed\", \"2026-11-05T10:00:00Z\"),\n    ];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), [\"INV-1\"]);\n  });\n\n  it(\"si basa sulla data, non sulla posizione nell'array\", () => {\n    // Il \"failed\" è il primo elemento ma è il più vecchio.\n    const attempts = [\n      mk(\"INV-1\", \"failed\", \"2026-11-01T10:00:00Z\"),\n      mk(\"INV-1\", \"ok\", \"2026-11-09T10:00:00Z\"),\n      mk(\"INV-2\", \"ok\", \"2026-11-01T09:00:00Z\"),\n      mk(\"INV-2\", \"failed\", \"2026-11-08T09:00:00Z\"),\n    ];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), [\"INV-2\"]);\n  });\n\n  it(\"a parità di data vince l'ultimo tentativo nell'array (tie-break documentato)\", () => {\n    const sameDate = \"2026-11-01T10:00:00Z\";\n    const attempts = [\n      mk(\"INV-1\", \"failed\", sameDate),\n      mk(\"INV-1\", \"ok\", sameDate), // ultimo a parità di istante\n    ];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), []);\n\n    const reversed = [attempts[1]!, attempts[0]!];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(reversed), [\"INV-1\"]);\n  });\n\n  it(\"confronta istanti veri mischiando Date e stringhe ISO con fusi diversi\", () => {\n    const attempts = [\n      // 2026-01-01T10:00:00+01:00 === 09:00Z\n      mk(\"INV-1\", \"failed\", \"2026-01-01T10:00:00+01:00\"),\n      // 09:30Z è successivo a 09:00Z\n      mk(\"INV-1\", \"ok\", new Date(\"2026-01-01T09:30:00Z\")),\n      mk(\"INV-2\", \"ok\", new Date(\"2026-01-01T09:00:00Z\")),\n      mk(\"INV-2\", \"failed\", \"2026-01-01T10:00:00+02:00\"), // === 08:00Z, precedente\n    ];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), []);\n  });\n\n  it(\"ordina i risultati per prima apparizione dell'invoiceId\", () => {\n    const attempts = [\n      mk(\"INV-C\", \"failed\", \"2026-11-03T10:00:00Z\"),\n      mk(\"INV-A\", \"failed\", \"2026-11-01T10:00:00Z\"),\n      mk(\"INV-B\", \"ok\", \"2026-11-02T10:00:00Z\"),\n      mk(\"INV-B\", \"failed\", \"2026-11-04T10:00:00Z\"),\n    ];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), [\n      \"INV-C\",\n      \"INV-A\",\n      \"INV-B\",\n    ]);\n  });\n\n  it(\"non muta l'array in input\", () => {\n    const attempts = Object.freeze([\n      mk(\"INV-1\", \"failed\", \"2026-11-01T10:00:00Z\"),\n      mk(\"INV-1\", \"ok\", \"2026-11-02T10:00:00Z\"),\n    ]);\n    invoicesWithFailedLastAttempt(attempts);\n    assert.equal(attempts.length, 2);\n    assert.equal(attempts[0]!.status, \"failed\");\n  });\n\n  it(\"lancia TypeError su date non valide\", () => {\n    assert.throws(\n      () => invoicesWithFailedLastAttempt([mk(\"INV-1\", \"failed\", \"non-una-data\")]),\n      { name: \"TypeError\", message: /Data non valida/ },\n    );\n  });\n\n  it(\"tratta gli status ignoti come NON falliti (comportamento attuale, da validare a monte)\", () => {\n    // I tipi lo impediscono in compile-time; qui文档 fissiamo il comportamento\n    // a runtime con dati non attendibili (es. payload di una API).\n    const attempts = [mk(\"INV-1\", \"pending\" as PaymentStatus, \"2026-11-01T10:00:00Z\")];\n    assert.deepStrictEqual(invoicesWithFailedLastAttempt(attempts), []);\n  });\n});\n\ndescribe(\"lastAttemptByInvoice / details\", () => {\n  it(\"conserva il tentativo completo (amount e data) dell'ultimo tentativo\", () => {\n    const last = mk(\"INV-1\", \"failed\", \"2026-11-09T10:00:00Z\", 250);\n    const attempts = [\n      mk(\"INV-1\", \"ok\", \"2026-11-01T10:00:00Z\", 100),\n      last,\n      mk(\"INV-2\", \"failed\", \"2026-11-05T10:00:00Z\", 50),\n    ];\n\n    const map = lastAttemptByInvoice(attempts);\n    assert.equal(map.size, 2);\n    assert.strictEqual(map.get(\"INV-1\"), last); // stessa referenza\n    assert.strictEqual(map.get(\"INV-2\")!.amount, 50);\n  });\n\n  it(\"espose l'ultimo tentativo fallito con amount e data\", () => {\n    const attempts = [\n      mk(\"INV-1\", \"ok\", \"2026-11-01T10:00:00Z\", 100),\n      mk(\"INV-2\", \"ok\", \"2026-11-02T10:00:00Z\", 80),\n      mk(\"INV-2\", \"failed\", \"2026-11-06T10:00:00Z\", 80),\n    ];\n\n    assert.deepStrictEqual(invoicesWithFailedLastAttemptDetails(attempts), [\n      {\n        invoiceId: \"INV-2\",\n        lastAttempt: mk(\"INV-2\", \"failed\", \"2026-11-06T10:00:00Z\", 80),\n      },\n    ]);\n  });\n});\n```\n\n> Nota: nel commento sopra è finita una parola incollata per errore — nella tua copia lascia solo `// I tipi lo impediscono in compile-time; qui fissiamo il comportamento`.\n\n## Test \"propristico\" contro un'implementazione di riferimento\n\nSenza fast-check si fa lo stesso con un PRNG deterministico e un oracolo ingenuo: si confrontano i due risultati su molti input casuali, con pool di date volutamente ripetute per esercitare i pari merito.\n\n```ts\ndescribe(\"confronto con un'implementazione di riferimento\", () => {\n  /** PRNG deterministico (mulberry32): seed fisso => test riproducibile. */\n  function mulberry32(seed: number): () => number {\n    let a = seed >>> 0;\n    return () => {\n      a = (a + 0x6d2b79f5) >>> 0;\n      let t = a;\n      t = Math.imul(t ^ (t >>> 15), t | 1);\n      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);\n      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n    };\n  }\n\n  /** Oracolo O(n·k) volutamente banale, indipendente dalla logica ottimizzata. */\n  function referenceFailedIds(attempts: readonly PaymentAttempt[]): string[] {\n    const timeOf = (a: PaymentAttempt) =>\n      a.date instanceof Date ? a.date.getTime() : Date.parse(a.date);\n\n    const out: string[] = [];\n    for (const id of new Set(attempts.map((a) => a.invoiceId))) {\n      const rows = attempts.filter((a) => a.invoiceId === id);\n      const max = Math.max(...rows.map(timeOf));\n      const last = rows.findLast((a) => timeOf(a) === max)!;\n      if (last.status === \"failed\") out.push(id);\n    }\n    return out;\n  }\n\n  it(\"coincide su 300 elenchi casuali, pari merito inclusi\", () => {\n    // Le prime due stringhe designano lo STESSO istante: forzano i tie-break.\n    const pool = [\n      \"2026-01-01T00:00:00Z\",\n      \"2026-01-02T00:00:00Z\",\n      \"2026-01-02T00:00:00.000Z\",\n    ];\n\n    const rand = mulberry32(20261223);\n    for (let run = 0; run < 300; run++) {\n      const n = Math.floor(rand() * 25);\n      const attempts: PaymentAttempt[] = Array.from({ length: n }, () => ({\n        invoiceId: `INV-${Math.floor(rand() * 4)}`,\n        amount: Math.floor(rand() * 1000),\n        status: rand() < 0.5 ? \"ok\" : \"failed\",\n        date: pool[Math.floor(rand() * pool.length)]!,\n      }));\n\n      assert.deepStrictEqual(\n        invoicesWithFailedLastAttempt(attempts),\n        referenceFailedIds(attempts),\n        `run ${run}: ${JSON.stringify(attempts)}`,\n      );\n    }\n  });\n});\n```\n\nIl messaggio con il seed e il payload dell'input fa sì che un fallimento sia riproducibile senza debbugger a mano.\n\n## Come eseguirli\n\n```bash\nnode --test                     # discovery di default\nnode --test payments.test.ts    # esplicito\n```\n\nHo verificato sulla doc ufficiale del test runner: i pattern di discovery di default includono `**/*.test.{cjs,mjs,js}` **e**, se non passi `--no-strip-types`, anche `**/*.test.{cts,mts,ts}`. quindi `node --test` trova il file TS da solo.\n\n- **Node ≥ 23.6 / ≥ 22.18**: basta `node --test` (il type stripping è attivo di default).\n- **Node 22.6 – 23.x precedenti**: serve `node --experimental-strip-types --test`.\n- Il type stripping **non fa type-checking**: tieni `tsc --noEmit` come passo separately in CI.\n\n`package.json` e `tsconfig.json` minimi:\n\n```json\n{\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test\",\n    \"typecheck\": \"tsc --noEmit\"\n  }\n}\n```\n\n```json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"strict\": true,\n    \"verbatimModuleSyntax\": true,\n    \"erasableSyntaxOnly\": true,\n    \"allowImportingTsExtensions\": true,\n    \"noEmit\": true\n  },\n  \"include\": [\"*.ts\"]\n}\n```\n\nPerché queste option: con Node l'import relative deve riportare l'estensione reale (`./payments.ts`), quindi serve `allowImportingTsExtensions` (che richiede `noEmit`/`emitDeclarationOnly`); `erasableSyntaxOnly` (TS 5.8) garantisce che il codice resti compatibile con lo stripping di Node, bandendo `enum`, `namespace` e parameter properties. Se in futuro emetti con `tsc`, usa `rewriteRelativeImportExtensions` (TS 5.7+) invece di `allowImportingTsExtensions`.\n\n## Cosa coprono i test\n\n| Caso | Perché conta |\n|---|---|\n| Elenco vuoto | caso limite banale ma spesso rotto |\n| Failed → ok / ok → failed | la semantica \"ultimo tentativo\", in entrambe le direzioni |\n| Input non ordinato | verifica che non si presupponga l'ordine dell'array |\n| Pari merito sulla data | il tie-break `>=` è una scelta: va fissata in un test, non solo nel codice |\n| `Date` vs stringhe con offset | `Date.parse` normalizza gli istanti; evita bug da fuso |\n| Ordine dell'output | dipendenza dall'insertion order della `Map`, documentata |\n| Immutable input | l'implementazione non deve sort-are l'array originale |\n| Data invalida | errore esplicito invece di `NaN` che rende tutto falsy |\n| Status ignoti | documenta il buco: un `\"pending\"` oggi non è \"failed\" |\n| Confronto con oracolo | cattura regressioni su combinazioni che non scriveresti a mano |\n\nSe in futuro aggiungi uno `status` tipo `\"pending\"` o la regola sui pagamenti parziali, i test su status ignoti e tie-break sono quelli che ti faranno capire subito cosa è cambiato."
+   ],
+   "seconds": 332.55247221100007,
+   "tokens": 10996,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"node --test TypeScript type stripping --experimental-strip-types node:test built-in test runner .test.ts discovery\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Node.js \\\"type stripping\\\" default enabled Node 23.6 --experimental-strip-types version 22.6\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"nodejs.org docs test runner \\\"test file\\\" default glob patterns .test.ts TypeScript discovery\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://nodejs.org/api/test.html\",\"from\":0}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://nodejs.org/api/test.html\",\"from\":52000}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://nodejs.org/api/test.html\",\"from\":36000}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://nodejs.org/api/test.html\",\"from\":25500}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"TypeScript 5.7 rewriteRelativeImportExtensions allowImportingTsExtensions release notes\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"TypeScript erasableSyntaxOnly which version added 5.8 compiler option\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "hash": "b6f86c118d29",
+   "answers": [
+    "## Query (LEFT JOIN + aggregazione)\n\n```sql\nSELECT c.id,\n       c.nome,\n       MAX(p.data)                      AS ultima_pagata,\n       COALESCE(SUM(p.importo), 0)      AS totale_versato,\n       COUNT(p.id)                      AS num_pagamenti\nFROM clienti c\nLEFT JOIN pagamenti p ON p.cliente_id = c.id\nGROUP BY c.id, c.nome\nHAVING MAX(p.data) IS NULL                              -- mai pagato\n    OR MAX(p.data) < CURRENT_DATE - INTERVAL '90 days'  -- ultima pagata > 90 gg fa\nORDER BY ultima_pagata NULLS FIRST, totale_versato DESC;\n```\n\nPunti chiave:\n\n- **`LEFT JOIN`** è obbligatorio: con l'`INNER JOIN` i clienti mai pagati sparirebbero.\n- **`COALESCE(SUM(...), 0)`**: senza pagamento `SUM` restituisce `NULL`, non `0`.\n- Il filtro va in **`HAVING`**, non in `WHERE`: `WHERE p.data < ...` scarterebbe le righe a `data` nulla prima dell'aggregazione, eliminando proprio i clienti senza pagamenti.\n- `<` (non `<=`)实 fa \"più di 90 giorni\": un pagamento esattamente di 90 giorni fa viene escluso.\n\n## Variante con `NOT EXISTS` (di solito più efficiente)\n\nEvita di aggregare tutti i pagamenti di ogni cliente e permette all'indice di lavorare solo sul filtro:\n\n```sql\nSELECT c.id,\n       c.nome,\n       (SELECT MAX(p.data)\n          FROM pagamenti p\n         WHERE p.cliente_id = c.id)                  AS ultima_pagata,\n       (SELECT COALESCE(SUM(p.importo), 0)\n          FROM pagamenti p\n         WHERE p.cliente_id = c.id)                  AS totale_versato\nFROM clienti c\nWHERE NOT EXISTS (\n        SELECT 1\n        FROM pagamenti p\n        WHERE p.cliente_id = c.id\n          AND p.data >= CURRENT_DATE - INTERVAL '90 days'\n      );\n```\n\nLogica equivalente ma più leggibile: *prendi chi **non** ha alcun pagamento negli ultimi 90 giorni* — questo include automaticamente chi non ha mai pagato.\n\nCon un buon indice il costo è molto basso:\n\n```sql\nCREATE INDEX idx_pagamenti_cliente_data ON pagamenti (cliente_id, data DESC);\n```\n\n## Due avvertenze\n\n1. **Tipo di `data`**: se è `timestamp`/`timestamptz`, `CURRENT_DATE - INTERVAL '90 days'` confronta dalla mezzanotte di 90 giorni fa. Se vuoi un cut-off \"ad ora\" usa `now() - INTERVAL '90 days'`.\n2. **Stato del pagamento**: la query considera *tutte* le righe in `pagamenti`. Se la tabella ha una colonna tipo `stato`/`importo` con negativi per rimborsi, va filtrata (es. `AND p.stato = 'effettuato'`) **dentro** il join/sott query, non nell'`HAVING` finale — altrimenti cambierebbe anche la semantica degli \"mai pagati\"."
+   ],
+   "seconds": 42.475468993999996,
+   "tokens": 1615,
+   "web": []
+  },
+  {
+   "n": 17,
+   "hash": "eb49090611c7",
+   "answers": [
+    "## Piatto unico: risotto alla zucca, rosmarino e ceci croccanti\n\nÈ la scelta più sicura in assoluto: riso naturale, verdura e legumi non contengono glutine, e il risotto si cuoci in un'unica pentola — niente rischi di \"acqua della pasta condivisa\" con la pasta tradizionale. Vegetariano al 100% se usi brodo vegetale e formaggio con caglio vegetale/microbico (o se lo ometti).\n\n**Per 4:** 340 g di riso Carnaroli o Vialone Nano · 700–800 g di zucca già pulita · 1,4–1,5 L di brodo vegetale · mezza cipolla o 1 scalogno · olio EVO, sale, pepe, rosmarino · 1 vaschetta (~240 g) di ceci già lessati, opzionale ma danno proteine.\n\n### Tempistiche (≈35 min, 5 di margine)\n\n1. **0–4 min** – Accendi il brodo vegetale (deve bollire dolcemente tutto il tempo).\n2. **4–9 min** – In una padella larga: 3 cucchiai d'olio + cipolla tritata, 3 min; aggiungi la zucca a cubetti da 1,5 cm, 2 min di saltare, mezzo bicchiere d'acqua, coperchio, fuoco medio-basso 6–7 min. Spella/schiaccia **metà** della zucca (i cubetti interi li tieni da parte), aggiungi il rosmarino.\n3. **10–12 min** – Aggiungi il riso e tostalo 2 min mescolando. Uniscici subito la crema di zucca (colora tutto) e, se vuoi, mezzo bicchiere di vino bianco (il vino d'uva è senza glutine; salta se non serve).\n4. **12–28 min** – Cuoci il riso aggiungendo brodo caldo un mestolo alla volta, ~16–18 min. A ~5 min dalla fine butta dentro i cubetti di zucca che avevi da parte.\n5. **Intanto (10 min in tutto, in un'altra padella)** – Scola e asciuga i ceci, fellali in olio caldo 3–4 finché croccano.-padella separata, così resta tutto pulito.\n6. **28–32 min** – Fuoco spento: manteca con un giro d'olio e (se il formaggio è adatto, vedi sotto). Lascia riposare 2–3 min, servi con i ceci sopra.\n\n### I 3 punti dove si sbaglia\n\n- **Il dado/brodo.** Molti dadi e fondi pronti contengono farina o amido di frumento, orzo o estratto di lievito a base d'orzo; l'AIC precisa che per prodotti come dadi da brodo ed estratti va sempre verificato il prodotto specifico. Usa un dado con la dicitura \"senza glutine\" (o il simbolo della spiga AIC), oppure solo acqua e salvia/rosmarino + un cucchiaio di vino.\n- **Il formaggio.** Il disciplinare del Parmigiano Reggiano ammette solo caglio animale (vitello), quindi non è vegetariano. Anche il Grana Padano di norma usa caglio animale (a ottobre 2026 è stata pubblicata una proposta per introdurre accanto al caglio di vitello un coagulante microbico). Verdetto pratico: cerca in etichetta \"caglio microbico/vegetale\" o prodotti dichiarati vegetariani — altrimenti manteca solo con olio e pepe, e il risotto resta ottimo.\n- **Contaminazione crociata.** La ricetta non ha glutine, ma le utenze sì se hai appena fatto il pane o la pasta: tagliere, colino e pentola devono essere ripuliti, e i prodotti confezionati (formaggio grattugiato, ceci, dado) con sigillo senza glutine, soprattutto se la celiachia è recente o molto sintomatica.\n\n### Piano B ancora più veloce (20 min)\nPasta **senza glutine certificata** (mais/riso/legumi, un solo tipo per volta) con pomodorini confiti, olive e origano: stessa logica, ma in questo caso controlla che sia certificata, perché lepaste conventionalcontengono semolina di grano.\n\nSe mi dici cosa c'è in dispensa (zucca? ceci? formaggio? dado senza glutine?) te lo adatto senza acquisti."
+   ],
+   "seconds": 188.94524885099997,
+   "tokens": 6002,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"dadi da brodo contenenti glutine glutine AIC lista alimenti a rischio\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"parmigiano reggiano caglio animale non vegetariano grana padano\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Grana Padano disciplinare caglio animale vegetale microbico ammesso\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"salsa di soia contiene frumento tamari senza glutine etichetta\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.celiachia.it/faq/16-il-glutammato-o-gli-altri-esaltatori-di-sapidita-che-hanno-come-base-il-glutammato-possono-contenere-glutine/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"dado da brodo\\\" ingredienti \\\"glutine\\\" grano amidato brodo Cubo contain wheat\"}",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "hash": "d4aeab4e6efa",
+   "answers": [
+    "<tool_call>\n<function=web_search>\n<parameter=query>\n\"biglietto open\" musei civici Trieste prezzo 2026 quante visite Revoltella San Giusto storia naturale\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=web_search>\n<parameter=query>\nCastello di San Giusto Trieste museo orari invernale biglietto come salire bus 24\n</parameter>\n</function>\n</tool_call>",
+    "Giorno 2 rifatto in versione \"pioggia\" (tutto al coperto, con spostamenti minimi). Gli altri due giorni restano come-li.\n\n## Giorno 1 – Centro e San Giusto (come previsto)\n- Arrivo, sistemazione e passeggiata: Piazza Unità d'Italia, Canal Grande, via San Antonio, Cattedrale di San Giusto.\n- Salita al Castello di San Giusto: a piedi oppure con la **linea 24** (piazza della Libertà/stazione ⇄ San Giusto). Il museo dentro le mura è coperto, quindi la giornata regge anche con pioggia debole.\n- Sera: un'osteria con crumble e vini del Carso.\n\n## Giorno 2 – Giorno di pioggia (nuovo)\nTutto indoor, con bus o camminate brevi.\n\n**Mattina – Risiera di San Sabba**\nMonumento Nazionale, percorso museale interamente al coperto. Fino al 28 febbraio è aperto **tutti i giorni, 9–17**, ultimo ingresso 30 minuti prima della chiusura; **ingresso gratuito**. Si arriva con i **bus 8 e 10** (l'ingresso è da piazzale De Simone). Prevede un paio d'ore tranquille: è il pezzo più duro della visita, meglio farlo da freschi.\n\n**Pranzo** in centro, senza muoversi molto.\n\n**Pomeriggio – musei civici**\n- **Museo Revoltella** (arte moderna, la *Signora del cane* di De Nittis) e **Museo Teatrale Carlo Schmidl**, tutti e due sulla stessa zona.\n- In alternativa o in più, il **Museo Civico di Storia Naturale** (i famosi \"Dinosauri Adriatici\", lo squalo Carlotta) e il **Museo della Guerra per la Pace Diego de Henriquez**.\n- Bonus se capita una **domenica**: la prima domenica del mese i civici musei di Trieste hanno ingresso gratuito (#domenicalmuseo). Esiste anche un biglietto \"Open\" che si sceglie liberamente quando usare, ma il prezzo va verificato ora, perché cambia.\n\n**Pausa café d'autore**: Caffè San Marco, Tommaseo o Degli Specchi — con la pioggia in Bora è il momento migliore della giornata.\n\n**Sera**: uno spettacolo al Teatro Verdi o al Teatro Miela (controlla il cartellone prima di partire).\n\n## Giorno 3 – Miramare o Grotta Gigante\n- **Se c'è aria buona**: Castello di Miramare. Bus **6 o 36** da viale Miramare (uscita stazione), capolinea Grignano per la 6, oppure **treno regionale** fino alla stazione di Miramare (150 m dall'ingresso del parco). Il museo è aperto tutti i giorni tranne 25/12 e 1/1, 9–19 con biglietteria che chiude alle 18:30; il parco resta visitinggibile anche con vento e pioggia. **Novità utile**: announced che dal 1° gennaio al 25 marzo 2027 il biglietto intero è **15 €** (ridotto 2 € per 18–25 anni, gratis under 18 e con FVGcard) e la biglietteria è stata spostata alle Scuderie/dal Castelletto. Il battello Delfino Verde per Grignedean non circola a febbraio (attivo 25 aprile–10 ottobre).\n- **Se preferite il carsico**: **Grotta Gigante** (Sgonico), con **bus 42** da piazza Oberdan o da viale Miramare, ~35 minuti. Da settembre a febbraio è aperta **da martedì a domenica**, visite guidate a partenza fissa (10, 11, 12, 14, 15, 16), **prenotazione obbligatoria**, 12 € intero / 9 ridotto, percorso di circa 850 m con scale: se piove forte e avete paura del buio/umido, meglio restare in città.\n\n## Pratico, senza auto\n- **Bus**: tariffa unica urbana Tpl Fvg — 60 minuti **1,50 €**, 75 minuti 1,85 €, **giornaliero 3,35 €** (valido fino a mezzanotte). Si paga anche con **carta/Apple Pay contactless avvicinato al lettore a ogni salita**: il giorno successivo viene addebitato automaticamente il minimo, mai più del giornaliero. Convalidare subito: le multe partono da 70 €.\n- **Tram di Opicina (linea 2)**: usa il biglietto urbano ed è un bel tragitto, ma nel 2026 ha avuto più fermi imprevisti; è ripartito il 17 dicembre dopo i collaudi semestrali. Verificate che giri prima di contarci.\n- **Muggia** perVariantare una mezza giornata: motonave **Delfino Verde** dal Molo Bersaglieri, 30 minuti, 5 € a tratta / 9,30 andata e ritorno, attiva tutto l'anno (in alternativa bus 20).\n- **Aeroporto**: treno ~30 minuti per Trieste Centrale, oppure bus **G51**.\n- **Valigia**: febbraio a Trieste è fresco (~7–11 °C di giorno) e ventoso, con ~9 giorni di pioggia al mese. Impermeabile, sciarpa e scarpe con presa sono più utili di un ombrello, che con la Bora si ribalta.\n\nDa ricontrollare poco prima di partire (orari e tariffe cambiano di solito a inizio anno): siti di Miramare, Risiera, Revoltella e Grotta Gigante, più il cartellone del Teatro Verdi."
+   ],
+   "seconds": 362.70599811500006,
+   "tokens": 11939,
+   "web": [
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste meteo febbraio temperature media\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Funivia Trieste San Giusto orari giorni feriali weekend\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste Trasporti biglietti prezzi carnet biglietto urbano day card 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Castello di Miramare orari invernali apertura lunedì chiuso biglietto\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Risiera di San Sabba Museo orari apertura闭 lunedì chiuso biglietto gratuito\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Opjsmi Museo aperto orari apertura gratuita Trieste\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Opjsmi \\\"Open museum\\\" Trieste musei aperti sabato domenica sera come funziona\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Grotta Gigante come arrivare senza auto bus treno Trieste Doberdò\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste Trasporti linea 42 destinazione Muggia orari\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"funivia Trieste Opicina riapertura stato 2026 linea ferroviaria Trieste Obicina attiva\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.triestetrasporti.it/it/linea-tranviaria-riattivazione-17dic26\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"funivia Trieste Opicina chiusa 2026状况 stato impianto\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"funivia Trieste Opicina dismessa chiusa dal 2016 stato attuale 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://risierasansabba.it/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"miramare.cultura.gov.it orari apertura 9-18 inverno biglietto 12 euro\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Delfino Verde Trieste Muggia orari invernali febbraio prezzo biglietto 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://miramare.cultura.gov.it/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Museo Civico di Storia Naturale Trieste riaperto 2026 orari \\\"Pigorini\\\"\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"\\\"Museo Civico di Storia Naturale\\\" Trieste riapertura 2026 dopo chantier orari via Tartini\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste aeroporto Volil bus navetta centro città come arrivare treno 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.trieste.in/it/trieste/consigli-utili/consigli-essenziali-per-il-trasporto-pubblico-a-trieste\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.triestecittadellascienza.it/grotta-gigante/\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Grotta Gigante orari invernale febbraio visitabile apertura bassa stagione 2027\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"OPJSMI Trieste rete musei aperti sera ingresso gratuito cosa comprende\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Museo Revoltella Trieste orari chiuso lunedì biglietto 2026\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"mostre Trieste gennaio febbraio 2027 in programma triestecultura\"}",
+     "ok": true
+    },
+    {
+     "name": "open_page",
+     "args": "{\"url\":\"https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-42\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Castello di Duino come arrivare con i mezzi pubblici treno Duino-Aurisina bus linea 51 52\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"Trieste Muggia bus linea 20 orari Trieste Trasporti capolinea\"}",
+     "ok": true
+    },
+    {
+     "name": "web_search",
+     "args": "{\"query\":\"treno Trieste Gorizia regionale durata prezzo 2026\"}",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

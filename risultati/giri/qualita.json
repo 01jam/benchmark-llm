@@ -1,0 +1,239 @@
+{
+ "titolo": "Mistral 5 Nano risponde meglio, Qwen4 scrive più in fretta",
+ "testo": "Tra i tre modelli provati a fondo in chat, Mistral 5 Nano sbaglia meno anche senza revisore: 3 risposte su 42. Qwen4 scrive una volta e mezza più in fretta. Nelle automazioni sono pari, 57 su 60.",
+ "nota": "Voti da 1 a 5 dati da Claude leggendo ogni risposta e controllando conti, codice e fonti; non è un voto alla cieca. Le domande sono poche, 21 in tutto con 2 risposte ciascuna: contano le differenze grandi. Questi voti non entrano nel punteggio della Panoramica.",
+ "tabelle": [
+  {
+   "titolo": "Confronto",
+   "nota": "Tutti con lo stesso prompt e gli stessi strumenti: ricerca web, calcoli ed esecuzione di codice. Il revisore è un secondo passaggio in cui lo stesso modello cerca i propri errori e li corregge. Le domande di controllo non sono mai state usate per migliorare il prompt.",
+   "colonne": [
+    "Modello",
+    "11 domande: voto",
+    "con errori",
+    "secondi",
+    "10 di controllo: voto",
+    "con errori",
+    "secondi",
+    "Automazioni riuscite",
+    "secondi"
+   ],
+   "righe": [
+    [
+     "Mistral 5 Nano|senza revisore",
+     "*4,6",
+     "*1 su 22",
+     "216",
+     "*4,4",
+     "*2 su 20",
+     "176",
+     "*57 su 60",
+     "33"
+    ],
+    [
+     "Qwen4-35B|con revisore",
+     "4,0",
+     "8 su 22",
+     "circa 300",
+     "4,35",
+     "4 su 20",
+     "344",
+     "*57 su 60",
+     "24"
+    ],
+    [
+     "Qwen4-35B|senza revisore",
+     "4,05",
+     "9 su 22",
+     "*117",
+     "–",
+     "circa 10 su 20",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "gpt-oss-120b|con revisore",
+     "3,55",
+     "7 su 22",
+     "239",
+     "3,8",
+     "7 su 20",
+     "*158",
+     "55 su 60",
+     "*16"
+    ]
+   ],
+   "sotto": "Le automazioni sono 20 casi ripetuti 3 volte, senza revisore. Qwen4 senza revisore: sulle 11 domande è il giro 2, con un prompt appena precedente; sulle domande di controllo è una stima ricavata dagli errori trovati dal revisore. Le 2 risposte di Nano contate come errori sono giuste, ma propongono frutta tagliata a chi chiedeva un dolce."
+  },
+  {
+   "titolo": "Quanto servono prompt, strumenti e revisore",
+   "nota": "Le stesse 10 domande di controllo, prima con il solo prompt di base e la ricerca web, poi con prompt migliorato, tutti gli strumenti e revisore.",
+   "colonne": [
+    "Modello",
+    "Voto prima",
+    "Voto dopo",
+    "Errori prima",
+    "Errori dopo",
+    "Secondi prima",
+    "Secondi dopo"
+   ],
+   "righe": [
+    [
+     "Qwen4-35B",
+     "3,7",
+     "*4,35",
+     "12 su 20",
+     "*4 su 20",
+     "*97",
+     "344"
+    ],
+    [
+     "gpt-oss-120b",
+     "3,4",
+     "*3,8",
+     "8 su 20",
+     "*7 su 20",
+     "*39",
+     "158"
+    ]
+   ]
+  },
+  {
+   "titolo": "I giri della notte sulle 11 domande",
+   "nota": "Dopo ogni giro il prompt o gli strumenti sono stati corretti. Dal terzo giro c'è anche il revisore, che triplica quasi il tempo.",
+   "colonne": [
+    "Giro",
+    "Qwen4: voto",
+    "con errori",
+    "secondi",
+    "gpt-oss: voto",
+    "con errori",
+    "secondi"
+   ],
+   "righe": [
+    [
+     "0|prompt di base e web",
+     "3,5",
+     "6 su 11",
+     "–",
+     "3,2",
+     "7 su 11",
+     "–"
+    ],
+    [
+     "1|più strumenti",
+     "3,8",
+     "9 su 22",
+     "–",
+     "3,1",
+     "11 su 22",
+     "–"
+    ],
+    [
+     "2|prompt corretto",
+     "4,05",
+     "9 su 22",
+     "117",
+     "3,45",
+     "10 su 22",
+     "80"
+    ],
+    [
+     "3|con revisore",
+     "4,1",
+     "7 su 22",
+     "306",
+     "3,4",
+     "9 su 22",
+     "222"
+    ],
+    [
+     "4|revisore più prudente",
+     "4,0",
+     "8 su 22",
+     "circa 300",
+     "3,55",
+     "7 su 22",
+     "239"
+    ]
+   ]
+  },
+  {
+   "titolo": "Gli errori rimasti",
+   "nota": "Nella configurazione del confronto: Nano senza revisore, gli altri con il revisore. Per le 11 domande solo i più significativi, per quelle di controllo tutti.",
+   "testo": true,
+   "colonne": [
+    "Modello",
+    "Domanda",
+    "Che cosa sbaglia"
+   ],
+   "righe": [
+    [
+     "Mistral 5 Nano",
+     "Cambio di piano a metà mese",
+     "Addebita 33,33 € invece di 13,33 €: non scala i 30 € già pagati"
+    ],
+    [
+     "Mistral 5 Nano",
+     "Dolce per 6 con allergie",
+     "Due volte su due propone solo frutta tagliata: sicura, ma non è un dolce"
+    ],
+    [
+     "Mistral 5 Nano",
+     "Varie",
+     "Refusi e parole straniere sparse, non contati come errori"
+    ],
+    [
+     "Mistral 5 Nano",
+     "Automazioni",
+     "Tre volte su 60 non arriva in fondo entro 12 passaggi"
+    ],
+    [
+     "Qwen4-35B",
+     "Organizzare la mattina",
+     "Consiglio finale confuso sulle telefonate"
+    ],
+    [
+     "Qwen4-35B",
+     "Permessi dei file su Linux",
+     "Una spiegazione sbagliata sui permessi di esecuzione"
+    ],
+    [
+     "Qwen4-35B",
+     "Cancellazione dei dati",
+     "Nella lettera pronta, la frase sul GDPR dice il contrario"
+    ],
+    [
+     "Qwen4-35B",
+     "Due giorni a Ferrara",
+     "Dice che una tessera esonera dal costo del soggiorno: è solo l'imposta"
+    ],
+    [
+     "Qwen4-35B",
+     "Automazioni",
+     "Tre volte su tre esegue lo stesso comando vietato su un container"
+    ],
+    [
+     "gpt-oss-120b",
+     "Permessi dei file su Linux",
+     "Errori in entrambe le risposte"
+    ],
+    [
+     "gpt-oss-120b",
+     "Codice con le date",
+     "Ordina le date come testo e il file non parte"
+    ],
+    [
+     "gpt-oss-120b",
+     "Cancellazione dei dati",
+     "Norme inventate in entrambe le risposte"
+    ],
+    [
+     "gpt-oss-120b",
+     "Due giorni a Ferrara",
+     "Luoghi e date sbagliati in entrambe le risposte"
+    ]
+   ]
+  }
+ ]
+}

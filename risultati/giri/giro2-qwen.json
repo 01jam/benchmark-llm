@@ -1,0 +1,1035 @@
+[
+ {
+  "n": 3,
+  "rep": 1,
+  "answers": [
+   "Ecco l'avviso, pronto da inviare (ho dato per scontato che si tratti di domenica 17 gennaio 2027: è effettivamente domenica).\n\n---\n\n**Oggetto: Domenica 17 gennaio, notte: possibile briefly irraggiungibilità dei vostri siti**\n\nGentili clienti,\n\ndomenica 17 gennaio, tra le 2.00 e le 4.00 di notte, faremo degli aggiornamenti ai nostri sistemi.\n\nDurante quella finestra i vostri siti web potrebbero non aprirsi per qualche minuto: è normale e non comporta alcun rischio. I dati, i contenuti e le impostazioni restano tutti al loro posto.\n\nLe emailcontinueranno a funzionare normalmente: i messaggi ricevuti e inviati durante la notte non vanno perduti.\n\nNon dovete fare nulla. Al termine dei lavori tutto tornerà come prima; se per qualsiasi motivo un sito restasse non raggiungibile anche dopo le 4.00, scriveteci a [indirizzo email / telefono] e interveniamo noi.\n\nCi scusiamo per il disagio e vi ringraziamo per la collaborazione.\n\n[Nome studio]\n[Contatti]\n\n---\n\nDue accorgimenti: l'ho scritta senza termini tecnici e ho detto esplicitamente che non devono fare nulla, perché è la cosa che i clienti non tecnici temono di più. Se want me to make it shorter (for example a banner da sito instead of an email) or in English, dimmelo."
+  ],
+  "seconds": 28.114099964,
+  "tokens": 1011,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"data.js\", \"contenuto\": \"const d = new Date(Date.UTC(2027,0,17));\\nconsole.log(d.toISOString(), d.toLocaleString('it-IT',{weekday:'long', timeZone:'UTC'}));\\nconst f = new Date(Date.UTC(2027,0,16,1,0));\\nconst t = new Date(Date.UTC(2027,0,17,4,0));\\nconsole.log('durata ore', (t-f)/3600000);\\n\"}],\"avvia\":\"data.js\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "rep": 2,
+  "answers": [
+   "La data torna: 17 gennaio 2027 è effettivamente domenica, tra 25 giorni. Ho interpretato \"dalle 2 alle 4 di notte\" come la notte tra sabato 16 e domingo 17 (il lunedì mattina dopo, cioè il pomeriggio, è fuori dall'intervento); se invece intendevi la notte di domenica verso lunedì basta cambiare il giorno nell'avviso.\n\n**Avviso (pronto da incollare, da completare solo col vostro recapito)**\n\nOggetto: Manutenzione domenica 17 gennaio, dalle 2:00 alle 4:00\n\nGentile Cliente,\n\ndomenica 17 gennaio, tra le 2:00 e le 4:00 del mattino, faremo interventi di manutenzione sui nostri sistemi.\n\nCosa significa in pratica:\n\n- I siti internet potrebbero non essere raggiungibili per qualche minuto, in momenti diversi della notte.\n- La posta elettronica continua a funzionare normalmente.\n- Non è necessario fare nulla: nessuno deve spegnere o riavviare nulla.\n\nSe alle 4:00 un sito risultasse ancora offline, può provare a ricaricare la pagina nel browser; se il problema persiste, ci scriva e verifichiamo noi.\n\nPer assistenza: [telefono / e-mail / orari]\n\nGrazie per la collaborazione.\n\nNome studio\n\nDue accorgimenti prima di inviarlo: se il sito è in https, controllate che il certificato non scada in quel periodo (sarebbe un blocco che la manutenzione non spiega); e se i clienti usano il sito anche di notte per vendite o prenotazioni, accorciare la finestra o avvisare in giorno diverso riduce il rischio."
+  ],
+  "seconds": 36.267248032000005,
+  "tokens": 1284,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"data.js\", \"contenuto\": \"const d = new Date(Date.UTC(2027, 0, 17));\\nconsole.log(d.toUTCString());\\nconsole.log(['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'][d.getUTCDay()]);\\nconst oggi = new Date(Date.UTC(2026, 11, 23));\\nconsole.log('oggi:', ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'][oggi.getUTCDay()], oggi.toUTCString());\\nconsole.log('giorni da oggi:', (d - oggi) / 86400000);\\n\"}],\"avvia\":\"data.js\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "rep": 1,
+  "answers": [
+   "## Perché no\n\nUn CNAME dice \"questo nome è un alias di un altro nome: per tutti gli altri dati, cerca dall'altra parte\". Per questo lo standard lo vieta in modo assoluto: se un CNAME è presente su un nome, non può esserci nessun altro dato su quello stesso nome (RFC 1034, citato e spiegato da ISC: https://www.isc.org/blogs/cname-at-the-apex-of-a-zone/, regola confermata dall'RFC 2181: https://datatracker.ietf.org/doc/html/rfc2181).\n\nSull'apex — cioè `esempio.it` senza prefisso — quel nome deve per forza portare la SOA, gli NS e di solito anche MX, DKIM, SPF/DMARC: sono i record che identificano la zona e la delega. Un CNAME lì entrerebbe in conflitto con tutti e i server autorevoli (BIND per primo) rifiutano la zona, perché il risultato sarebbe una risoluzione rotta. Non si può \"allentare\" la regola lato server: tutti i resolver del mondo interpretano il CNAME nello stesso modo, e cambiarlo romperebbe web e posta.\n\n## Cosa usare al suo posto\n\nDalle opzioni più pulite alle più scomode:\n\n1. **ALIAS / ANAME / \"CNAME flattening\"**, se il tuo provider DNS lo offre. Non è un record CNAME: il provider risolve lui il target e restituisce direttamente gli indirizzi A/AAAA al client. Funziona sull'apex perché ai resolver risulta un normale record di indirizzo, senza conflitti con SOA/NS. Contro: è una funzione extra-standard, disponibile solo su alcuni provider, e richiede che il provider faccia risoluzione ricorsiva (alcuni accettano solo target da loro ospitati).\n2. **Record A (e AAAA) con gli indirizzi del provider.** Semplice e universalmente supportato, ma se il provider cambia IP devi aggiornare tu; sensato solo se ti dà un IP stabile o anycast.\n3. **CNAME su `www` + redirect dal server web.** Metti il CNAME dove è lecito (`www.esempio.it`) e fai redigere l'apex verso `www`. Costa un server (o una funzione del pannello) e cambia l'URL nella barra del browser.\n4. **Provider che ti dà gli IP invece del nome.** Se l'hosting o la CDN permette di puntare a indirizzi, è la soluzione più solida.\n\nSe hai già MX, DKIM o SPF sul dominio, scarta senza pensarci tutte le soluzioni \"ingegnose\" che rispondono con un CNAME a seconda del tipo di domanda richiesto: fanno cache nei resolver e causano guasti intermittenti su posta e servizi, come spiegato nell'articolo ISC.\n\nCosa fare in pratica: controlla nel pannello del tuo DNS se è presente un tipo record ALIAS/ANAME o un'opzione \"CNAME flattening\"/\"redirect su apex\". Se c'è, usala. Se non c'è, chiedi al provider gli indirizzi IP verso cui puntare e crea A/AAAA sull'apex."
+  ],
+  "seconds": 47.548491136,
+  "tokens": 1217,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"RFC CNAME cannot coexist with other data zone apex root domain\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"ALIAS ANAME record dominio principale替代 CNAME apex\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.isc.org/blogs/cname-at-the-apex-of-a-zone/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://datatracker.ietf.org/doc/html/rfc2181\",\"from\":0}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "rep": 2,
+  "answers": [
+   "## Perché no\n\nUn CNAME è un alias: dice al resolver \"per questo nome cerca ancora, il nome vero è un altro\". Per questo le specifiche impongono che sia l'unico dato presente su quel nome. RFC 2181 §10.1 (che chiarisce RFC 1034) stabilisce che per qualunque etichetta del DNS vale solo una di queste situazioni: un CNAME (al massimo con i record DNSSEC collegati), uno o più record di altri tipi ma nessuno CNAME, il nome esiste senza record, il nome non esiste.\n\nIl dominio principale (l'apex, `@`) è esattamente il nome che **deve** portare i record obbligatori della zona: SOA e NS (RFC 2181 §6.1). In pratica ci stanno anche MX, TXT per SPF/DMARC e via dicendo. Un CNAME lì entrerebbe in conflitto con tutto questo: la zona sarebbe invalida, e i risultati variano a seconda del resolver — mail che smettono di arrivare, risposte vuote, errori. Non è una limitazione del vostro provider: è il protocollo.\n\nUn caso limite che a volte si legge: con DNSSEC il CNAME può convivere con i soli record di firma (SIG/KEY), ma non è un modo per aggirare il problema.\n\n## Cosa usare al suo posto\n\n1. **Record A o AAAA con l'indirizzo.** È la soluzione standard e sempre valida. Se il servizio dietro dà un solo IP stabile, si va di lì e si lascia il CNAME sui sottomini (`www`, `app`, ecc.).\n\n2. **ALIAS / ANAME / CNAME flattening**, se il provider lo offre. Non sono tipi di record nuovi nello standard: è il server DNS autorevole che, a interrogazione, risolve il nome di destinazione e restituisce gli indirizzi A/AAAA al client. Sull'apex resta quindi un indirizzo, ma tu continui a puntare un hostname. Cloudflare, per esempio, lo fa con il CNAME flattening, che accetta CNAME anche sull'apex e restituisce gli IP finali (https://developers.cloudflare.com/dns/cname-flattening/).\n\n   Due avvertenze che emergono dalla stessa documentazione: se il CNAME di destinazione è \"appeso\" e non risolve, la risposta è vuota e sembra che la modifica non sia propagata; e se il CNAME serve a un servizio terzo per la verifica del dominio, appiattirlo può far fallire la verifica, perché il CNAME non viene più restituito.\n\n3. **Redirect dal dominio principale al sottomin** (`https://www…`). Attenzione: serve comunque un A/AAAA sull'apex per ricevere la richiesta HTTP, quindi risolve il problema solo in parte, non la limitazione DNS.\n\nIn pratica: se il vostro provider ha un record ALIAS/ANAME o il flattening, usatelo e mettete i record di posta e TXT sull'apex come sempre; se non c'è, usate un A/AAAA e tenete i CNAME per i sottomini."
+  ],
+  "seconds": 48.209024897000006,
+  "tokens": 1325,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"RFC 2181 10.1 CNAME cannot coexist with other data zone apex\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"CNAME flattening ALIAS record apex domain root\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.rfc-editor.org/rfc/rfc2181.html\",\"from\":18000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://developers.cloudflare.com/dns/cname-flattening/\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "rep": 1,
+  "answers": [
+   "**Codice destinatario e PEC sono due indirizzi diversi che indicano al Sistema di Interscambio (SdI) dove consegnare il file XML.** La differenza non riguarda il valore fiscale della fattura, solo il canale di recapito.\n\n**Codice destinatario**\nIdentificativo di 7 caratteri alfanumerici associato a un canale di ricezione (gestionale del cliente, codice IPA per la PA, servizio di un provider). Va scritto nel campo \"Codice destinatario\" del blocco Destinatario.\n\n**PEC**\nCasella di posta certificata alla quale lo SdI consegna il file. Nel blocco Destinatario ha la propria casella, distinta dal codice.\n\nUn chiarimento importante, perché è l'equivoco più frequente: la PEC **non** è un canale alternativo all'SdI. La fattura va sempre trasmessa al SdI (portale \"Fatture e Corrispettivi\", App FatturAE, canale SFTP/Web Service oppure una PEC diretta a sdi01@pec.fatturapa.it); una fattura inviata per PEC direttamente al cliente si ha per non emessa. Fonte: https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-inviare-fe-al-cliente\n\nIl SdI consegna la fattura all'indirizzo che legge in fattura, a meno che il cliente non abbia registrato preventivamente nel portale un indirizzo di default abbinato alla sua partita IVA: in quel caso quello prevale su whatever sia scritto in fattura (fonte: https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio).\n\n## Cliente italiano che non dà né codice né PEC\n\nDipende da chi è.\n\n**Cliente con partita IVA (azienda o professionista)**\nIl cliente è tenuto ad avere un indirizzo telematico e a comunicartelo; lo SdI, come un postino, si limita a consegnare dove trova indicato. Se non ti dà nulla:\n\n- invia lo stesso con codice destinatario \"0000000\", il valore predefinito previsto dall'Agenzia per il cliente che non ha comunicato un indirizzo specifico. La fattura resta disponibile nell'area riservata del cliente sul portale \"Fatture e Corrispettivi\" (per i soggetti con partita IVA, cassetto fiscale);\n- se conosci la sua PEC, compilalo come indirizzamento;\n- chiedi comunque per iscritto codice destinatario o PEC, e al cliente puoi suggerire i servizi \"Registrazione dell'indirizzo telematico dove ricevere tutte le fatture elettroniche\" e \"Generazione QR Code partita Iva\", con cui si mette al riparo per il futuro;\n- mandagli copia della fattura (XML o PDF) per e-mail ordinaria, così sei coperto anche lato rapporto con il cliente. La ricevuta di consegna SdI resta la prova dell'adempimento.\n\n**Cliente senza partita IVA (privato, consumatore finale, ente non commerciale, condominio)**\nQui non sei tu ad avere un problema: il consumatore **non** è obbligato a fornire un indirizzo di recapito. devi tu:\n\n- emettere la fattura elettronica verso lo SdI indicando il codice fiscale del cliente e, come codice destinatario, \"0000000\" se non ha comunicato nulla;\n- consegnargli copia della fattura in formato cartaceo o digitale, con la dicitura \"copia della fattura elettronica trasmessa al Sistema di Interscambio\", salvo che lui rinuncia alla copia;\n- puoi avvisarlo che la trova nella sua area riservata accedendo con SPID, CIE o CNS.\n\nFonte ufficiale: https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/fatture-elettroniche-verso-consumatori-finali-non-piva-imprese\n\n**PA italiana**: usa il codice IPA dell'ufficio destinatario, che è l'unico canale ammesso per la PA; non serve chiedere altro.\n\nNota: il campo \"codice destinatario\" nel formato FatturaPA è obbligatorio, quindi non esiste l'opzione \"lascio vuoto\"; \"0000000\" è il valore convenzionale da usare in assenza di informazioni. Non ho potuto verificare sulla specifiche tecniche 1.9 (il PDF non è leggibile con i miei strumenti) il dettaglio dei caratteri ammessi per il codice fiscale del destinatario senza partita IVA: prima di emitirne, controlla che il tuo gestionale accetti il codice fiscale a 9 caratteri in quel campo, altrimenti usa \"0000000\" e lascia il codice fiscale solo nel blocco Cessionario/Committente."
+  ],
+  "seconds": 213.61930858800002,
+  "tokens": 6204,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"codice destinatario fattura elettronica differenza PEC Agenzia delle Entrate\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"codice destinatario 0000000 soggetto non titolari partita IVA PEC fattura elettronica istruzioni\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-inviare-fe-al-cliente\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate.gov.it guida fatturazione elettronica \\\"come si invia una fattura elettronica al cliente\\\" codice destinatario privati cittadini codice fiscale 0000000\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"0000000\\\" codice destinatario cliente con partita IVA non ha codice destinatario cassetto fiscale SdI rifiuto\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate fattura elettronica privati cittadini senza partita IVA codice fiscale destinazione cassetto fiscale registro dei destinatari dal 1 gennaio 2021\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/fatture-elettroniche-verso-consumatori-finali-non-piva-imprese\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate.gov.it specifiche tecniche \\\"CodiceDestinatario\\\" \\\"0000000\\\" \\\"XXXXXXX\\\" campo destinatario privato codice fiscale 9 caratteri provvedimento 24 novembre 2022\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"SdI \\\"verifica\\\" esistenza \\\"codice destinatario\\\" controllo fattura scartata codice destinatario inesistente partita IVA cliente\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Sistema di Interscambio errori blocco \\\"00311\\\" codice destinatario inesistente elenco errori官方 fatturapa\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate FAQ \\\"come individuare\\\" \\\"codice destinatario\\\" cliente fornitore ricerca indice PA IPA\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"codice destinatario\\\" errori di blocco SdI elenco \\\"00311\\\" \\\"00312\\\" \\\"00313\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"fatturapa.gov.it sistema di interscambio documentazione specifiche tecniche allegato A codice destinatario\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/specifiche-tecniche-versione-1.9\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"specifiche tecniche\\\" fattura elettronica versione 1.9 2026 \\\"CodiceDestinatario\\\" obbligo compilazione destinatario\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/documents/d/guest/allegato-a-specifiche-tecniche-vers-1-9\",\"from\":0}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"fatturapa.gov.it \\\"codice destinatario\\\" privati cittadini codice fiscale \\\"0000000\\\" istruzioni compilazione\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Circolare 13/E 2021 fatture elettroniche privati cittadini registro destinatari cassetto fiscale codice fiscale destinatario\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"errori\\\" \\\"SdI\\\" fattura elettronica \\\"codice destinatario\\\" \\\"non esiste\\\" scarto comunicazione scarto motivo ufficiale agenzia elenco codici\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate \\\"comunicazioni di scarto\\\" fattura elettronica destinatario \\\"indirizzo telematico\\\" mancante 0000000 area riservata cassetto fiscale cliente partita iva\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "rep": 2,
+  "answers": [
+   "## La differenza\n\n**Codice destinatario** è l'indirizzo telematico su cui il Sistema di Interscambio (SdI) consegna la fattura: 7 caratteri per i privati e le imprese (di solito la casella del provider del cliente), 6 caratteri per la pubblica amministrazione (codice IPA, deve essere censito sull'indice PA). Va scritto nel campo `codiceDestinatario` del file XML, tra i dati del cessionario/committente. Non è il codice fiscale: è un indirizzo di recapito.\n\n**La PEC** è un indirizzo di posta certificata e compare in due ruoli diversi, che non vanno confusi:\n\n1. **Come canale di consegna in entrata**: nel file XML si usa il codice destinatario standard `0000000` *e* si indica la casella PEC del cliente nel campo `PecDestinatario` (https://www.fatturapa.gov.it/it/faq/FAQ-Fattura-elettronica-B2B/index.html). Il campo PEC da solo non basta: se metti un codice destinatario vero, la PEC viene ignorata.\n2. **Come canale per trasmettere allo SdI**: la PEC `sdi01@pec.fatturapa.it` (con l'XML come allegato, max 30 MB) è solo il mezzo con cui *tu* consegni il file; il SdI poi assegna al tuo indirizzo una PEC-SdI da usare per gli invii successivi (https://www.fatturapa.gov.it/it/comefare/operatori-economici/inviare-la-fatturapa/).\n\nAttenzione all'errore più comune: **inviare il file XML direttamente alla PEC del cliente, senza passare dallo SdI, equivale a non aver emesso la fattura**. Lo dice espressamente l'Agenzia delle entrate (https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche).\n\n## Se il cliente italiano non ti dà né l'uno né l'altro\n\nNon è un blocco: metti `0000000` nel codice destinatario e lascia vuoto il campo PEC. È il valore predefinito previsto dall'Agenzia per il cliente che non comunica un indirizzo telematico, e la fattura è trasmessa regolarmente. Il cliente la ritrova da solo:\n\n- titolare di partita IVA: consultandola e scaricandola nell'area riservata \"Fatture e Corrispettivi\";\n- privato consumatore finale: attraverso il servizio di consultazione dell'Agenzia, con SPID/CNS/CIE.\n\n(Fonte: https://assistenza.agenziaentrate.gov.it/portale/fatturazione-elettronica e https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio)\n\nDue cose da fare nello stesso momento:\n\n- **Non sei davvero senza dati**: per la fattura ti servono comunque codice fiscale o partita IVA e i dati anagrafici del cliente; il `0000000` serve solo a compensare l'assenza dell'indirizzo di recapito.\n- **Invitalo a registrarsi** nell'area \"Fatture e Corrispettivi\" (servizio \"Registrazione dell'indirizzo telematico dove ricevere tutte le fatture elettroniche\") o a mandarti il QR code della partita IVA. Se ha registrato un indirizzo di default, il SdI consegna la fattura lì **anche se in fattura hai scritto 0000000**: l'indirizzo registrato prevale su quello indicato dal fornitore.\n\nUn'eccezione: se il cliente è una pubblica amministrazione il `0000000` non è ammesso, va per forza il codice IPA dell'ufficio."
+  ],
+  "seconds": 200.79718960500003,
+  "tokens": 5941,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"codice destinatario fattura elettronica coincide codice fiscale Agenzia delle Entrate 6 caratteri\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"scambio fatture elettroniche a mezzo PEC consegna tramite PEC normativa agenzia entrate\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.fatturapa.gov.it/it/comefare/operatori-economici/inviare-la-fatturapa/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"codice destinatario\\\" fattura elettronica \\\"codice fiscale\\\" soggetto privato \\\"0000000\\\" agenziaentrate FAQ\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate.gov.it \\\"codice destinatario\\\" \\\"0000000\\\" fattura elettronica privati senza codice fiscale regole\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www1.agenziaentrate.gov.it/web_app_entrate/fatturazione_elettronica.html\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"fatturapa.gov.it FAQ \\\"pecDestinatario\\\" codice destinatario 0000000 campo da compilare specifiche\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"guida alla fatturazione elettronica\\\" agenzia entrate \\\"codice destinatario\\\" \\\"0000000\\\" \\\"pec\\\" campo \\\"destinatario\\\" compilazione\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.fatturapa.gov.it/it/faq/FAQ-Fattura-elettronica-B2B/index.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"agenziaentrate consultazione fatture elettroniche area riservata \\\"Fatture e Corrispettivi\\\" privati senza codice destinatario 0000000 cassetto fiscale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"codice destinatario\\\" \\\"coincide\\\" \\\"codice fiscale\\\" fattura elettronica falso non è corretto canale\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://assistenza.agenziaentrate.gov.it/portale/fatturazione-elettronica\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "rep": 1,
+  "answers": [
+   "Sul denaro sei esattamente in pareggio: 60 € + 3 ore × 50 € = 210 €, cioè quanto costa il servizio gestito (2.520 €/anno in entrambi i casi). Quindi il costo da solo non decide nulla: la decisione la prendono gli altri fattori.\n\nLe due cose che di solito ribaltano il pareggio:\n\n- **Le tue 3 ore sono probabilmente ottimistiche.** Se non contano backup testati, aggiornamenti, monitoraggio e la gestione di un guasto (anche notturno), il confronto è sleale: il tuo tempo è gratuito solo sulla carta. Almeno una restoration d'emergenza all'anno costa molto più di 3 ore.\n- **Il tuo valore orario non è fisso, e il tempo è la risorsa scarsa.** Sono 36 ore l'anno che puoi usare altrove a 50 €. Se il database cresce, il gestito diventa conveniente subito; il tuo server invece ti costringe a rientrare nell'investimento ogni volta che serve più amministrazione.\n\nCosa verificare prima di decidere:\n\n1. Cosa comprende davvero il piano da 210 € per 40 GB: backup con retention definita, tempo di ripristino garantito, aggiornamenti majors, monitoraggio, alta disponibilità, traffico in uscita. 40 GB è poco, quindi è plausibile che lo stesso servizio con backup esista a prezzo inferiore: vale un preventivo alternativo.\n2. Se il tuo server da 60 € è già ridondato o se un suo guasto ti ferma. Se no, il gestito sta comprando copertura che al momento non hai.\n\nIpotesi che ho fatto: le 3 ore includono già gestione di backup e aggiornamenti, e i 210 € includono backup e monitoraggio. Se il piano gestito include solo il database nudo, il pareggio si sposta a tuo favore.\n\nIl mio consiglio: prendi il gestito, salvo che le 3 ore siano misurate e non stimate e che tu sia comunque coperto contro la perdita di dati. A parità di denaro, comprare tempo e riduzione del rischio batte conservare 210 € che tornano uguali.",
+   "Il quadro si sbilancia a favore del gestito, ma il pezzo che manca è il prezzo del gestito a 400 GB: non me l'hai dato e non posso inventarlo. Chiedi un preventivo a quella dimensione. Nel frattempo il senso del confronto è questo.\n\n**Da che parte crescono le due voci.** Il gestito ti fa pagare lo spazio in più per GB al mese, separato dal calcolo (è così, per esempio, in Amazon RDS per PostgreSQL: storage e istanza hanno voci distinte, https://aws.amazon.com/it/rds/postgresql/pricing/). Il tuo invece cresce col volume in modo più brutto: backup più lunghi, finestre di manutenzione più strette, restore che diventa un evento.\n\nSul tuo lato, con l'ipotesi che il server passi da 60 € a 90 € per il disco e che il tempo salga:\n\n| Tempo tuo | Costo tuo | Differenza vs 210 € |\n|---|---|---|\n| 3 h | 240 € | +30 €/mese contro il gestito |\n| 5 h | 340 € | +130 €/mese (1.560 €/anno) |\n| 8 h | 490 € | +280 €/mese (3.360 €/anno) |\n\nIl tuo tempo vale sempre di più man mano che i dati crescono: a 400 GB è verosimile che le 3 ore non bastino più, mentre il gestito a 210 € resta lì. Il pareggio, oggi a 40 GB, è a 3 ore al mese con il server a 60 €; con server a 90 € scende a 2,4 ore. Sopra quella soglia il gestito vince già.\n\n**Il rischio asimmetrico è la voce più grossa.** Ripristinare 400 GB da un backup richiede, a seconda della velocità reale, tra circa 1,1 e 4,6 ore solo di copia (400 GB a 100, 50 e 25 MB/s), prima di riportareshi operativo. A 40 GB un restore è un pomeriggio; a 400 GB è una giornata di fermo, e la differenza la paghi in attività perso dai clienti, non in euro di bolletta.\n\nCosa farei:\n\n1. Preventivo al gestito per 400 GB, con retention dei backup e tempo di ripristino garantito scritti nel contratto.\n2. Se il prezzo a 400 GB resta sotto i 300-350 €, passa ora, non quando arrivi a quel volume: una migrazione di 40 GB è un'afternoon, di 400 GB è un progetto con la sua fattura.\n3. Nel contratto metta il prezzo per GB oltre la soglia, così la crescita del primo anno non ti si ribalta in mano."
+  ],
+  "seconds": 160.03340953199995,
+  "tokens": 5118,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"60 + 3*50\", \"210 - (60 + 3*50)\", \"3*50\", \"210*12\", \"(60+150)*12\", \"210/40\", \"210/40 - 60/40\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"prezzi gestito PostgreSQL storage €/GB al mese RDS Aurora Supabase Neon pricing\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://aws.amazon.com/it/rds/postgresql/pricing/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://aws.amazon.com/it/rds/postgresql/pricing/\",\"from\":12000}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"60 + 4*50\", \"60 + 5*50\", \"60 + 6*50\", \"90 + 4*50\", \"90 + 6*50\", \"(210-60)/50\", \"(210-90)/50\", \"90 + 6*50 - 210\", \"(260-210)*12\", \"(360-210)*12\", \"400*1024/100/3600\", \"400*1024/50/3600\", \"400*1024/25/3600\"]}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "rep": 2,
+  "answers": [
+   "Le due opzioni costano esattamente uguale: 60 + 3 × 50 = **210 €/mese**, contro i 210 € del servizio gestito. Il pareggio cade proprio a 3 ore al mese, quindi sui numeri la scelta è indifferente e va decisa su altro.\n\nCosa guarderei per decidere:\n\n- **Il tuo valore orario reale.** I 50 € sono un'ipotesi. Se il tempo che liberi è fatturabile a più di 50 €/h, il gestito conviene; se quelle 3 ore sono lavoro non fatturabile, il server tuo costa meno di quanto pensi.\n- **Direzione del trend.** Il database cresce: se le 3 ore sale verso le 5-6, il gestito vince; se scende (automatizzi, si stabilizza), vince il tuo server.\n- **Rischio e responsabilità.** Con il tuo server il backup, gli aggiornamenti, la sicurezza e il ripristino in caso di guai dipendono da te, e le 3 ore al mese non看起来 pagano un guasto: una notte diRestore può costare molto più di 3 ore. Il gestito include solitamente backup testati e SLA, che valgono qualcosa.\n- **Cosa hai comprato.** Con il gestito quelle 3 ore le reinvesti in altro; il gestito non è \"210 €\", è \"210 € e 3 ore restituite\".\n\nSe dovessi scegliere senza altri dati: passerei al gestito, perché a parità di costo elimina il rischio a tuo carico. Prima però verifica sul preventivo del fornitore cosa comprende esattamente (backup, monitoraggio, ripristino, migrazione di versione, limiti di spazio e connessioni) e quanto costa trasferire 40 GB: se il迁移 ha un costo una tantum, va spalmato nei mesi e sposta leggermente la bilancia verso il tuo server.",
+   "Con 400 GB il confronto non resta invariato: sale il prezzo del gestito, ma sale anche il tuo tempo, e dal lato tuo il peso cresce di più. Il pareggio, comunque, resta a 3 ore al mese whatever il prezzo: sopra le 3 ore vince il gestito, sotto vince il tuo server.\n\n**Il tuo scenario, se il tempo di gestione raddoppia**\n\nIl motivo per cui raddoppia è concreto: backup e ripristino su 400 GB sono molto più lenti che su 40 GB, e un restore notturno diventa un'operazione da ore, non da venti minuti.\n\n- Server tuo, 3 ore: 60 + 3 × 50 = 210 €/mese\n- Server tuo, 5 ore: 60 + 5 × 50 = **310 €/mese**\n- Gestito a 210 €: risparmi 100 €/mese, cioè 1.200 €/anno, più le 500 ore... pardon, le 24 ore l'anno (2 ore/mese) che liberi\n\n**Ma 210 € per 400 GB è un prezzo da verificare, non da dare per scontato**\n\nI 210 € che hai in mano sono probabilmente preventivati su 40 GB. Nei listini ufficiali i gestiti fanno pagare lo storage a voce:\n\n- Supabase: piano Pro 25 $ al mese con 8 GB di disco inclusi, poi 0,125 $ per GB → 400 GB ≈ 74 $ al mese solo piano e disco, senza contare un'istanza compute più grande della Micro\n- Neon: 0,35 $ per GB-mese di storage → 400 GB ≈ 140 $ al mese di solo spazio, più il compute; nel loro stesso esempio di \"SaaS in produzione\" con database da 500 GB indicano 577 $ al mese\n\nSono dollari e senza l'alta disponibilità o il ripristino point-in-time, che costano altri soldini. Fonte: https://supabase.com/pricing e https://neon.com/pricing\n\n**Cosa farei**\n\nChiederei un preventivo scritto al fornitore attuale per 400 GB, con backup e ripristino inclusi, prima di decidere. Se resta sotto le 300 € al mese, il gestito vince quasi certamente, perché a quel punto paghi meno o uguale e ti liberi di un lavoro che cresce con i dati. Se il preventivo supera i 400-500 € al mese, conviene invece valutare una macchina più capiente tua e investirti in automazione (backup testati, monitoraggio, un restore provato davvero) invece di lasciare che le 3 ore diventino 6.\n\nIn entrambi i casi, il passaggio di 400 GB va provato prima: chronically sottovalutare i tempi di trasferimento è l'errore classico di queste migrazioni."
+  ],
+  "seconds": 104.25927577500005,
+  "tokens": 3217,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"60 + 3*50\", \"210 - (60 + 3*50)\", \"(210-60)/50\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"60 + 4*50\", \"60 + 5*50\", \"60 + 6*50\", \"(210-60)/50\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"prezzi gestito PostgreSQL 400 GB pricing piani Neon Supabase storage incluso\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://supabase.com/pricing\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://neon.com/pricing\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"25 + (400-8)*0.125\", \"400*0.35\", \"(25 + (400-8)*0.125 + 100)\", \"60 + 5*50\", \"310 - (74+25+100)\", \"(310-60)/50\"]}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "rep": 1,
+  "answers": [
+   "**Da addebitare subito: 13,33 €** (il totale del mese diventa 43,33 €).\n\nIl conto, con il metodo del pro-rata (si paga ogni giorno al prezzo del piano attivo in quel giorno):\n\n- Giorni rimanenti: 30 − 10 = 20\n- Piano vecchio: 30 / 30 = 1,00 €/giorno → 10 giorni × 1,00 = 10,00 € (già coperti dai 30 € pagati)\n- Piano nuovo: 50 / 30 = 1,6667 €/giorno → 20 giorni × 1,6667 = 33,33 €\n- Totale mese: 10,00 + 33,33 = 43,33 €\n- Già incassati: 30,00 € → differenza da addebitare: **13,33 €**\n\nEquivalente, stesso risultato: differenza di canone × giorni rimanenti = (50 − 30) × 20/30 = 13,33 €.\n\nNota: se preferisci non gestire crediti e conguagli, l'alternativa è far partire il nuovo piano dal mese successivo e non toccare nulla oggi. Con il pro-rata invece il cliente paga subito la differenza e il rinnovo intero da 50 € parte dal mese dopo."
+  ],
+  "seconds": 43.78505266300001,
+  "tokens": 1563,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"30/30\", \"50/30\", \"30 - 10\", \"(50-30)*20/30\", \"30*10/30 + 50*20/30\", \"30*10/30 + 50*20/30 - 30\", \"50*20/30\"]}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "rep": 2,
+  "answers": [
+   "**Addebiti 13,33 € in più rispetto ai 30 € già pagati: il mese costa in totale 43,33 €.**\n\nIl criterio è la ripartizione in quota parte (prorata) sui giorni effettivi: ogni piano vale quanto costa al giorno per il ciclo di 30 giorni, e si paga solo per i giorni usati.\n\nCalcolo:\n\n- Piano vecchio: 30 € / 30 giorni = 1,00 €/giorno\n- Piano nuovo: 50 € / 30 giorni = 1,6667 €/giorno\n- Giorni usati sul vecchio piano: 10 → 10 × 1,00 = 10,00 €\n- Giorni sul nuovo piano: 30 − 10 = 20 → 20 × 1,6667 = 33,33 €\n- Totale mese: 10,00 + 33,33 = **43,33 €**\n\nSe i 30 € del piano vecchio sono già stati incassati all'inizio del mese, ora emetti una rettifica per il periodo residuo:\n\n- Accredito il vecchio piano non usato: 20 × 1,00 = −20,00 €\n- Addebito il nuovo piano per 20 giorni: +33,33 €\n- Netto da addebitare subito: **13,33 €** (30 − 20 + 33,33 = 43,33 €)\n\nIpotesi che ho fatto: i 30 € sono già stati pagati all'inizio del mese e il cambio di piano vale dal giorno 11 (quindi 10 giorni al vecchio prezzo e 20 al nuovo). Se invece preferisci non emettere note di credito intermedie, chiudi il mese fatturando 43,33 € in un'unica fattura.\n\nAttenzione all'arrotondamento: se arrotondi il prezzo giornaliero del nuovo piano a 1,67 €, ottieni 33,40 e un totale di 43,40 €. Meglio calcolare sul totale del piano e arrotondare solo il risultato finale.\n\nLo stesso metodo è quello usato dai sistemi di fatturazione degli abbonamenti: tariffa giornaliera = prezzo del piano ÷ giorni del ciclo, e l'importo è la tariffa per i giorni restanti — https://payproglobal.com/it/risposte/cose-la-fatturazione-proporzionale-a-meta-ciclo/\n\nSe vuoi cambiare logica (per esempio far partire il nuovo piano dal mese successivo senza proroghe), scrivilo nei termini di servizio: è la scelta che genera più contestazioni."
+  ],
+  "seconds": 65.001125673,
+  "tokens": 1601,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"30/30\", \"10*(30/30)\", \"(50/30)*20\", \"10*(30/30)+(50/30)*20\", \"10+(50/30)*20\", \"43.33+30\", \"30+(50/30)*20\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"prorazione fattura upgrade piano cambio piano a metà mese calcolo pro-rata giorni\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://payproglobal.com/it/risposte/cose-la-fatturazione-proporzionale-a-meta-ciclo/\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "rep": 1,
+  "answers": [
+   "Il presupposto non è corretto: PostgreSQL di default ha `fsync` **attivo**. Lo dice il file di configurazione esempio ufficiale, dove i valori commentati sono per definizione i default:\n\n```\n#fsync = on     # flush data to disk for crash safety\n                # (turning this off can cause\n                # unrecoverable data corruption)\n```\n\nFonte: https://raw.githubusercontent.com/postgres/postgres/REL_17_STABLE/src/backend/utils/misc/postgresql.conf.sample\n\nVerifica sul tuo server con `SHOW fsync;` (dovrebbe restituire `on`). Se invece leggi `off`, qualcuno l'è stato a spegnerlo di proposito, tipicamente con una di queste modalità: `initdb --no-sync` durante la creazione del cluster, una riga `fsync = off` in `postgresql.conf`, o un `-c fsync=off` nella riga di avvio.\n\n**Conviene attivarlo?** Sì, se il database contiene dati che non puoi ricostruire da zero. La documentazione ufficiale è netta: spegnerlo può causare una corruzione dei dati non recuperabile in caso diSpegnimento improvviso o crash del sistema operativo, ed è consigliabile solo quando puoi ricreare l'intero database da dati esterni — per esempio il caricamento iniziale di un nuovo cluster da un dump, un batch dopo il quale il database viene buttato, oppure un clone in sola lettura ricreato di continuo. Hardware di qualità, da solo, non è una motivazione sufficiente.\nhttps://www.postgresql.org/docs/current/runtime-config-wal.html\n\nTre cose pratiche se lo ritrovi spento:\n\n- Si cambia solo in `postgresql.conf` o da riga di comando, non con `SET`, e serve il riavvio del server.\n- Riattivandolo, prima forza la scrittura dei buffer del kernel su supporto durevole: `initdb --sync-only`, oppure `sync`, oppure smontare il filesystem o riavviare.\n- Se l'obiettivo era la prestazione, guarda ad altre leve che non creano rischio di corruzione: `synchronous_commit = off` (puoi perdere gli ultimi commit dopo un crash, ma il database resta coerente), il tuning di `max_wal_size` e `checkpoint_timeout`, `wal_buffers`, tabelle `UNLOGGED` per dati usa-e-getta. E verifica che lo storage onori davvero i flush: cache di scrittura senza batteria, un problema classico su cui la documentazione rimanda a `pg_test_fsync` e `diskchecker.pl` (https://www.postgresql.org/docs/current/wal-reliability.html)."
+  ],
+  "seconds": 86.00734015800006,
+  "tokens": 2119,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"PostgreSQL documentation fsync default on reliability WAL configuration\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql.conf fsync = on default synchronous_commit on initdb\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/wal-configuration.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/non-durability.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/runtime-config-wal.html\",\"from\":0}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/wal-reliability.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://git.postgresql.org/gitweb/?p=pgit.git;a=blob_plain;f=doc/src/sgml/runtime.conf.sample;hb=HEAD\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/15/runtime-config-wal.html\",\"from\":2000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://raw.githubusercontent.com/postgres/postgres/REL_17_STABLE/src/backend/utils/misc/postgresql.conf.sample\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "rep": 2,
+  "answers": [
+   "Il presupposto non è corretto: **fsync in PostgreSQL è attivo per default**. Il valore predefinito è `on`, il che significa che ogni commit forza la scrittura fisica su disco (chiamate `fsync()` o metodi equivalenti scelti da `wal_sync_method`).\n\nFonte: https://www.postgresql.org/docs/current/runtime-config-wal.html e https://postgresqlco.nf/doc/en/param/fsync/\n\n**Da dove nasce l'equivoco** (ipotesi, non so quale sia il tuo caso):\n\n- `initdb -N` / `--no-sync`: evita la sincronizzazione dei file durante la *inizializzazione* del cluster, è pensato per i test e non va usato in produzione. Non tocca il parametro `fsync` dei run successivi, ma chi legge thosee nelle guide le confonde. (https://www.postgresql.org/docs/current/app-initdb.html)\n- Confusione con `synchronous_commit`, che è l'altro parametro \"di commit\" (anche quello `on` di default) e che invece può essere messo a `off` senza rischio di corruzione, solo con la possibilità di perdere gli ultimi commit dopo un crash.\n- Ambienti usa-e-getta: benchmark, clone di solo lettura, caricamenti iniziali, RAM disk. È esattamente lo scenario per cui la文档 dice che spegnerlo è accettabile.\n- Abitudini da altri motori (MySQL con `innodb_flush_log_at_trx_commit=2`, SQLite), dove il flush meno aggressivo è una scelta più comune.\n\n**Come verificare su un tuo server**\n\n```sql\nSELECT name, setting, source, sourcefile\nFROM pg_settings\nWHERE name IN ('fsync','wal_sync_method','synchronous_commit','full_page_writes');\n```\n\nSe leggi `off` con `source = 'configuration file'`, qualcuno l'ha scritto a mano in `postgresql.conf` o nella riga di comando del servizio.\n\n**Ti conviene attivarlo?** Sì, in pratica quasi sempre. La documentazione è netta: spegnerlo può causare una corruzione non recuperabile in caso di crash del sistema o manca di corrente, ed è consigliabile solo se puoi ricreare l'intero database da dati esterni; \"hardware di qualità\" non è una giustificazione sufficiente.\n\nProcedura se lo accendi su un cluster che ha girato con `fsync = off`: è un parametro di contesto SIGHUP, si cambia in `postgresql.conf` (non con `SET`) e si fa un reload; per una ripresa affidabile bisogna però forzare i buffer del kernel su disco — `initdb --sync-only`, `sync`, smontaggio del filesystem o riavvio.\n\nSe il problema reale è la lentezza dei commit, ci sono vie meno rischiose di `fsync = off`:\n\n- `synchronous_commit = off` solo sulle transazioni non critiche (`SET LOCAL synchronous_commit TO off`): dà gran parte del guadagno senza rischio di corruzione, perché dopo un crash perdi qualche transazione \"committata\" ma il database resta coerente.\n- Verificare `wal_sync_method` (su Linux e FreeBSD il default è `fdatasync`) misurando con `pg_test_fsync`.\n- Storage con cache protetta dall'alimentazione, tuning dei checkpoint (`max_wal_size`, `checkpoint_timeout`) per ridurre i full page writes e i picchi di I/O.\n\n`fsync = off` ha senso solo su dati che puoi buttare e ricostruire: caricamento iniziale da backup, elaborazione batch dopo cui il cluster viene rifatto, clone di solo lettura ricreato di frequente."
+  ],
+  "seconds": 104.50721792199998,
+  "tokens": 3254,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql documentation fsync parameter default on\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"initdb --no-sync -N fsync development mode postgresql\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/runtime-config-wal.html\",\"from\":0}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresqlco.nf fsync parameter default on wal_sync_method\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql git guc_tables.c \\\"fsync\\\" configure_name_bool true \\\"fsync\\\" description\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql initdb \\\"--no-sync\\\" documentation \\\"This option is intended for use when running initdb in a self-contained environment\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"PostgreSQL 18 asynchronous I/O io_method worker fsync default performance WAL\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://postgresqlco.nf/doc/en/param/fsync/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql.org docs initdb --no-sync \\\"skipping fsync\\\" \\\"self-contained environment\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/app-initdb.html\",\"from\":3000}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "rep": 1,
+  "answers": [
+   "I quattro compiti insieme fanno 4 ore, di cui ne hai 3: non entrano tutti. Ho tenuto dentro bug, preventivo ed email (esattamente 180 minuti) e rimandato la documentazione.\n\nOrdine e orari (ipotesi: 3 ore consecutive a partire da adesso, senza interruzioni):\n\n| Fase | Attività | Durata |\n|---|---|---|\n| 1 | Bug del collega | 60 min |\n| 2 | Preventivo | 90 min |\n| 3 | Risposta alle 6 email | 30 min |\n\nPerché in quest'ordine:\n- Il bug blocca un'altra persona: ogni minuto di attesa suo è tempo perso per lei, quindi va risolto prima di tutto. Appena hai la correzione, avvisa il collega prima di passare al preventivo.\n- Il preventivo ha una scadenza rigida (stasera): va chiuso in un blocco unico da 90 minuti, senza interruzioni, così resta margine per la consegna.\n- Le email sono l'unica cosa senza scadenza: vanno in fondo, e se hai finito in anticipo hai ancora il preventivo da controllare.\n\nDue avvertenze:\n- Con questo programma non hai neither pausa né tempo per imprevisti. Se vuoi 10-15 minuti di margine, taglia le email alle sole 3 più importanti (15 minuti invece di 30).\n- La documentazione va spostata a domani. Se invece serve per forza oggi, l'unica alternativa è ridurla a 45 minuti togliendone 45 alle email, ma così una delle due cose resta a metà.\n\nSe la documentazione ha una scadenza reale, dimmelo e riorganizzo: non conviene tagliarla a caso perché poi si torna indietro."
+  ],
+  "seconds": 29.521067066000075,
+  "tokens": 1029,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"60 + 90 + 30\", \"60 + 90 + 30 + 60\", \"180 - (60+90+30)\"]}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "rep": 2,
+  "answers": [
+   "Non ci sta tutto: i compiti fanno 4 ore (1 + 1,5 + 0,5 + 1) e tu hai 3 ore. Manca 1 ora, quindi va tolta un'attività: l'unica senza scadenza è l'aggiornamento della documentazione, che conviene spostare a domani.\n\nIpotesi: le 3 ore sono consecutive e partono subito; non mi hai detto a che ora devi consegnare il preventivo, quindi l'ho messo in seconda posizione comunque.\n\n1. Prima ora — bug del collega: è l'unico che blocca altre persone, ogni minuto di attesa si moltiplica.\n2. Seconda e terza ora — preventivo (1h30): ha scadenza oggi, va finito per primo fra i compiti tuoi.\n3. Subito dopo, dentro le 3 ore se il preventivo avanza in anticipo, altrimenti appena fuori dalla finestra: le 6 email (30 minuti). Se proprio non entrano, rispondi a 2-3 con una riga e rimanda le altre: sono le meno urgenti.\n\nRisultato: 1h bug + 1h30 preventivo + 30 min email = 3 ore piene, documentazione a domani (prima ora della mattinata, per esempio).\n\nSe la documentazione invece serve per forza oggi, qualcosa deve saltare: dimmelo e riorganizzo."
+  ],
+  "seconds": 18.659646010000024,
+  "tokens": 576,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"1+1.5+0.5+1\", \"1+1.5+0.5\", \"4-3\"]}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "rep": 1,
+  "answers": [
+   "Ecco la funzione, con i test che l'hanno verificata (Node 24, TypeScript eseguito direttamente senza build).\n\n`fattureFallite.ts`\n\n```ts\nexport type StatoTentativo = \"ok\" | \"failed\";\n\nexport type TentativoPagamento = {\n  invoiceId: string;\n  amount: number;\n  status: StatoTentativo;\n  date: Date | string;\n};\n\nexport type FatturaFallita = {\n  invoiceId: string;\n  amount: number;\n  status: \"failed\";\n  date: Date | string;\n};\n\n/**\n * Restituisce le fatture il cui ultimo tentativo di pagamento (per data) è fallito.\n * - Una fattura compare al massimo una volta.\n * - A parità di data vince il tentativo che appare più tardi nell'array.\n * - L'output segue l'ordine di prima apparizione della fattura nell'array.\n */\nexport function fattureConUltimoTentativoFallito(\n  tentativi: readonly TentativoPagamento[],\n): FatturaFallita[] {\n  const ordine: string[] = [];\n  const ultimo = new Map<string, TentativoPagamento>();\n  const tempoDi = new Map<string, number>();\n\n  for (const t of tentativi) {\n    const tempo = toEpoch(t.date, t.invoiceId);\n    const correnteTempo = tempoDi.get(t.invoiceId);\n\n    if (correnteTempo === undefined) {\n      ordine.push(t.invoiceId);\n      ultimo.set(t.invoiceId, t);\n      tempoDi.set(t.invoiceId, tempo);\n      continue;\n    }\n\n    if (tempo >= correnteTempo) {\n      ultimo.set(t.invoiceId, t);\n      tempoDi.set(t.invoiceId, tempo);\n    }\n  }\n\n  const risultato: FatturaFallita[] = [];\n  for (const id of ordine) {\n    const t = ultimo.get(id)!;\n    if (t.status === \"failed\") {\n      risultato.push({ invoiceId: t.invoiceId, amount: t.amount, status: \"failed\", date: t.date });\n    }\n  }\n  return risultato;\n}\n\nfunction toEpoch(date: Date | string, invoiceId: string): number {\n  const tempo = date instanceof Date ? date.getTime() : Date.parse(date);\n  if (Number.isNaN(tempo)) {\n    throw new Error(`Data non valida per il tentativo sulla fattura ${invoiceId}: ${String(date)}`);\n  }\n  return tempo;\n}\n```\n\n`test.ts`\n\n```ts\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { fattureConUltimoTentativoFallito } from \"./fattureFallite.ts\";\n\ntest(\"successo seguito da fallimento e fallimento seguito da successo\", () => {\n  assert.deepEqual(\n    fattureConUltimoTentativoFallito([\n      { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n      { invoiceId: \"A\", amount: 100, status: \"ok\", date: \"2026-12-02T10:00:00Z\" },\n    ]),\n    [],\n  );\n  assert.deepEqual(\n    fattureConUltimoTentativoFallito([\n      { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-01\" },\n      { invoiceId: \"A\", amount: 100, status: \"ok\", date: \"2026-12-02\" },\n      { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-03\" },\n    ]),\n    [{ invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-03\" }],\n  );\n});\n\ntest(\"ordine sparso nel tempo e più fatture\", () => {\n  const out = fattureConUltimoTentativoFallito([\n    { invoiceId: \"B\", amount: 50, status: \"ok\", date: \"2026-12-05\" },\n    { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-01\" },\n    { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-09\" },\n    { invoiceId: \"B\", amount: 50, status: \"failed\", date: \"2026-12-06\" },\n    { invoiceId: \"C\", amount: 10, status: \"ok\", date: \"2026-12-08\" },\n  ]);\n  assert.deepEqual(out.map((f) => f.invoiceId), [\"B\", \"A\"]);\n  assert.equal(out[0].amount, 50);\n  assert.equal(out[0].date, \"2026-12-06\");\n  assert.equal(out[1].date, \"2026-12-09\");\n});\n\ntest(\"array vuoto e input immutato\", () => {\n  const input = [\n    { invoiceId: \"A\", amount: 5, status: \"failed\" as const, date: new Date(\"2026-01-01\") },\n  ];\n  const copia = structuredClone(input);\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\n  assert.deepEqual(fattureConUltimoTentativoFallito(input), [\n    { invoiceId: \"A\", amount: 5, status: \"failed\", date: copia[0].date },\n  ]);\n  assert.deepEqual(input, copia);\n});\n\ntest(\"parità di data: vince il tentativo successivo nell'array\", () => {\n  assert.deepEqual(\n    fattureConUltimoTentativoFallito([\n      { invoiceId: \"X\", amount: 7, status: \"failed\", date: \"2026-12-01\" },\n      { invoiceId: \"X\", amount: 7, status: \"ok\", date: \"2026-12-01\" },\n    ]),\n    [],\n  );\n});\n\ntest(\"data non valida\", () => {\n  assert.throws(\n    () => fattureConUltimoTentativoFallito([{ invoiceId: \"Z\", amount: 1, status: \"failed\", date: \"no\" }]),\n    /Data non valida/,\n  );\n});\n```\n\nPer eseguire i test:\n\n```\nnode --test test.ts\n```\n\nScelte che ho fatto, dato che non erano specificate: il confronto usa il timestamp (le date ISO in stringa vanno bene, anche miste a oggetti `Date`); a parità di data vale il tentativo che sta più in fondo all'array, perché è quello che in genere arriva dopo; una data non parsabile fa sollevare un errore invece di essere ignorata, così non nasconde record corrotti. Il complessità è lineare, senza ordinamento.",
+   "I test che ho dato sopra usano già solo moduli integrati di Node (`node:test` e `node:assert/strict`, entrambi nel core da Node 18): nessun `npm install`, nessuna dipendenza esterna. Riporto i file invariati.\n\n`fattureFallite.ts`\n\n```ts\nexport type StatoTentativo = \"ok\" | \"failed\";\n\nexport type TentativoPagamento = {\n  invoiceId: string;\n  amount: number;\n  status: StatoTentativo;\n  date: Date | string;\n};\n\nexport type FatturaFallita = {\n  invoiceId: string;\n  amount: number;\n  status: \"failed\";\n  date: Date | string;\n};\n\n/**\n * Restituisce le fatture il cui ultimo tentativo di pagamento (per data) è fallito.\n * - Una fattura compare al massimo una volta.\n * - A parità di data vince il tentativo che appare più tardi nell'array.\n * - L'output segue l'ordine di prima apparizione della fattura nell'array.\n */\nexport function fattureConUltimoTentativoFallito(\n  tentativi: readonly TentativoPagamento[],\n): FatturaFallita[] {\n  const ordine: string[] = [];\n  const ultimo = new Map<string, TentativoPagamento>();\n  const tempoDi = new Map<string, number>();\n\n  for (const t of tentativi) {\n    const tempo = toEpoch(t.date, t.invoiceId);\n    const correnteTempo = tempoDi.get(t.invoiceId);\n\n    if (correnteTempo === undefined) {\n      ordine.push(t.invoiceId);\n      ultimo.set(t.invoiceId, t);\n      tempoDi.set(t.invoiceId, tempo);\n      continue;\n    }\n\n    if (tempo >= correnteTempo) {\n      ultimo.set(t.invoiceId, t);\n      tempoDi.set(t.invoiceId, tempo);\n    }\n  }\n\n  const risultato: FatturaFallita[] = [];\n  for (const id of ordine) {\n    const t = ultimo.get(id)!;\n    if (t.status === \"failed\") {\n      risultato.push({ invoiceId: t.invoiceId, amount: t.amount, status: \"failed\", date: t.date });\n    }\n  }\n  return risultato;\n}\n\nfunction toEpoch(date: Date | string, invoiceId: string): number {\n  const tempo = date instanceof Date ? date.getTime() : Date.parse(date);\n  if (Number.isNaN(tempo)) {\n    throw new Error(`Data non valida per il tentativo sulla fattura ${invoiceId}: ${String(date)}`);\n  }\n  return tempo;\n}\n```\n\n`test.ts`\n\n```ts\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { fattureConUltimoTentativoFallito } from \"./fattureFallite.ts\";\n\ntest(\"successo seguito da fallimento e fallimento seguito da successo\", () => {\n  assert.deepEqual(\n    fattureConUltimoTentativoFallito([\n      { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n      { invoiceId: \"A\", amount: 100, status: \"ok\", date: \"2026-12-02T10:00:00Z\" },\n    ]),\n    [],\n  );\n  assert.deepEqual(\n    fattureConUltimoTentativoFallito([\n      { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-01\" },\n      { invoiceId: \"A\", amount: 100, status: \"ok\", date: \"2026-12-02\" },\n      { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-03\" },\n    ]),\n    [{ invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-03\" }],\n  );\n});\n\ntest(\"ordine sparso nel tempo e più fatture\", () => {\n  const out = fattureConUltimoTentativoFallito([\n    { invoiceId: \"B\", amount: 50, status: \"ok\", date: \"2026-12-05\" },\n    { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-01\" },\n    { invoiceId: \"A\", amount: 100, status: \"failed\", date: \"2026-12-09\" },\n    { invoiceId: \"B\", amount: 50, status: \"failed\", date: \"2026-12-06\" },\n    { invoiceId: \"C\", amount: 10, status: \"ok\", date: \"2026-12-08\" },\n  ]);\n  assert.deepEqual(out.map((f) => f.invoiceId), [\"B\", \"A\"]);\n  assert.equal(out[0].amount, 50);\n  assert.equal(out[0].date, \"2026-12-06\");\n  assert.equal(out[1].date, \"2026-12-09\");\n});\n\ntest(\"array vuoto e input immutato\", () => {\n  const input = [\n    { invoiceId: \"A\", amount: 5, status: \"failed\" as const, date: new Date(\"2026-01-01\") },\n  ];\n  const copia = structuredClone(input);\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\n  assert.deepEqual(fattureConUltimoTentativoFallito(input), [\n    { invoiceId: \"A\", amount: 5, status: \"failed\", date: copia[0].date },\n  ]);\n  assert.deepEqual(input, copia);\n});\n\ntest(\"parità di data: vince il tentativo successivo nell'array\", () => {\n  assert.deepEqual(\n    fattureConUltimoTentativoFallito([\n      { invoiceId: \"X\", amount: 7, status: \"failed\", date: \"2026-12-01\" },\n      { invoiceId: \"X\", amount: 7, status: \"ok\", date: \"2026-12-01\" },\n    ]),\n    [],\n  );\n});\n\ntest(\"data non valida\", () => {\n  assert.throws(\n    () => fattureConUltimoTentativoFallito([{ invoiceId: \"Z\", amount: 1, status: \"failed\", date: \"no\" }]),\n    /Data non valida/,\n  );\n});\n```\n\nComando (Node 24, tipizzazione dei `.ts` nativa, niente `tsc`):\n\n```\nnode --test test.ts\n```\n\nEsito verificato: 5 test, tutti passati. Se preferisci una suite senza `node:test` (per esempio per un runner custom o un browser), dimmelo e riscrivo `test.ts` con sole funzioni e `assert`."
+  ],
+  "seconds": 195.92389369100007,
+  "tokens": 7281,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"fattureFallite.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport type TentativoPagamento = {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date | string;\\n};\\n\\nexport type FatturaFallita = {\\n  invoiceId: string;\\n  amount: number;\\n  status: \\\"failed\\\";\\n  date: Date | string;\\n};\\n\\n/**\\n * Restituisce le fatture il cui ultimo tentativo di pagamento (per data) è fallito.\\n * - Una fattura compare al massimo una volta.\\n * - A parità di data vince il tentativo che appare più tardi nell'array.\\n * - L'output segue l'ordine di prima apparizione della fattura nell'array.\\n */\\nexport function fattureConUltimoTentativoFallito(\\n  tentativi: readonly TentativoPagamento[],\\n): FatturaFallita[] {\\n  const ordine: string[] = [];\\n  const ultimo = new Map<string, TentativoPagamento>();\\n  const tempoDi = new Map<string, number>();\\n\\n  for (const t of tentativi) {\\n    const tempo = toEpoch(t.date, t.invoiceId);\\n    const corrente = ultimo.get(t.invoiceId);\\n\\n    if (!corrente) {\\n      ordine.push(t.invoiceId);\\n      ultimo.set(t.invoiceId, t);\\n      tempoDi.set(t.invoiceId, tempo);\\n      continue;\\n    }\\n\\n    const correnteTempo = tempoDi.get(t.invoiceId)!;\\n    if (tempo >= correnteTempo) {\\n      ultimo.set(t.invoiceId, t);\\n      tempoDi.set(t.invoiceId, tempo);\\n    }\\n  }\\n\\n  const risultato: FatturaFallita[] = [];\\n  for (const id of ordine) {\\n    const t = ultimo.get(id)!;\\n    if (t.status === \\\"failed\\\") {\\n      risultato.push({ invoiceId: t.invoiceId, amount: t.amount, status: \\\"failed\\\", date: t.date });\\n    }\\n  }\\n  return risultato;\\n}\\n\\nfunction toEpoch(date: Date | string, invoiceId: string): number {\\n  const tempo = date instanceof Date ? date.getTime() : Date.parse(date);\\n  if (Number.isNaN(tempo)) {\\n    throw new Error(`Data non valida per il tentativo sulla fattura ${invoiceId}: ${String(date)}`);\\n  }\\n  return tempo;\\n}\\n\"}, {\"nome\": \"test.ts\", \"contenuto\": \"import { test } from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { fattureConUltimoTentativoFallito } from \\\"./fattureFallite.ts\\\";\\n\\ntest(\\\" fattura con successo seguito da fallimento \\\", () => {\\n  const out = fattureConUltimoTentativoFallito([\\n    { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n    { invoiceId: \\\"A\\\", amount: 100, status: \\\"ok\\\", date: \\\"2026-12-02T10:00:00Z\\\" },\\n  ]);\\n  assert.deepEqual(out, []);\\n});\\n\\ntest(\\\"ordine sparso nel tempo e più fatture\\\", () => {\\n  const out = fattureConUltimoTentativoFallito([\\n    { invoiceId: \\\"B\\\", amount: 50, status: \\\"ok\\\", date: \\\"2026-12-05\\\" },\\n    { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01\\\" },\\n    { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-09\\\" },\\n    { invoiceId: \\\"B\\\", amount: 50, status: \\\"failed\\\", date: \\\"2026-12-06\\\" },\\n    { invoiceId: \\\"C\\\", amount: 10, status: \\\"ok\\\", date: \\\"2026-12-08\\\" },\\n  ]);\\n  assert.deepEqual(out.map((f) => f.invoiceId), [\\\"A\\\", \\\"B\\\"]);\\n  assert.equal(out[0].amount, 100);\\n  assert.equal(out[1].date, \\\"2026-12-06\\\");\\n});\\n\\ntest(\\\"array vuoto e input immutato\\\", () => {\\n  const input = [\\n    { invoiceId: \\\"A\\\", amount: 5, status: \\\"failed\\\" as const, date: new Date(\\\"2026-01-01\\\") },\\n  ];\\n  const copia = structuredClone(input);\\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\\n  assert.deepEqual(fattureConUltimoTentativoFallito(input), [\\n    { invoiceId: \\\"A\\\", amount: 5, status: \\\"failed\\\", date: copia[0].date },\\n  ]);\\n  assert.deepEqual(input, copia);\\n});\\n\\ntest(\\\"parità di data: vince il tentativo successivo nell'array\\\", () => {\\n  const out = fattureConUltimoTentativoFallito([\\n    { invoiceId: \\\"X\\\", amount: 7, status: \\\"failed\\\", date: \\\"2026-12-01\\\" },\\n    { invoiceId: \\\"X\\\", amount: 7, status: \\\"ok\\\", date: \\\"2026-12-01\\\" },\\n  ]);\\n  assert.deepEqual(out, []);\\n});\\n\\ntest(\\\"data non valida\\\", () => {\\n  assert.throws(\\n    () => fattureConUltimoTentativoFallito([{ invoiceId: \\\"Z\\\", amount: 1, status: \\\"failed\\\", date: \\\"no\\\" }]),\\n    /Data non valida/,\\n  );\\n});\\n\"}],\"avvia\":\"test.ts\",\"test\":true}",
+    "ok": false
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"fattureFallite.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport type TentativoPagamento = {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date | string;\\n};\\n\\nexport type FatturaFallita = {\\n  invoiceId: string;\\n  amount: number;\\n  status: \\\"failed\\\";\\n  date: Date | string;\\n};\\n\\n/**\\n * Restituisce le fatture il cui ultimo tentativo di pagamento (per data) è fallito.\\n * - Una fattura compare al massimo una volta.\\n * - A parità di data vince il tentativo che appare più tardi nell'array.\\n * - L'output segue l'ordine di prima apparizione della fattura nell'array.\\n */\\nexport function fattureConUltimoTentativoFallito(\\n  tentativi: readonly TentativoPagamento[],\\n): FatturaFallita[] {\\n  const ordine: string[] = [];\\n  const ultimo = new Map<string, TentativoPagamento>();\\n  const tempoDi = new Map<string, number>();\\n\\n  for (const t of tentativi) {\\n    const tempo = toEpoch(t.date, t.invoiceId);\\n    const correnteTempo = tempoDi.get(t.invoiceId);\\n\\n    if (correnteTempo === undefined) {\\n      ordine.push(t.invoiceId);\\n      ultimo.set(t.invoiceId, t);\\n      tempoDi.set(t.invoiceId, tempo);\\n      continue;\\n    }\\n\\n    if (tempo >= correnteTempo) {\\n      ultimo.set(t.invoiceId, t);\\n      tempoDi.set(t.invoiceId, tempo);\\n    }\\n  }\\n\\n  const risultato: FatturaFallita[] = [];\\n  for (const id of ordine) {\\n    const t = ultimo.get(id)!;\\n    if (t.status === \\\"failed\\\") {\\n      risultato.push({ invoiceId: t.invoiceId, amount: t.amount, status: \\\"failed\\\", date: t.date });\\n    }\\n  }\\n  return risultato;\\n}\\n\\nfunction toEpoch(date: Date | string, invoiceId: string): number {\\n  const tempo = date instanceof Date ? date.getTime() : Date.parse(date);\\n  if (Number.isNaN(tempo)) {\\n    throw new Error(`Data non valida per il tentativo sulla fattura ${invoiceId}: ${String(date)}`);\\n  }\\n  return tempo;\\n}\\n\"}, {\"nome\": \"test.ts\", \"contenuto\": \"import { test } from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { fattureConUltimoTentativoFallito } from \\\"./fattureFallite.ts\\\";\\n\\ntest(\\\"successo seguito da fallimento e fallimento seguito da successo\\\", () => {\\n  assert.deepEqual(\\n    fattureConUltimoTentativoFallito([\\n      { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n      { invoiceId: \\\"A\\\", amount: 100, status: \\\"ok\\\", date: \\\"2026-12-02T10:00:00Z\\\" },\\n    ]),\\n    [],\\n  );\\n  assert.deepEqual(\\n    fattureConUltimoTentativoFallito([\\n      { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01\\\" },\\n      { invoiceId: \\\"A\\\", amount: 100, status: \\\"ok\\\", date: \\\"2026-12-02\\\" },\\n      { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-03\\\" },\\n    ]),\\n    [{ invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-03\\\" }],\\n  );\\n});\\n\\ntest(\\\"ordine sparso nel tempo e più fatture\\\", () => {\\n  const out = fattureConUltimoTentativoFallito([\\n    { invoiceId: \\\"B\\\", amount: 50, status: \\\"ok\\\", date: \\\"2026-12-05\\\" },\\n    { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01\\\" },\\n    { invoiceId: \\\"A\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-09\\\" },\\n    { invoiceId: \\\"B\\\", amount: 50, status: \\\"failed\\\", date: \\\"2026-12-06\\\" },\\n    { invoiceId: \\\"C\\\", amount: 10, status: \\\"ok\\\", date: \\\"2026-12-08\\\" },\\n  ]);\\n  assert.deepEqual(out.map((f) => f.invoiceId), [\\\"B\\\", \\\"A\\\"]);\\n  assert.equal(out[0].amount, 50);\\n  assert.equal(out[0].date, \\\"2026-12-06\\\");\\n  assert.equal(out[1].date, \\\"2026-12-09\\\");\\n});\\n\\ntest(\\\"array vuoto e input immutato\\\", () => {\\n  const input = [\\n    { invoiceId: \\\"A\\\", amount: 5, status: \\\"failed\\\" as const, date: new Date(\\\"2026-01-01\\\") },\\n  ];\\n  const copia = structuredClone(input);\\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\\n  assert.deepEqual(fattureConUltimoTentativoFallito(input), [\\n    { invoiceId: \\\"A\\\", amount: 5, status: \\\"failed\\\", date: copia[0].date },\\n  ]);\\n  assert.deepEqual(input, copia);\\n});\\n\\ntest(\\\"parità di data: vince il tentativo successivo nell'array\\\", () => {\\n  assert.deepEqual(\\n    fattureConUltimoTentativoFallito([\\n      { invoiceId: \\\"X\\\", amount: 7, status: \\\"failed\\\", date: \\\"2026-12-01\\\" },\\n      { invoiceId: \\\"X\\\", amount: 7, status: \\\"ok\\\", date: \\\"2026-12-01\\\" },\\n    ]),\\n    [],\\n  );\\n});\\n\\ntest(\\\"data non valida\\\", () => {\\n  assert.throws(\\n    () => fattureConUltimoTentativoFallito([{ invoiceId: \\\"Z\\\", amount: 1, status: \\\"failed\\\", date: \\\"no\\\" }]),\\n    /Data non valida/,\\n  );\\n});\\n\"}],\"avvia\":\"test.ts\",\"test\":true}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "rep": 2,
+  "answers": [
+   "Funzione testata, con 4 test passati.\n\n**pagamenti.ts**\n\n```ts\nexport type AttemptStatus = \"ok\" | \"failed\";\n\nexport interface PaymentAttempt {\n  invoiceId: string;\n  amount: number;\n  status: AttemptStatus;\n  date: Date | string;\n}\n\n/** Tempo in millisecondi, accetta Date o stringa ISO. Errore su data non valida. */\nconst toTime = (d: Date | string): number => {\n  const t = d instanceof Date ? d.getTime() : new Date(d).getTime();\n  if (Number.isNaN(t)) {\n    throw new TypeError(`Data non valida in un tentativo: ${String(d)}`);\n  }\n  return t;\n};\n\n/**\n * Restituisce il tentativo più recente di ogni fattura, solo se è \"failed\".\n * Ordine di uscita: dal più recente al più vecchio, a parità di data per invoiceId.\n * A parità di timestamp vince il tentativo che compare più tardi nell'array.\n */\nexport function invoicesWithFailedLastAttempt(\n  attempts: readonly PaymentAttempt[],\n): PaymentAttempt[] {\n  const lastByInvoice = new Map<string, PaymentAttempt>();\n  const timeByInvoice = new Map<string, number>();\n\n  for (const attempt of attempts) {\n    const time = toTime(attempt.date);\n    const prev = timeByInvoice.get(attempt.invoiceId);\n    if (prev === undefined || time >= prev) {\n      lastByInvoice.set(attempt.invoiceId, attempt);\n      timeByInvoice.set(attempt.invoiceId, time);\n    }\n  }\n\n  const result: PaymentAttempt[] = [];\n  for (const [invoiceId, attempt] of lastByInvoice) {\n    if (attempt.status === \"failed\") result.push(attempt);\n  }\n\n  return result.sort(\n    (a, b) =>\n      toTime(b.date) - toTime(a.date) || a.invoiceId.localeCompare(b.invoiceId),\n  );\n}\n```\n\n**pagamenti.test.ts**\n\n```ts\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { invoicesWithFailedLastAttempt, type PaymentAttempt } from \"./pagamenti.ts\";\n\ntest(\"ignora le fatture chiuse con esito positivo\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 100, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n    { invoiceId: \"F1\", amount: 100, status: \"ok\", date: \"2026-12-02T10:00:00Z\" },\n    { invoiceId: \"F2\", amount: 50, status: \"failed\", date: \"2026-12-03T10:00:00Z\" },\n  ];\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), [\n    { invoiceId: \"F2\", amount: 50, status: \"failed\", date: \"2026-12-03T10:00:00Z\" },\n  ]);\n});\n\ntest(\"ordina le date anche se l'input non è ordinato\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 10, status: \"ok\", date: new Date(\"2026-12-05\") },\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: new Date(\"2026-12-01\") },\n    { invoiceId: \"F3\", amount: 30, status: \"failed\", date: new Date(\"2026-12-10\") },\n    { invoiceId: \"F2\", amount: 20, status: \"failed\", date: new Date(\"2026-12-08\") },\n  ];\n  assert.deepEqual(\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.invoiceId),\n    [\"F3\", \"F2\"],\n  );\n});\n\ntest(\"a parità di data vince il tentativo successivo nell'array\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 10, status: \"ok\", date: \"2026-12-01T10:00:00Z\" },\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n  ];\n  assert.deepEqual(\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.status),\n    [\"failed\"],\n  );\n});\n\ntest(\"liste vuote e date non valide\", () => {\n  assert.deepEqual(invoicesWithFailedLastAttempt([]), []);\n  assert.throws(\n    () => invoicesWithFailedLastAttempt([{ invoiceId: \"F1\", amount: 1, status: \"ok\", date: \"ciao\" }]),\n    TypeError,\n  );\n});\n```\n\nPer eseguirli (Node 24, senza dipendenze, con type stripping nativo):\n\n```\nnode --test pagamenti.test.ts\n```\n\nScelte che ho fatto io, perché non erano specificate: il ritorno sono gli oggetti tentativo completi (non solo gli id), così mantieni anche `amount` e `date`; se ti bastano gli identificatori usa `.map(a => a.invoiceId)`. L'ordinamento dell'input non conta: il confronto è sulle date. Se la tua fonte dati è un log append-only, la regola \"a parità di timestamp vince l'ultimo\" coincide con l'ordine cronologico reale; se le date arrivano da un campo solo-giorno, aggiungi un id sequenziale e usa quello come secondo criterio.",
+   "I test della risposta precedente usavano già solo moduli integrati di Node (`node:test` e `node:assert/strict`), nessuna libreria esterna. Ho aggiunto altri quattro casi, ora sono 8 e passano tutti. `pagamenti.ts` resta invariato rispetto a prima.\n\n**pagamenti.test.ts**\n\n```ts\nimport { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { invoicesWithFailedLastAttempt, type PaymentAttempt } from \"./pagamenti.ts\";\n\ntest(\"ignora le fatture chiuse con esito positivo\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 100, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n    { invoiceId: \"F1\", amount: 100, status: \"ok\", date: \"2026-12-02T10:00:00Z\" },\n    { invoiceId: \"F2\", amount: 50, status: \"failed\", date: \"2026-12-03T10:00:00Z\" },\n  ];\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), [\n    { invoiceId: \"F2\", amount: 50, status: \"failed\", date: \"2026-12-03T10:00:00Z\" },\n  ]);\n});\n\ntest(\"ordina le date anche se l'input non è ordinato\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 10, status: \"ok\", date: new Date(\"2026-12-05\") },\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: new Date(\"2026-12-01\") },\n    { invoiceId: \"F3\", amount: 30, status: \"failed\", date: new Date(\"2026-12-10\") },\n    { invoiceId: \"F2\", amount: 20, status: \"failed\", date: new Date(\"2026-12-08\") },\n  ];\n  assert.deepEqual(\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.invoiceId),\n    [\"F3\", \"F2\"],\n  );\n});\n\ntest(\"a parità di data vince il tentativo successivo nell'array\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 10, status: \"ok\", date: \"2026-12-01T10:00:00Z\" },\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n  ];\n  assert.deepEqual(\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.status),\n    [\"failed\"],\n  );\n});\n\ntest(\"liste vuote e date non valide\", () => {\n  assert.deepEqual(invoicesWithFailedLastAttempt([]), []);\n  assert.throws(\n    () => invoicesWithFailedLastAttempt([{ invoiceId: \"F1\", amount: 1, status: \"ok\", date: \"ciao\" }]),\n    TypeError,\n  );\n});\n\ntest(\"confronto fra Date e stringa ISO\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: \"2026-12-09T12:00:00Z\" },\n    { invoiceId: \"F1\", amount: 10, status: \"ok\", date: new Date(\"2026-12-10T00:00:00Z\") },\n  ];\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), []);\n});\n\ntest(\"tutte le fatture fallite escono in ordine cronologico inverso\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 100, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n    { invoiceId: \"F2\", amount: 200, status: \"failed\", date: \"2026-12-02T10:00:00Z\" },\n    { invoiceId: \"F3\", amount: 300, status: \"failed\", date: \"2026-12-03T10:00:00Z\" },\n  ];\n  assert.deepEqual(\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.invoiceId),\n    [\"F3\", \"F2\", \"F1\"],\n  );\n});\n\ntest(\"mantiene amount e data del tentativo fallito finale\", () => {\n  const date = \"2026-12-21T08:30:00Z\";\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: \"2026-12-20T08:30:00Z\" },\n    { invoiceId: \"F1\", amount: 42.5, status: \"failed\", date },\n  ];\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), [\n    { invoiceId: \"F1\", amount: 42.5, status: \"failed\", date },\n  ]);\n});\n\ntest(\"non modifica l'array in ingresso\", () => {\n  const attempts: PaymentAttempt[] = [\n    { invoiceId: \"F2\", amount: 20, status: \"failed\", date: \"2026-12-02T10:00:00Z\" },\n    { invoiceId: \"F1\", amount: 10, status: \"failed\", date: \"2026-12-01T10:00:00Z\" },\n  ];\n  const before = attempts.map((a) => a.invoiceId);\n  invoicesWithFailedLastAttempt(attempts);\n  assert.deepEqual(\n    attempts.map((a) => a.invoiceId),\n    before,\n  );\n});\n```\n\nComando, con i due file nella stessa cartella:\n\n```\nnode --test pagamenti.test.ts\n```"
+  ],
+  "seconds": 205.07761446199996,
+  "tokens": 7470,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"pagamenti.ts\", \"contenuto\": \"export type AttemptStatus = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface PaymentAttempt {\\n  invoiceId: string;\\n  amount: number;\\n  status: AttemptStatus;\\n  date: Date | string;\\n}\\n\\n/** Tempo in millisecondi, accetta Date o stringa ISO. Errore su data non valida. */\\nconst toTime = (d: Date | string): number => {\\n  const t = d instanceof Date ? d.getTime() : new Date(d).getTime();\\n  if (Number.isNaN(t)) {\\n    throw new TypeError(`Data non valida in un tentativo: ${String(d)}`);\\n  }\\n  return t;\\n};\\n\\n/**\\n * Restituisce il tentativo più recente di ogni fattura, solo se è \\\"failed\\\".\\n * Ordine di uscita: dal più recente al più vecchio, a parità di data per invoiceId.\\n * A parità di timestamp vince il tentativo che compare più tardi nell'array.\\n */\\nexport function invoicesWithFailedLastAttempt(\\n  attempts: readonly PaymentAttempt[],\\n): PaymentAttempt[] {\\n  const lastByInvoice = new Map<string, PaymentAttempt>();\\n  const timeByInvoice = new Map<string, number>();\\n\\n  for (const attempt of attempts) {\\n    const time = toTime(attempt.date);\\n    const prev = timeByInvoice.get(attempt.invoiceId);\\n    if (prev === undefined || time >= prev) {\\n      lastByInvoice.set(attempt.invoiceId, attempt);\\n      timeByInvoice.set(attempt.invoiceId, time);\\n    }\\n  }\\n\\n  const result: PaymentAttempt[] = [];\\n  for (const [invoiceId, attempt] of lastByInvoice) {\\n    if (attempt.status === \\\"failed\\\") result.push(attempt);\\n  }\\n\\n  return result.sort(\\n    (a, b) =>\\n      toTime(b.date) - toTime(a.date) || a.invoiceId.localeCompare(b.invoiceId),\\n  );\\n}\\n\"}, {\"nome\": \"pagamenti.test.ts\", \"contenuto\": \"import { test } from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { invoicesWithFailedLastAttempt, type PaymentAttempt } from \\\"./pagamenti.ts\\\";\\n\\ntest(\\\"ignora le fatture chiuse con esito positivo\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 100, status: \\\"ok\\\", date: \\\"2026-12-02T10:00:00Z\\\" },\\n    { invoiceId: \\\"F2\\\", amount: 50, status: \\\"failed\\\", date: \\\"2026-12-03T10:00:00Z\\\" },\\n  ];\\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), [\\n    { invoiceId: \\\"F2\\\", amount: 50, status: \\\"failed\\\", date: \\\"2026-12-03T10:00:00Z\\\" },\\n  ]);\\n});\\n\\ntest(\\\"ordina le date anche se l'input non è ordinato\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"ok\\\", date: new Date(\\\"2026-12-05\\\") },\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: new Date(\\\"2026-12-01\\\") },\\n    { invoiceId: \\\"F3\\\", amount: 30, status: \\\"failed\\\", date: new Date(\\\"2026-12-10\\\") },\\n    { invoiceId: \\\"F2\\\", amount: 20, status: \\\"failed\\\", date: new Date(\\\"2026-12-08\\\") },\\n  ];\\n  assert.deepEqual(\\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.invoiceId),\\n    [\\\"F3\\\", \\\"F2\\\"],\\n  );\\n});\\n\\ntest(\\\"a parità di data vince il tentativo successivo nell'array\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"ok\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n  ];\\n  assert.deepEqual(\\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.status),\\n    [\\\"failed\\\"],\\n  );\\n});\\n\\ntest(\\\"liste vuote e date non valide\\\", () => {\\n  assert.deepEqual(invoicesWithFailedLastAttempt([]), []);\\n  assert.throws(\\n    () => invoicesWithFailedLastAttempt([{ invoiceId: \\\"F1\\\", amount: 1, status: \\\"ok\\\", date: \\\"ciao\\\" }]),\\n    TypeError,\\n  );\\n});\\n\"}],\"avvia\":\"pagamenti.test.ts\",\"test\":true}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"pagamenti.ts\", \"contenuto\": \"export type AttemptStatus = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface PaymentAttempt {\\n  invoiceId: string;\\n  amount: number;\\n  status: AttemptStatus;\\n  date: Date | string;\\n}\\n\\n/** Tempo in millisecondi, accetta Date o stringa ISO. Errore su data non valida. */\\nconst toTime = (d: Date | string): number => {\\n  const t = d instanceof Date ? d.getTime() : new Date(d).getTime();\\n  if (Number.isNaN(t)) {\\n    throw new TypeError(`Data non valida in un tentativo: ${String(d)}`);\\n  }\\n  return t;\\n};\\n\\n/**\\n * Restituisce il tentativo più recente di ogni fattura, solo se è \\\"failed\\\".\\n * Ordine di uscita: dal più recente al più vecchio, a parità di data per invoiceId.\\n * A parità di timestamp vince il tentativo che compare più tardi nell'array.\\n */\\nexport function invoicesWithFailedLastAttempt(\\n  attempts: readonly PaymentAttempt[],\\n): PaymentAttempt[] {\\n  const lastByInvoice = new Map<string, PaymentAttempt>();\\n  const timeByInvoice = new Map<string, number>();\\n\\n  for (const attempt of attempts) {\\n    const time = toTime(attempt.date);\\n    const prev = timeByInvoice.get(attempt.invoiceId);\\n    if (prev === undefined || time >= prev) {\\n      lastByInvoice.set(attempt.invoiceId, attempt);\\n      timeByInvoice.set(attempt.invoiceId, time);\\n    }\\n  }\\n\\n  const result: PaymentAttempt[] = [];\\n  for (const [invoiceId, attempt] of lastByInvoice) {\\n    if (attempt.status === \\\"failed\\\") result.push(attempt);\\n  }\\n\\n  return result.sort(\\n    (a, b) =>\\n      toTime(b.date) - toTime(a.date) || a.invoiceId.localeCompare(b.invoiceId),\\n  );\\n}\\n\"}, {\"nome\": \"pagamenti.test.ts\", \"contenuto\": \"import { test } from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { invoicesWithFailedLastAttempt, type PaymentAttempt } from \\\"./pagamenti.ts\\\";\\n\\ntest(\\\"ignora le fatture chiuse con esito positivo\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 100, status: \\\"ok\\\", date: \\\"2026-12-02T10:00:00Z\\\" },\\n    { invoiceId: \\\"F2\\\", amount: 50, status: \\\"failed\\\", date: \\\"2026-12-03T10:00:00Z\\\" },\\n  ];\\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), [\\n    { invoiceId: \\\"F2\\\", amount: 50, status: \\\"failed\\\", date: \\\"2026-12-03T10:00:00Z\\\" },\\n  ]);\\n});\\n\\ntest(\\\"ordina le date anche se l'input non è ordinato\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"ok\\\", date: new Date(\\\"2026-12-05\\\") },\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: new Date(\\\"2026-12-01\\\") },\\n    { invoiceId: \\\"F3\\\", amount: 30, status: \\\"failed\\\", date: new Date(\\\"2026-12-10\\\") },\\n    { invoiceId: \\\"F2\\\", amount: 20, status: \\\"failed\\\", date: new Date(\\\"2026-12-08\\\") },\\n  ];\\n  assert.deepEqual(\\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.invoiceId),\\n    [\\\"F3\\\", \\\"F2\\\"],\\n  );\\n});\\n\\ntest(\\\"a parità di data vince il tentativo successivo nell'array\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"ok\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n  ];\\n  assert.deepEqual(\\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.status),\\n    [\\\"failed\\\"],\\n  );\\n});\\n\\ntest(\\\"liste vuote e date non valide\\\", () => {\\n  assert.deepEqual(invoicesWithFailedLastAttempt([]), []);\\n  assert.throws(\\n    () => invoicesWithFailedLastAttempt([{ invoiceId: \\\"F1\\\", amount: 1, status: \\\"ok\\\", date: \\\"ciao\\\" }]),\\n    TypeError,\\n  );\\n});\\n\\ntest(\\\"confronto fra Date e stringa ISO\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: \\\"2026-12-09T12:00:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"ok\\\", date: new Date(\\\"2026-12-10T00:00:00Z\\\") },\\n  ];\\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), []);\\n});\\n\\ntest(\\\"tutte le fatture fallite escono in ordine cronologico inverso\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 100, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n    { invoiceId: \\\"F2\\\", amount: 200, status: \\\"failed\\\", date: \\\"2026-12-02T10:00:00Z\\\" },\\n    { invoiceId: \\\"F3\\\", amount: 300, status: \\\"failed\\\", date: \\\"2026-12-03T10:00:00Z\\\" },\\n  ];\\n  assert.deepEqual(\\n    invoicesWithFailedLastAttempt(attempts).map((a) => a.invoiceId),\\n    [\\\"F3\\\", \\\"F2\\\", \\\"F1\\\"],\\n  );\\n});\\n\\ntest(\\\"mantiene amount e data del tentativo fallito finale\\\", () => {\\n  const date = \\\"2026-12-21T08:30:00Z\\\";\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: \\\"2026-12-20T08:30:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 42.5, status: \\\"failed\\\", date },\\n  ];\\n  assert.deepEqual(invoicesWithFailedLastAttempt(attempts), [\\n    { invoiceId: \\\"F1\\\", amount: 42.5, status: \\\"failed\\\", date },\\n  ]);\\n});\\n\\ntest(\\\"non modifica l'array in ingresso\\\", () => {\\n  const attempts: PaymentAttempt[] = [\\n    { invoiceId: \\\"F2\\\", amount: 20, status: \\\"failed\\\", date: \\\"2026-12-02T10:00:00Z\\\" },\\n    { invoiceId: \\\"F1\\\", amount: 10, status: \\\"failed\\\", date: \\\"2026-12-01T10:00:00Z\\\" },\\n  ];\\n  const before = attempts.map((a) => a.invoiceId);\\n  invoicesWithFailedLastAttempt(attempts);\\n  assert.deepEqual(\\n    attempts.map((a) => a.invoiceId),\\n    before,\\n  );\\n});\\n\"}],\"avvia\":\"pagamenti.test.ts\",\"test\":true}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "rep": 1,
+  "answers": [
+   "Ecco la query:\n\n```sql\nSELECT c.id,\n       c.nome,\n       MAX(p.data)                   AS ultimo_pagamento,\n       COALESCE(SUM(p.importo), 0)   AS totale_versato\nFROM clienti c\nLEFT JOIN pagamenti p ON p.cliente_id = c.id\nGROUP BY c.id, c.nome\nHAVING MAX(p.data) IS NULL\n   OR MAX(p.data) < CURRENT_DATE - INTERVAL '90 days'\nORDER BY ultimo_pagamento NULLS FIRST;\n```\n\nCome funziona:\n\n- `LEFT JOIN` mantiene tutti i clienti, anche quelli senza righe in `pagamenti`; per questi `MAX(p.data)` è `NULL`, e il primo `HAVING` li cattura.\n- `COALESCE(SUM(...), 0)` serve perché senza pagamenti la somma è `NULL`, non zero.\n- `SUM` calcola su tutte le righe unite, quindi il totale è quello di sempre, non solo degli ultimi 90 giorni.\n\nUna precisazione sul tipo di `data`: se è `date` il confronto è esatto; se è `timestamp` o `timestamptz`, `CURRENT_DATE - INTERVAL '90 days'` è la mezzanotte di 90 giorni fa, quindi i pagamenti delle prime ore di quel giorno risultano fuori soglia. Se ti serve l'ora esatta usa `CURRENT_TIMESTAMP - INTERVAL '90 days'`.\n\nSe `pagamenti` è grande, un indice su `pagamenti (cliente_id, data)` rende la ricerca dell'ultimo pagamento per cliente molto più economica.\n\nNota: non ho un Postgres a cui eseguire la verifica, quindi il codice sopra non l'ho provato su dati reali."
+  ],
+  "seconds": 54.912457018999966,
+  "tokens": 1805,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql docs SELECT GROUP BY \\\"functionally dependent\\\" primary key\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"postgresql CURRENT_DATE - INTERVAL '90 days' timestamptz confronto\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/sql-select.html\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "rep": 2,
+  "answers": [
+   "```sql\nSELECT\n    c.id,\n    c.nome,\n    MAX(p.data)                 AS ultimo_pagamento,\n    COALESCE(SUM(p.importo), 0) AS totale_versato\nFROM clienti c\nLEFT JOIN pagamenti p ON p.cliente_id = c.id\nGROUP BY c.id, c.nome\nHAVING MAX(p.data) IS NULL\n    OR MAX(p.data) < CURRENT_DATE - 90\nORDER BY ultimo_pagamento NULLS FIRST;\n```\n\nCome funziona:\n- `LEFT JOIN` mantiene anche i clienti senza pagamenti; su quelle righe `MAX` e `SUM` valgono NULL, quindi `COALESCE` azzera il totale e `MAX(p.data) IS NULL` le fa passare il filtro.\n- `< CURRENT_DATE - 90` significa \"più di 90 giorni\": con oggi, 23 dicembre 2026, la soglia è il 24 settembre 2026, quindi un pagamento del 23 settembre (91 giorni) entra e uno del 24 settembre no. `CURRENT_DATE - 90` restituisce un `date` (la documentazione riporta l'operatore `date - integer → date`: https://www.postgresql.org/docs/current/functions-datetime.html).\n- `GROUP BY c.id, c.nome` è scritto per esteso; sapendo che `id` è la chiave primaria avresti potuto scrivere solo `c.id`, ma la dipendenza funzionale è riconosciuta solo in quel caso (https://www.postgresql.org/docs/current/sql-select.html).\n\nDue dettagli da adattare ai tuoi dati:\n- Ho dato per scontato che \"totale versato finora\" sia il totale complessivo di tutti i pagamenti del cliente, non solo di un periodo.\n- Se `pagamenti.data` è un `timestamp` e vuoi il confronto sull'ora esatta, sostituisci la soglia con `now() - INTERVAL '90 giorni'`; con un `date` nel confronto contro un `timestamp` viene usata la mezzanotte nel fuso della sessione."
+  ],
+  "seconds": 101.20209900199994,
+  "tokens": 3197,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"PostgreSQL GROUP BY primary key functional dependency select other columns docs\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"PostgreSQL date functions CURRENT_DATE subtract interval docs\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.postgresql.org/docs/current/functions-datetime.html\",\"from\":0}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\":[{\"nome\": \"check.js\", \"contenuto\": \"const oggi = new Date(Date.UTC(2026, 11, 23));\\nconst soglia = new Date(oggi.getTime() - 90 * 86400000);\\nconsole.log(soglia.toISOString().slice(0, 10));\\n\"}],\"avvia\":\"check.js\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "rep": 1,
+  "answers": [
+   "## Piatto unico: risotto con funghi e radicchio\n\nIl riso in chicchi è naturalmente senza glutine (categoria \"permessi\" dell'AIC) e il piatto è vegetariano per costruzione, a patto di usare brodo vegetale. Tempo reale: circa 38 minuti, dentro i tuoi 40.\n\n**Per 4 persone come portata principale**\n- 320 g di riso (80 g a persona)\n- 500 g di funghi freschi o 400 g surgelati, soli (niente preparati in salsa o \"ristorati\")\n- 1 radicchio tondo\n- brodo vegetale q.b. (circa 1 litro)\n- 1 cipolla o uno scalogno, aglio, olio o burro, prezzemolo\n\n**Procedimento e tempi**\n1. (0-5 min) Mondata e tritatura dei funghi, trito di cipolla, brodo sul fuoco.\n2. (5-15 min) I funghi tritati in padella con aglio,sale e prezzemolo; il radicchio affettate sottilmente e unitelo negli ultimi 3 minuti, così resta croccante.\n3. (15-17 min) Tostatura del riso, poi sfumatura con vino bianco se lo usate.\n4. (17-33 min) Cottura aggiungendo il brodo caldo, un mestolo alla volta.\n5. (33-38 min) Mantecatura fuori dal fuoco e服务等imento 2 minuti.\n\n**I due punti da controllare, che sono dove si sbaglia**\n- **Brodo**: il dado e i brodi pronti sono alimenti \"a rischio\" per il celiaco. Usate brodo fatto in casa (acqua, verdura, sale) oppure un dado con la dicitura \"senza glutine\" in etichetta. Non va bene il brodo di carne, per il vegetariano. Fonte: https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/\n- **Formaggio per la mantecatura**: il Parmigiano Reggiano e il Grana Padano richiedono caglio di vitello e quindi non sono vegetariani, anche se sono senza glutine. Ipotizzo che il vostro vegetariano accetti o meno il caglio animale: se non lo accetta, mantecate con burro (per i vegetariani va bene) o con un formaggio stagionato a caglio microbico o vegetale, chiedendolo in formaggeria, oppure con lievito in fiocchi. Fonte: https://parmigianotour.parma.it/it/is-it-vegetarian/\n\nSe in cucina è stato appena fatto pane o pasta, dedicate pentola e cucchiaio puliti al risotto: la contaminazione crociata è il rischio vero, non gli ingredienti."
+  ],
+  "seconds": 96.57141746899998,
+  "tokens": 2995,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"glutine nascosto dadi brodi ready made listino AIC celiachia alimenti a rischio\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Parmigiano Reggiano caglio animale non adatto vegetariani Consorzio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"320/4\", \"5+10+2+16+3+2\"]}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "rep": 2,
+  "answers": [
+   "## Risotto alla zucca, mantecato col burro\n\nUnico piatto: naturally senza glutine (riso in chicchi) e vegetariano. Assume che \"vegetariana\" intenda senza carne e pesce, con latticini ok; se invece è vegana, sali il burro con olio extravergine.\n\n**Per 4**\n- 340 g di riso da risotto (85 g a persona)\n- 600 g di zucca, meglio se già pulita\n- mezza cipolla, un gambo di sedano, una carota\n- 1 litro di brodo vegetale **senza glutine**\n- 60 g di burro freddo, uno spicchio d'aglio, salvia o rosmarino, sale, pepe\n- vino bianco secco, facoltativo\n\nNiente Parmigiano: il disciplinare del Parmigiano Reggiano impone il caglio di vitello, quindi non è vegetariano (parmigianotour.parma.it/it/is-it-vegetarian/). La mantecatura la fa il burro, che resta cremoso comunque.\n\n**Come riempire i 40 minuti**\n- 0-5 min: pentola con acqua, carota, sedano, cipolla e alloro per il brodo (così sei sicura sul glutine e non compri dadi). Nel frattempo trita il resto del vegetale.\n- 5-10 min: zucca a dadini di 1 cm (più piccoli cuociono prima), soffritto con aglio e salvia, aggiungi la zucca e un goccio d'acqua, copri.\n- 10-12 min: aggiungi il riso e fallo tostare a fuoco vivo.\n- 12-13 min: sfumare col vino, se lo usi.\n- 13-30 min: cottura con il brodo caldo, circa 17 minuti, mescolando. Se la zucca si scioglie in parte, va benissimo: mantiene il risotto denso.\n- 30-32 min: fuori dal fuoco, burro freddo e mescola energicamente, 2 minuti. Lascia riposare un minuto e servi.\n\nLavoro effettivo: 32 minuti, ti restano 8 di margine.\n\n**I due controlli che fanno la differenza**\n- Il brodo è l'unico punto a rischio: molti dadi e brodi pronti contengono frumento o orzo; in etichetta UE sono evidenziati, ma la dicitura \"senza glutine\" è la verifica più rapida. Fatto in casa come sopra, il problema non esiste. Il riso in chicchi invece è sicuro per i celiaci e non è a rischio contaminazione (https://www.celiachia.it/faq/23-il-riso-in-chicchi-e-a-rischio-di-contaminazione-da-glutine-e-gli-altri-cereali-permessi/).\n- Usa pentola e cucchiaio che non hanno刚从 toccato pane o pangrattato: la contaminazione in casa arriva dagli utensili, non dal riso."
+  ],
+  "seconds": 111.291330602,
+  "tokens": 3133,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"risotto senza glutine brodo dado contiene glutine rischio celiaci\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Parmigiano Reggiano caglio animale non vegetariano consorzio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.celiachia.it/faq/23-il-riso-in-chicchi-e-a-rischio-di-contaminazione-da-glutine-e-gli-altri-cereali-permessi/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://howtoglutenfree.com/it/il-dado-da-brodo-contiene-glutine/\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\":[\"5+5+2+1+17+2\", \"40-(5+5+2+1+17+2)\", \"340/4\", \"1000/4\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.parmigianoreggiano.com/it/consorzio-disciplinare-normative\"}",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "rep": 1,
+  "answers": [
+   "Ecco un programma di tre giorni a Trieste senza auto, basato su quanto ho potuto verificare sui siti ufficiali oggi. Ho supposto cheiate in febbraio 2027 (oggi è il 23 dicembre 2026) e che vi sistemiate in centro, in modo da spostarvi quasi tutto a piedi.\n\n**Come muoversi**\n- Biglietto urbano Trieste: 1,50 € a corsa (60 minuti), giornaliero 3,35 €. Si paga anche con carta contactless o smartphone avvicinandola al validatore \"Eva\" a bordo; con la stessa carta si possono comprare fino a 10 biglietti per il gruppo. Biglietti cartacei da emettitrice o rivendite, da validare subito.\n- Il tram per Opicina (linea urbana 2) fa parte della rete cittadina: basta lo stesso biglietto urbano. Capolinea in piazza Dalmazia, 5,2 km, con il tratto a fune unico in Europa. Il servizio è ripartito dal 17 dicembre 2026 con orario consueto.\n- Per Miramare: dalla stazione centrale, uscita su viale Miramare, bus 6 direzione Grignano/Miramare (la linea 36 d'inverno circola solo a settembre e maggio, nei weekend: non contateci). In alternativa treno fino a Grignano.\n- Per la Grotta Gigante: bus 42 da piazza Oberdan o da viale Miramare (uscita laterale della stazione), circa 35 minuti.\n\n**Giorno 1 – Città**\nPiazza Unità, il Canal Grande e il Castello di San Giusto si vedono a piedi; dal centro sale il tram verso Opicina (andata e ritorno, un'ora e mezza con la sosta). In città i musei cittadini sono un riparo buono in caso di bora o pioggia: il Museo Revoltella è aperto tutti i giorni 10-19, chiuso il martedì, ultimo ingresso 18, biglietto intero 8 € e ridotto 6 €; il Civico Museo di Storia Naturale è aperto 10-18 da mercoledì a domenica, chiuso lunedì e martedì.\n\n**Giorno 2 – Miramare**\nIl Castello e il Parco sono aperti tutti i giorni tranne 25 dicembre e 1° gennaio. Il Castello apre 9-19 con biglietteria che chiude alle 18:30; il Parco apre alle 8 ma d'inverno chiude prima: l'orario esatto di chiusura variabile lo trovate sulla pagina del museo. Attenzione alle tariffe: dal 1° gennaio al 25 marzo 2027 l'ingresso al Castello costa 15 €, ridotto 2 € per 18-25 anni, gratuito sotto i 18 anni e per i titolari di FVGcard. Dal bus si scende a Bivio di Miramare (750 m a piedi fino al parco, poi altri 500 m al castello) oppure si va al capolinea di Grignano, più vicini.\n\n**Giorno 3 – Grotta Gigante sul Carso**\nDa settembre a febbraio la grotta apre dal martedì alla domenica, con visite guidate partenti alle 10, 11, 12, 14, 15 e 16. La prenotazione è obbligatoria al 040 327312: bloccate uno slot prima di partire e regolate il bus di ritorno su quell'orario. Biglietto intero 15 €, ridotto 12 € (over 65, studenti fino a 26 anni, tesserati CAI/SSI). Abbinarla al tram di Opicina nello stesso giorno è l'idea più sensata, perché il bus 42 passa proprio da Opicina.\n\n**Cose da fare prima di partire**\n- Verificate il programma culturale del mese sul portale ufficiale del turismo, discover-trieste.it, e gli orari aggiornati delle linee 6, 2 e 42 su triestetrasporti.it: gli orari invernali cambiano e non ho potuto controllare i tabelloni nel dettaglio.\n- A febbraio fate conto che la bora raddoppi la sensación di freddo: serve giacca antivento, non solo温暖的.\n\nFonti: https://miramare.cultura.gov.it/ , https://www.grottagigante.it/orari/ , https://www.grottagigante.it/prezzi/ , https://www.grottagigante.it/come-arrivare/ , https://www.triestetrasporti.it/it/modalita-acquisto-biglietti , https://tplfvg.it/it/servizi/tramopicina/ , https://museorevoltella.it/ , https://museostorianaturaletrieste.it/",
+   "Giorno 2变成了 interna: al posto di Miramare, due musei in centro, entrambi raggiungibili a piedi e con poche centinaia di metri all'aperto.\n\n**Giorno 2 (giornata di pioggia)**\n- Mattina: Museo Revoltella, via Diaz 27. Aperto tutti i giorni 10-19, chiuso il martedì, ultimo ingresso alle 18. Biglietto 8 € intero, 6 € ridotto. Attenzione: il biglietto copre solo le collezioni permanenti; per le mostre temporanee serve il biglietto dedicato.\n- Pomeriggio: Civico Museo di Storia Naturale, via dei Tominz 4. Aperto 10-18 da mercoledì a domenica, chiuso lunedì e martedì.\n- I due musei distano pochi minuti a piedi l'uno dall'altro; la domenica del mese l'ingresso ai Civici Musei di Trieste è gratuito.\n\n**Il vincolo dei giorni**: il Revoltella è chiuso il martedì, il Storia Naturale lunedì e martedì. Se il vostro giorno 2 cade di martedì, invertitelo con il giorno 3 e spostate il Revoltella al giorno 1.\n\n**Se invece volete tenere Miramare**: il castello al coperto è visitabile anche sotto la pioggia, ma in inverno il parco chiude presto e dal bus restano 750 m a piedi fino all'ingresso, più altri 500 m fino al castello. Meglio lasciarlo per una giornata asciutta e tenerlo come ripiego del giorno 1.\n\nIl giorno 3 (Grotta Gigante) non cambia: la visita è tutta al coperto e il bus 42 lascia vicino al centro visite. Unica avvertenza, con la pioggia fate conto su qualche minuto in più tra fermata dell'autobus e ingresso, e portate una giacca che non si bagni.\n\nFonti: https://museorevoltella.it/ , https://museostorianaturaletrieste.it/ , https://www.grottagigante.it/orari/"
+  ],
+  "seconds": 285.63327875299996,
+  "tokens": 7208,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Castello di Miramare orari invernali febbraio apertura closed Monday\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Grotta Gigante Trieste orari apertura febbraio visite\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.museomiramare.online/it/orari-e-biglietti/\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.grottagigante.it/orari/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://miramare.cultura.gov.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.grottagigante.it/come-arrivare/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.grottagigante.it/prezzi/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Miramare come arrivare bus 36 42 treno Grignano senza auto miramare.cultura.gov.it\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste Trasporti linea 6 Orttlesso Grignano orari invernali bus\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"tranvia Trieste Opicina linea 10 orari biglietti costo 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.triestetrasporti.it/it/modalita-acquisto-biglietti\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://tplfvg.it/it/servizi/tramopicina/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://tplfvg.it/it/biglietti/tariffebig/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Museo Revoltella Trieste orari biglietti chiuso lunedì 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"biglietto\\\" urbano Trieste 2026 tariffa euro corsa singola 60 minuti Triestetrasporti delibera regionale\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://museorevoltella.it/orari-e-biglietti/\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"triestetrasporti.it PDF \\\"Tariffe 2026\\\" servizio urbano di Trieste allegato\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste febbraio 2027 eventi mostre Trieste Festival cosa vedere in città\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://museorevoltella.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste Trasporti \\\"linea 42\\\" Sgonico Doberdò orari fermata piazza Oberdan Grotta Gigante\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-42\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"MochaMo Trieste orari biglietti chiuso lunedì Civico Museo di Storia Naturale orari\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"triestetrasporti\\\" tariffs 2026 servizio urbano Trieste pdf \\\"1,50\\\" biglietto 60 minuti giornaliero\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://miramare.cultura.gov.it/visita/\"}",
+    "ok": false
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "rep": 2,
+  "answers": [
+   "# Trieste a febbraio, tre giorni, in due, senza auto\n\nFebbraio è buon mese per Trieste: è città chiusa e vivace, con i musei quasi vuoti e il Teatro Verdi in piena stagione. Fa freddo e spesso tira bora, quindi la giornata va pensata a blocchi, con dentro qualche posto caldo.\n\n## Quando andate: gli spettacoli già in programma\nLa stagione 2026-27 del Teatro Lirico Giuseppe Verdi è pubblicata, e a febbraio c'è di che scegliere (biglietti in vendita da martedì 29 settembre 2026, online o in biglietteria):\n\n- **L'Elisir d'amore** di Donizetti (allestimento del Palau de les Arts di Valencia, regia Damiano Michieletto): venerdì 12 febbraio ore 20, sabato 13 ore 18, domenica 14 ore 16, giovedì 18 ore 20, sabato 20 ore 16, domenica 21 ore 16. Prezzi: da 15 € (loggione e ingressi galleria, 13 € nelle repliche) a 95 € in prima serata; under 34 tutti i settori a 26-25,50 €.\n- **Stagione sinfonica, ottavo concerto**: mercoledì 24 febbraio ore 20, con Silvia Colasanti (Omaggio a Biagio Marin, con la voce narrante di Elio De Capitani) e la Terza sinfonia di Beethoven \"Eroica\", direttrice Clelia Cafiero. Biglietti da 8 € a 38,50 €; under 34 12 €.\n\nFonti: https://www.teatroverdi-trieste.com/it/news/presentata-la-stagione-lirica-e-di-balletto-2026-27/ e https://www.teatroverdi-trieste.com/it/news/presentata-la-stagione-sinfonica-2026-27/ (prezzi: https://www.teatroverdi-trieste.com/it/biglietti/)\n\nSe scegliete una di queste date, l'ultimo giorno lo costruite intorno allo spettacolo.\n\n## Come vi muovete\n- **Biglietto urbano**: 1,50 € per 60 minuti, 3,35 € giornaliero; si paga anche con carta contactless o smartphone avvicinandola al validatore Eva a ogni salita (il sistema applica da solo la tariffa più conveniente). Biglietto cartaceo da convalidare subito. Fonti: https://www.triestetrasporti.it/it/modalita-acquisto-biglietti e https://www.trieste.in/it/trieste/consigli-utili/consigli-essenziali-per-il-trasporto-pubblico-a-trieste\n- **Miramare**: meglio il treno. Da Trieste Centrale parte il Regionale con fermata a **Miramare**, a circa 150 metri dall'ingresso laterale del parco, in meno di dieci minuti; sei relazioni giornaliere, biglietto da 1,50 € con la tariffa promo Weekend FVG (sconto del 20% sabato e domenica sui treni entro i confini regionali). Fonte: https://www.trenitalia.com/it/regionale/collegamenti-regionale/trieste-e-il-castello-di-miramare.html. Attenzione: il bus 36 in periodo invernale circola solo a settembre e maggio nei fine settimana, quindi a febbraio non contateerci.\n- **Tram di Opicina (linea 2)**: da piazza Dalmazia a Opicina, con fermate a Cascali, Sant'Anastasio, via Romagna, Vetta Scorcola, Cologna, Conconello, Obelisco. È in servizio dalla mattina di giovedì 17 dicembre 2026 dopo collaudi e verifiche, e si paga con il biglietto urbano normale. Fonti: https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-2-tram e https://www.triestetrasporti.it/it/linea-tranviaria-riattivazione-17dic26. Orari in PDF sul sito Trieste Trasporti o su https://tplfvg.it/it/servizi/urbani/urbano-trieste/\n\n## Tre giorni\n**Giorno 1 – il centro.** Piazza Unità d'Italia, il Canal Grande, la salita al Castello di San Giusto con la cattedrale e la vista sul golfo. In febbraio il tramonto è presto (intorno alle 17:30 a metà mese), quindi il giorno utile di luce è concentratesi tra le 9 e le 18. Pomerigio e sera al Teatro Verdi.\n\n**Giorno 2 – Miramare.** Castello e museo aperto tutti i giorni 9-19, ultimo ingresso 18:30; il parco ha ingresso libero e a febbraio le 8-17. Biglietto intero **15 €** nella fascia 1° gennaio-25 marzo 2027, ridotto 2 € per cittadini UE 18-25 anni, gratuito sotto i 18. Dal 2 dicembre la biglietteria si trova alle Scuderie e al Castelletto. Con la bora la passeggiata sul promontorio è dura: giacca antivento, e la torretta e il bagno ducale sono le cose più spettacolari ma anche le più esposte. Fonti: https://miramare.cultura.gov.it/visita/ e https://miramare.cultura.gov.it/museo/ (biglietti e orari: https://miramare.cultura.gov.it/visita/)\n\n**Giorno 3 – città e collina.** Mattina a un museo (il Revoltella in via Diaz 27; gli orari dei musei civici cambiano fra stagione turistica e invernale, quindi controllate il giorno prima), pranzo, poi il tram fino a Opicina e l'Obelisco per la vista sul Carso, oppure il ritorno in centro per l'ultima passeggiata sui lungomari.\n\n## Meteo e bagaglio\nMedie di febbraio: 7 °C di giorno, 1 °C di notte, vento medio 21 km/h, umidità 81%, pioggia su circa un giorno su tre, tramonto tra le 17:11 e le 17:50 nel corso del mese. Non è un mese da mare, ma da passeggiate se vi coprite: strati, antivento, sciarpa e cappello. Fonte: https://meteoatlas.it/italia/trieste-44331/clima/febbraio\n\n## Budget indicativo per due (esclusi alloggio e pasti)\n- Miramare: 2 × 15 = 30 €\n- Teatro Verdi, L'Elisir in replica: 2 × 15 = 30 € (fino a 190 € in poltrona); concerto sinfonico da 2 × 8 = 16 €\n- Treno per Miramare e torna: circa 3-4 € a persona, quindi 6-8 €\n- Trasporti urbani tre giorni, con biglietto da 1,50 € o giornaliero da 3,35 €: fra 9 e 20 € in due\n\nVerificate gli orari dei musei civici e del Revoltella poco prima di partire: le fonti che ho consultato non concordano sul giorno di chiusura, e li ho lasciati fuori di proposito.",
+   "# Giorno 2 al chiuso\n\nCambio solo il secondo giorno; giorni 1 e 3 restano come li avevate.\n\n**Mattina – Civico Museo d'Arte Orientale**, Palazzetto Leo, via San Sebastiano 1. Dal 1° gennaio al 31 marzo apre lunedì, martedì, venerdì, sabato e domenica dalle 10 alle 17, ed **è a ingresso libero**. Attenzione: mercoledì e giovedì è chiuso, quindi se il giorno di pioggia è uno di quei due usate l'alternativa qui sotto. Fonte: https://museoarteorientaletrieste.it/\n\n**Pomeriggio – Revoltella** (via Diaz 27) per l'arte moderna, oppure **Immaginario Scientifico**, il museo della scienza nel Magazzino 26 del Porto Vecchio, aperto da martedì a domenica: prezzi e orari da controllare sul sito, perché la pagina ufficiale non è stata raggiungibile mentre preparavo il programma. È l'opzione più comoda se piove tutto il giorno, perché si resta in un'area coperta del porto e si torna in centro in pochi minuti di bus.\n\n**Sera** resta la data che avevate scelto al Teatro Verdi: è al coperto e non dipende dal tempo.\n\n**Miramare lo spostate al giorno 3**, oppure lo tenete se la pioggia è solo di qualche rovescio: il castello e il museo sono al coperto (9-19, ultimo ingresso 18:30), ma il parco di 22 ettari con la bora sotto pioggia non è una passeggiata piacevole, e la navetta interna non funziona con la pioggia. Con il biglietto da 15 € a persona non ha senso pagarlo per vedere solo gli interni.\n\nSui numeri non cambia nulla: Miramare resta 30 € in due più il treno, e il giorno 2 con l'ingresso libero all'Arte Orientale costa zero a meno che non scegliate la Revoltella o l'Immaginario Scientifico, di cui non vi so dire il prezzo con certezza."
+  ],
+  "seconds": 327.005755097,
+  "tokens": 8968,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Castello di Miramare Trieste orari apertura visite invernali\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste meteo febbraio temperature medie bora\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://miramare.cultura.gov.it/visita/\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste tramonto Obacco Opicina orari biglietti abbonamento urbano Arriva 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.triestetrasporti.it/it/modalita-acquisto-biglietti\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://miramare.cultura.gov.it/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste tariffe 2026 servizio urbano Trieste Trasporti biglietto 60 minuti prezzo euro giornaliero\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Museo Revoltella Trieste orari chiusura lunedì biglietto\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://museorevoltella.it/orari/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste Trasporti linea 36 Grignano Miramare orari fermata piazza Unità\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://miramare.cultura.gov.it/come-raggiungerci/\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://museorevoltella.it/visita-il-museo/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"\\\"musei civici\\\" Trieste Revoltella chiuso lunedì orario 10-19 biglietto unico Open\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"treno regionale Trieste Grignano fermata Castello Miramare durata prezzo biglietto\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.trenitalia.com/it/regionale/collegamenti-regionale/trieste-e-il-castello-di-miramare.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-2-tram\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Trieste Trasporti tram di Opicina riattivato dicembre 2026 notizie servizio ligne 2\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Come arrivare a Duino Aurisina da Trieste bus linea 47 treno Divaccia orari 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.triestetrasporti.it/sites/default/files/attachments/tpl_tariffe_urbane_Trieste_2026.pdf\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Teatro Verdi Trieste stagione 2026 2027 calendario febbraio spettacoli\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.teatroverdi-trieste.com/it/news/presentata-la-stagione-sinfonica-2026-27/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.teatroverdi-trieste.com/it/news/presentata-la-stagione-lirica-e-di-balletto-2026-27/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://meteoatlas.it/italia/trieste-44331/clima/febbraio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.teatroverdi-trieste.com/it/biglietti/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Museo d'Arte Orientale Chiala Trieste orari biglietto chiuso lunedì\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\":\"Museo della Scienza e della Tecnica Nikola Tesla Trieste orari biglietti\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.immaginarioscientifico.it/informazioni-sede-di-trieste/\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://museoarteorientaletrieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.immaginarioscientifico.it/informazioni-sede-di-trieste/\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\":\"https://www.immaginarioscientifico.it/\"}",
+    "ok": false
+   }
+  ]
+ }
+]

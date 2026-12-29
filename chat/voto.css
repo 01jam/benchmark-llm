@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #101314);
+  --ink: light-dark(#14181a, #eceff0);
+  --soft: light-dark(#5a6367, #9aa4a8);
+  --line: light-dark(#dde1e3, #2a3033);
+  --field: light-dark(#f1f3f4, #1b2022);
+  --mark: light-dark(#0f6cbd, #4a9fe8);
+  --on-mark: light-dark(#ffffff, #0b1216);
+  --bad: light-dark(#b3261e, #f2867e);
+  --pad: clamp(16px, 2.4vw, 32px);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; }
+:is(button, a, input, summary, main > div):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+
+/* Domande: un numero ciascuna, pieno quando è votata */
+nav { flex: none; display: flex; gap: 4px; padding: 10px var(--pad); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+nav button { flex: none; min-width: 34px; height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--soft); cursor: pointer; }
+nav button:hover { background: var(--field); }
+nav button[data-done] { background: var(--field); color: var(--ink); }
+nav button[aria-current] { background: var(--mark); color: var(--on-mark); font-weight: 600; }
+nav button:last-child { margin-left: auto; padding: 0 12px; }
+
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+main > header { flex: none; max-height: 38dvh; overflow-y: auto; padding: 16px var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 32px; align-items: start; }
+header small { grid-column: 1 / -1; color: var(--soft); font-size: 14px; }
+header section { max-width: 88ch; font-size: 19px; line-height: 1.4; font-weight: 600; text-wrap: pretty; }
+header section p { margin: 0 0 6px; }
+header section + section { font-size: 16px; }
+header section code { font-weight: 400; }
+header details { grid-column: 1; color: var(--soft); font-size: 15px; }
+summary { cursor: pointer; width: fit-content; }
+header > div { grid-column: 2; grid-row: 2; display: flex; gap: 8px; }
+header > div button, main > section button, main > section label { height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--field); cursor: pointer; display: inline-flex; align-items: center; }
+button[data-main] { background: var(--mark) !important; color: var(--on-mark); font-weight: 600; }
+button:disabled { opacity: .4; cursor: default; }
+
+/* Risposte affiancate: scorrono insieme, il voto resta sempre in vista */
+main > div { flex: 1; min-height: 0; overflow: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(330px, 1fr); scroll-snap-type: x proximity; border-top: 1px solid var(--line); }
+article { scroll-snap-align: start; padding: 0 var(--pad) 48px; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
+article:first-child { border-left: 0; }
+article > form { position: sticky; top: 0; z-index: 1; margin-inline: calc(var(--pad) * -1); padding: 10px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+article h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+article h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+fieldset { display: flex; margin: 0; padding: 0; border: 0; border-radius: 6px; background: var(--field); }
+fieldset label { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; cursor: pointer; }
+fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+fieldset label:hover { box-shadow: inset 0 0 0 1px var(--soft); }
+fieldset label:has(:checked) { background: var(--mark); color: var(--on-mark); font-weight: 600; }
+fieldset label:has(:focus-visible) { outline: 2px solid var(--mark); outline-offset: 2px; }
+form > label { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--soft); cursor: pointer; }
+form > label:has(:checked) { color: var(--bad); }
+input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--bad); }
+
+/* Testo delle risposte */
+article > h3 { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 400; color: var(--soft); }
+article p, article ul, article ol { margin: 12px 0; }
+article :is(ul, ol) { padding-left: 22px; }
+article li { margin: 4px 0; }
+article h4 { margin: 20px 0 6px; font-size: 17px; line-height: 1.3; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+blockquote { margin: 12px 0; padding: 2px 14px; background: var(--field); border-radius: 6px; }
+code { font: 0.88em/1.5 ui-monospace, monospace; padding: 1px 5px; border-radius: 4px; background: var(--field); }
+pre { margin: 12px 0; padding: 12px; overflow-x: auto; background: var(--field); border-radius: 6px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+figure { margin: 12px 0; overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { padding: 8px 14px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: normal; }
+
+/* Classifica */
+main > section { overflow-y: auto; padding: 24px var(--pad) 48px; }
+main > section h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; max-width: 30ch; text-wrap: balance; }
+main > section > p { max-width: 70ch; color: var(--soft); margin: 0 0 20px; }
+main > section table { width: 100%; }
+main > section :is(th, td):not(:first-child) { text-align: right; padding: 12px 0 12px 20px; white-space: nowrap; }
+main > section thead th { font-size: 14px; font-weight: 500; color: var(--soft); vertical-align: bottom; }
+main > section tbody th { font-size: 16px; white-space: nowrap; }
+main > section td strong { font-size: 19px; }
+main > section > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+main > section input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 700px) {
+  main > header { grid-template-columns: 1fr; }
+  header > div { grid-column: 1; grid-row: auto; }
+  header section { font-size: 17px; }
+  main > div { grid-auto-columns: 88vw; scroll-snap-type: x mandatory; }
+}

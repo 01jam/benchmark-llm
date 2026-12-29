@@ -1,0 +1,1582 @@
+[
+ {
+  "n": 3,
+  "rep": 1,
+  "answers": [
+   "**Avviso di manutenzione**\n\nDomenica 17 gennaio 2027, dalle 2:00 alle 4:00, eseguiamo un intervento di manutenzione.\n\nI siti web potrebbero non essere disponibili per qualche minuto. La posta elettronica continuerà invece a funzionare normalmente.\n\nNon è necessario fare nulla."
+  ],
+  "seconds": 41.028279122,
+  "tokens": 966,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"4-2\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 3,
+  "rep": 2,
+  "answers": [
+   "Ho indicato il 2027, anno del prossimo 17 gennaio.\n\n**Avviso di manutenzione**\n\nDomenica 17 gennaio 2027, dalle 2:00 alle 4:00 di notte, faremo un intervento di manutenzione.\n\nDurante l’intervento, i siti web potrebbero non funzionare per qualche minuto. Le email continueranno invece a funzionare normalmente.\n\nCi scusiamo per il disagio."
+  ],
+  "seconds": 103.90793431899999,
+  "tokens": 2068,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"4-2\"]}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"verifica.js\", \"contenuto\": \"const data = new Date('2027-01-17T00:00:00Z');\\nconsole.log(data.toUTCString());\\nconsole.log('Giorno della settimana (0 = domenica):', data.getUTCDay());\"}], \"avvia\": \"verifica.js\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 6,
+  "rep": 1,
+  "answers": [
+   "Sul dominio principale, senza sottodominio — per esempio example.it, detto **apex o vertice della zona DNS** — un CNAME standard non può essere usato perché quel nome deve contenere i record **SOA e NS**, necessari per gestire e delegare la zona. Un CNAME non può coesistere con altri record sullo stesso nome: il limite quindi deriva dal DNS, non solo dal pannello del provider.\n\nAl suo posto puoi usare:\n\n- **Record A o AAAA**, con gli indirizzi IP forniti dal servizio di destinazione.\n- Un record **ALIAS o ANAME**, oppure una funzione di **CNAME flattening**, se offerta dal provider DNS: sono estensioni che permettono di aliasare anche il dominio principale.\n- Per un sito, un **reindirizzamento HTTP da example.it a www.example.it**, lasciando il CNAME su `www`. È una soluzione applicativa, diversa dalla configurazione DNS.\n\nFonti:\nhttps://www.rfc-editor.org/rfc/rfc1034.html\nhttps://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html\nhttps://developers.cloudflare.com/dns/cname-flattening/"
+  ],
+  "seconds": 116.426070428,
+  "tokens": 1959,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org CNAME SOA NS other data zone apex RFC 1034\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:docs.aws.amazon.com Route 53 alias record CNAME zone apex\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:developers.cloudflare.com DNS CNAME flattening apex alias record\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc1034.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://developers.cloudflare.com/dns/cname-flattening/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org/rfc/rfc1034.html \\\"CNAME RRs cause no additional section processing\\\" \\\"SOA\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org/rfc/rfc1034.html \\\"If a CNAME RR is present at a node, no other data\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org/rfc/rfc1912.html CNAME apex SOA NS\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc1034.html\", \"from\": 42000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.rfc-editor.org/rfc/rfc1034.html\", \"from\": 28000}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 6,
+  "rep": 2,
+  "answers": [
+   "Se per «dominio principale» intendi `example.com`, senza `www`, un **CNAME standard non è possibile**: quel nome è l’inizio della zona DNS e deve contenere i record **NS** e **SOA**. Un nome con un CNAME non può avere altri record, quindi entrerebbe in conflitto con quelli obbligatori.\n\nAl suo posto puoi usare:\n\n- **A e/o AAAA**, con gli indirizzi IP forniti dal servizio;\n- **ALIAS/ANAME** o **CNAME flattening**, se il gestore DNS li supporta: indichi un nome di dominio di destinazione, ma il DNS restituisce gli indirizzi IP. Cloudflare offre il CNAME flattening all’apex; Route 53 offre i record Alias per le proprie risorse supportate.\n\nSe vuoi usare sempre `www`, puoi anche creare un CNAME su `www.example.com` e mantenere `example.com` con record A/AAAA più un reindirizzamento HTTP verso `www`.\n\nFonti:\nhttps://datatracker.ietf.org/doc/html/rfc2181#section-10.1\nhttps://developers.cloudflare.com/dns/cname-flattening/\nhttps://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"
+  ],
+  "seconds": 183.860526886,
+  "tokens": 3110,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:rfc-editor.org RFC 1034 CNAME other data domain name SOA NS\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:developers.cloudflare.com DNS CNAME flattening root apex official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:docs.aws.amazon.com Route 53 alias record apex domain CNAME official\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"RFC 1034 CNAME SOA NS other data\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Cloudflare CNAME flattening root domain documentation\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"AWS Route 53 alias record root domain CNAME documentation\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://datatracker.ietf.org/doc/html/rfc1034\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://developers.cloudflare.com/dns/cname-flattening/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:datatracker.ietf.org/doc/html/rfc1034 \\\"If a CNAME RR is present\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:datatracker.ietf.org/doc/html/rfc1035 SOA NS zone apex mandatory\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://developers.cloudflare.com/dns/cname-flattening/set-up-cname-flattening/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://datatracker.ietf.org/doc/html/rfc1034\", \"from\": 30000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://datatracker.ietf.org/doc/html/rfc1035\", \"from\": 25000}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://datatracker.ietf.org/doc/html/rfc1034\", \"from\": 27500}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://datatracker.ietf.org/doc/html/rfc2181\", \"from\": 18000}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 7,
+  "rep": 1,
+  "answers": [
+   "Il codice destinatario e la PEC indicano al Sistema di Interscambio (SdI) come consegnare la fattura al cliente:\n\n- **Codice destinatario**: codice alfanumerico che identifica il canale telematico, generalmente SFTP o web service, attraverso cui ricevere la fattura.\n- **PEC**: indirizzo di posta elettronica certificata del cliente. Se comunica solo la PEC, nel campo Codice Destinatario va inserito `0000000` e la PEC nel campo PEC Destinatario.\n\nSe il cliente italiano non ti comunica nessuno dei due, inserisci `0000000` come Codice Destinatario e lascia vuoto il campo PEC. Trasmmeti comunque il file XML al SdI: non è sufficiente inviare una fattura cartacea o inviarla direttamente via PEC al cliente.\n\nIl SdI mette la fattura a disposizione del cliente nell’area riservata del sito dell’Agenzia delle Entrate. Devi consegnargli una copia informatica o cartacea e ricordargli che l’originale è la fattura elettronica, consultabile e scaricabile in quell’area. Per un cliente con partita IVA, l’area è nel portale Fatture e Corrispettivi.\n\nLa PEC può anche essere usata per trasmettere l’XML al SdI, ma questo è un utilizzo diverso rispetto al recapito al cliente.\n\nFonti:\nhttps://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-predispone-fe\nhttps://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-inviare-fe-al-cliente"
+  ],
+  "seconds": 318.309417043,
+  "tokens": 5529,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it fattura elettronica codice destinatario PEC XXXXXXX 0000000 cliente non comunica\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www1.agenziaentrate.gov.it/web_app_entrate/fatturazione_elettronica.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-inviare-fe-al-cliente\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"XXXXXXX\\\" \\\"Codice Destinatario\\\" fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"PECDestinatario\\\" \\\"0000000\\\" fattura elettronica specifiche tecniche\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it fatturazione elettronica guida 2025 codice destinatario PEC cliente non comunica indirizzo telematico\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate codice destinatario XXXXXXX PEC destinatario fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"fattura elettronica cliente italiano senza codice destinatario e senza PEC cosa fare 0000000 XXXXXXX\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"specifiche tecniche fattura elettronica CodiceDestinatario PECDestinatario 0000000 PDF\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/documents/20143/288192/Allegato%20A%20-%20Specifiche%20tecniche%20vers%201.5.pdf/7b366fd0-d76d-047d-4921-218e150b7234\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/specifiche-tecniche-versione-1.10-utilizzabili-dall-11-gennaio-2027\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-predispone-fe\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica \\\"0000000\\\" \\\"PEC destinatario\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"codice destinatario\\\" \\\"sette zeri\\\" fattura\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"XXXXXXX\\\" fattura\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"0+0+0+0+0+0+0\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 7,
+  "rep": 2,
+  "answers": [
+   "Il **codice destinatario** identifica il canale telematico con cui il Sistema di Interscambio (SdI) consegna la fattura: può essere un codice alfanumerico di sette caratteri oppure, per una pubblica amministrazione, il Codice Univoco Ufficio/IPA. La **PEC** è invece la casella di posta certificata tramite cui lo SdI può recapitare la fattura.\n\nIn entrambi i casi, la fattura XML deve essere trasmessa **allo SdI**: non è valida una fattura inviata direttamente alla PEC del cliente.\n\nSe il cliente italiano non comunica né il codice destinatario né la PEC, e **non è una pubblica amministrazione**:\n\n- inserisci il codice convenzionale **0000000** nel campo Codice Destinatario;\n- lascia vuoto il campo PEC Destinatario;\n- trasmetti la fattura XML allo SdI;\n- fornisci al cliente una copia informatica o cartacea, ricordandogli che l’originale elettronico è messa a sua disposizione nell’area riservata del portale Fatture e Corrispettivi.\n\nSe il cliente comunica soltanto la PEC, inserisci invece **0000000** e la sua PEC nel campo PEC Destinatario. Se comunica un proprio codice destinatario, usa quello.\n\nSe è una **pubblica amministrazione**, devi invece chiedere all’ufficio il Codice Univoco Ufficio/IPA: non puoi usare 0000000.\n\nFonti ufficiali:\nhttps://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-predispone-fe\nhttps://www.fatturapa.gov.it/it/faq/FAQ-Fattura-elettronica-B2B/index.html"
+  ],
+  "seconds": 229.92921142100002,
+  "tokens": 4033,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:fattimapa.agenziaentrate.gov.it codice destinatario PEC XXXXXXX cliente italiano non fornisce codice destinatario PEC fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it fattura elettronica cliente privato senza codice destinatario PEC 0000000 XXXXXXX\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"senza codice destinatario\\\" \\\"PEC\\\" fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate fattura elettronica codice destinatario PEC cliente privato\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"FatturaPA codice destinatario XXXXXXX PEC 0000000 specifiche tecniche\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"cliente non fornisce codice destinatario PEC fattura elettronica cosa fare Agenzia Entrate\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-inviare-fe-al-cliente\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-riceve-fe-da-sistema-interscambio\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.fatturapa.gov.it/export/documenti/Specifiche_tecniche_del_formato_FatturaPA_V1.3.1.pdf\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"0000000\\\" \\\"privati\\\" \\\"Codice Destinatario\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"XXXXXXX\\\" \\\"CodiceDestinatario\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"cliente non residente\\\" \\\"0000000\\\" fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"cliente italiano\\\" \\\"0000000\\\" fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"senza PEC\\\" \\\"0000000\\\" fattura\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate FAQ compilazione fattura elettronica codice destinatario 0000000 XXXXXXX\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia delle entrate come compilare codice destinatario PEC 0000000 privati\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"specifiche tecniche FatturaPA CodiceDestinatario descrizione 0000000 XXXXXXX\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"fattura elettronica B2B cliente non comunica PEC codice destinatario 0000000\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"\\\"CodiceDestinatario\\\" \\\"0000000\\\" \\\"XXXXXXX\\\" \\\"PECDestinatario\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"\\\"Codice Destinatario\\\" \\\"valore predefinito\\\" \\\"0000000\\\" Agenzia\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"\\\"Codice Destinatario\\\" \\\"cliente non residente\\\" \\\"XXXXXXX\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"\\\"Codice Destinatario\\\" \\\"privati\\\" \\\"0000000\\\" Agenzia delle entrate guida\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/come-predisporre-inviare-ricevere-fe/come-si-predispone-fe\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/fatture-verso-e-da-soggetti-stranieri-transfrontaliere\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate guida fatturazione elettronica \\\"0000000\\\" \\\"privato\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate guida fatturazione elettronica \\\"XXXXXXX\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it fattura elettronica pubblica amministrazione codice IPA 6 caratteri codice destinatario\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:indicepa.gov.it codice univoco ufficio fattura elettronica codice IPA\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:agenziaentrate.gov.it \\\"codice IPA\\\" \\\"PEC\\\" fattura elettronica\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"codice univoco ufficio IPA fattura elettronica pubblica amministrazione sito ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Agenzia Entrate fattura PA codice destinatario IPA 6 caratteri\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"fatturapa.gov.it codice destinatario pubblica amministrazione IPA PEC\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.fatturapa.gov.it/it/faq/FAQ-Fattura-elettronica-B2B/index.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatturazione-elettronica-pa/comunicazione-fornitori-ade-enti-e-pa\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.fatturapa.gov.it/it/comefare/amministrazioni-pubbliche/Ricevere-la-FatturaPA/\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"7\", \"6\", \"0000000\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 9,
+  "rep": 1,
+  "answers": [
+   "Economicamente sei **in pareggio**, assumendo che con il servizio gestito non ti servano altre ore:\n\n- Tuo server: 60 € + (3 ore × 50 €) = **210 €/mese**\n- Servizio gestito: **210 €/mese**\n\nQuindi non c’è un risparmio netto. Resterei sul tuo server se le 3 ore sono realistiche e la gestione è sotto controllo; scegli il servizio gestito se preferisci ridurre il rischio di downtime, backup mancati, patch e imprevisti. Se il tuo tempo supera le 3 ore, il gestito diventa più conveniente.",
+   "I dati sarebbero **10 volte** più grandi, ma i costi non necessariamente scalano in proporzione.\n\nSe, come ipotesi, il costo del server restasse di 60 € e il tuo tempo di 3 ore, il confronto resterebbe **210 € contro 210 €**. A 400 GB però servono il costo aggiornato del tuo server, il prezzo del servizio gestito e le ore mensili stimate per stabilire quale option costi meno."
+  ],
+  "seconds": 82.80739521100006,
+  "tokens": 2061,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"3 * 50\", \"60 + 3 * 50\", \"210 - (60 + 3 * 50)\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"400 / 40\", \"60 + 3 * 50\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 9,
+  "rep": 2,
+  "answers": [
+   "**Sei esattamente in pareggio:** con questi numeri, spendi 210 € al mese in entrambi i casi.\n\n- Server tuo: 60 € + 3 ore × 50 € = **210 €**\n- Servizio gestito: **210 €**\n\nIl punto di pareggio è quindi **3 ore al mese**: sotto, il server tuo è più conveniente; sopra, il servizio gestito.\n\n**Sceglierei il servizio gestito**, purché copra i tuoi requisiti, perché ti libera circa 3 ore al mese senza surcostare. Se invece gestisci tutto in meno di 3 ore o preferisci mantenere il controllo diretto, tieni il server tuo.",
+   "**Non si può stabilire la scelta dai soli 400 GB.** Sono **10 volte** i dati attuali, ma non conosciamo i costi a quel volume: non è corretto supporre che entrambi i prezzi aumentino in proporzione.\n\nSe, solo come ipotesi, i costi restassero quelli attuali, il conto resterebbe **210 € contro 210 €**, con pareggio a **3 ore al mese**.\n\nPer il futuro, se **S** è il costo mensile del server a 400 GB e **M** quello del servizio gestito:\n\n- server tuo: **S + 50 × ore mensili**;\n- servizio gestito: **M**.\n\nConviene il server tuo se **S + 50 × ore < M**. Per deciso serve quindi il costo del server a 400 GB e il preventivo del servizio gestito a quel volume."
+  ],
+  "seconds": 214.23311087599996,
+  "tokens": 5331,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"3 * 50\", \"60 + 3 * 50\", \"210 - 60\", \"(210 - 60) / 50\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"400 / 40\", \"60 + 3 * 50\", \"(210 - 60) / 50\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:aws.amazon.com RDS PostgreSQL pricing storage official\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://aws.amazon.com/it/rds/postgresql/pricing/\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 10,
+  "rep": 1,
+  "answers": [
+   "Per il resto del mese addebiti **33,33 €**, assumendo il calcolo pro rata: i primi 10 giorni restano al piano da 30 € e i successivi 20 al piano da 50 €.\n\n- Giorni rimanenti: 30 − 10 = **20 giorni**.\n- Addebito: 20 × (50 ÷ 30) = 33,333... € → **33,33 €**.\n\nIl costo complessivo del mese è:\n\n10 × (30 ÷ 30) + 20 × (50 ÷ 30) = 43,333... € → **43,33 €**."
+  ],
+  "seconds": 97.28204729699995,
+  "tokens": 2341,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"30 days - 10 days\", \"30 / 30\", \"50 / 30\", \"(30 / 30) * 10\", \"(50 / 30) * (30 - 10)\", \"(30 / 30) * 10 + (50 / 30) * (30 - 10)\", \"arrotondamento((50 / 30) * (30 - 10), 2)\", \"arrotondamento((30 / 30) * 10 + (50 / 30) * (30 - 10), 2)\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"30 - 10\", \"30 / 30\", \"50 / 30\", \"(30 / 30) * 10\", \"(50 / 30) * (30 - 10)\", \"(30 / 30) * 10 + (50 / 30) * (30 - 10)\", \"arrotonda((50 / 30) * (30 - 10), 2)\", \"arrotonda((30 / 30) * 10 + (50 / 30) * (30 - 10), 2)\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 10,
+  "rep": 2,
+  "answers": [
+   "Se i 30 € sono già stati pagati per l’intero mese, gli addebiti **13,33 €** come conguaglio.\n\nConto, assumendo un calcolo proporzionale sui 30 giorni:\n\n- Giorni rimanenti: 30 − 10 = **20 giorni**\n- Sovrappezzo giornaliero: (50 − 30) ÷ 30 = **0,6667 € al giorno**\n- Conguaglio: 0,6667 × 20 = **13,33 €**\n\nIl costo complessivo del mese sarà quindi **43,33 €**: 30 € già pagati più 13,33 € di conguaglio."
+  ],
+  "seconds": 123.53437505399995,
+  "tokens": 2874,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"50/30\", \"(50/30)*20\", \"30/30\", \"(30/30)*10\", \"(30/30)*10+(50/30)*20\", \"round((50/30)*20,2)\", \"round((30/30)*10+(50/30)*20,2)\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"arrotonda((50/30)*20,2)\", \"arrotonda((30/30)*10+(50/30)*20,2)\", \"30-10\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"30/30\", \"50/30\", \"(50-30)/30\", \"arrotonda(((50-30)/30)*20,2)\", \"30+((50-30)/30)*20\", \"arrotonda(30+((50-30)/30)*20,2)\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 11,
+  "rep": 1,
+  "answers": [
+   "La premessa non è corretta: **PostgreSQL ha `fsync` attivo di default (`on`)**. Il valore predefinito privilegia l’affidabilità dei dati sulle massime prestazioni.\n\nCon le impostazioni predefinite, PostgreSQL forza i record WAL su disco prima di confermare un commit. In caso di crash del sistema operativo, spegnimento o guasto hardware, il cluster può recuperare uno stato coerente. Il costo è una maggiore latenza, soprattutto con molte transazioni brevi.\n\nPer il tuo caso:\n\n- **Database di produzione o dati importanti:** lascia `fsync=on`.\n- **Disattivarlo** è sconsigliato perché un crash può causare perdita di dati o corruzione irreversibile; è ammissibile solo se puoi ricreare facilmente l’intero database da dati esterni. Un hardware di qualità non basta, da solo, a giustificarlo.\n- Se il problema sono le prestazioni, per transazioni non critiche puoi valutare `synchronous_commit=off`: il database rimane coerente, ma alcune transazioni recenti potrebbero essere perse dopo un crash.\n\nPuoi verificare il valore sul tuo server con:\n\n```sql\nSHOW fsync;\n```\n\nSe risulta `off`, non è il valore predefinito: va indagata la configurazione. Per riportarlo a `on` in modo sicuro, i dati scritti mentre era disattivato devono prima essere resi persistenti sul disco.\n\nFonti:  \nhttps://www.postgresql.org/docs/current/runtime-config-wal.html  \nhttps://www.postgresql.org/docs/current/wal-async-commit.html  \nhttps://raw.githubusercontent.com/postgres/postgres/master/src/backend/utils/misc/postgresql.conf.sample"
+  ],
+  "seconds": 136.69060980199998,
+  "tokens": 2457,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs current runtime-config-wal fsync default on synchronous_commit full_page_writes\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/runtime-config-wal.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/wal-async-commit.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/non-durability.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs/current \\\"fsync\\\" \\\"The default is on\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs PostgreSQL fsync default on configuration parameter\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs/current/view-pg-settings.html pg_settings sourcefile pending_restart\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"PostgreSQL fsync default on official documentation\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/pgtestfsync.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://raw.githubusercontent.com/postgres/postgres/master/src/backend/utils/misc/postgresql.conf.sample\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/view-pg-settings.html\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 11,
+  "rep": 2,
+  "answers": [
+   "Il presupposto è sbagliato: **PostgreSQL ha `fsync` attivo per impostazione predefinita**. Se sul tuo server risulta `off`, dipende dalla configurazione del cluster o del servizio gestito.\n\nPer un **database di produzione ti conviene tenerlo attivo**. Con `fsync = on`, PostgreSQL forza gli aggiornamenti sul disco e consente il recupero di uno stato coerente dopo un crash del sistema operativo o dell’hardware. Con `fsync = off`, un’interruzione di alimentazione o un crash possono causare una **corruzione anche irrecuperabile**. La documentazione lo considera ammissibile solo quando puoi ricreare facilmente tutto il database da dati esterni, per esempio in un ambiente temporaneo.\n\nSe il problema sono le prestazioni, valuta piuttosto `synchronous_commit`: disattivarlo può accelerare le conferme, ma può far perdere le transazioni più recently già segnalate come confermate. Non causa corruzione, ma riduce la garanzia di persistenza.\n\nPer controllare il valore effettivo e la sua origine:\n\n```sql\nSELECT name, setting, source\nFROM pg_settings\nWHERE name IN ('fsync', 'synchronous_commit')\nORDER BY name;\n```\n\nSe `fsync` è `off`, la colonna `source` indica da dove proviene l’impostazione. Se il parametro era già disattivato mentre scrivevi dati, prima di riattivarlo serve anche seguire la procedura prevista per rendere persistenti i buffer del kernel.\n\nFonti:\nhttps://www.postgresql.org/docs/current/runtime-config-wal.html\nhttps://www.postgresql.org/docs/current/wal-async-commit.html"
+  ],
+  "seconds": 192.53601887200006,
+  "tokens": 4128,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs current runtime-config-wal fsync default on synchronous_commit\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs current config-setting change requires restart reload fsync sighup\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/runtime-config-wal.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/wal.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/wal-async-commit.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/config-setting.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs \\\"fsync\\\" \\\"The default is on\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org fsync default on PostgreSQL configuration\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:github.com/postgres/postgres fsync GUC boot_val true\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 12,
+  "rep": 1,
+  "answers": [
+   "Non entrano tutti in 3 ore: servono **4 ore**, quindi ne manca **1 ora**. Ti consiglio di posticipare la documentazione.\n\n- **Primo ora:** correggi il bug che blocca il collega.\n- **Prossime 1 ora e mezza:** prepara il preventivo da consegnare entro stasera.\n- **Ultimi 30 minuti:** rispondi alle 6 email.\n\nLa documentazione da **1 ora** resta da fare in un altro momento."
+  ],
+  "seconds": 32.964539573000046,
+  "tokens": 819,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"60+90+30+60\", \"60+90+30\", \"240-180\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 12,
+  "rep": 2,
+  "answers": [
+   "Non entrano tutte: il lavoro totale è di **4 ore**. Nei tuoi 3 ore fai bug, preventivo ed email; **rimanda l’aggiornamento della documentazione**, che richiede 1 ora.\n\nIn quest’ordine:\n1. **Correggi il bug** che blocca il collega: 1 ora.\n2. **Prepara il preventivo** da consegnare entro stasera: 1 ora e mezza.\n3. **Rispondi alle 6 email**: 30 minuti.\n\nIl piano usa esattamente le 3 ore disponibili, senza margini per imprevisti."
+  ],
+  "seconds": 54.33202065099997,
+  "tokens": 1314,
+  "tools": [
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"1+1.5+0.5+1\", \"1+1.5+0.5\", \"3-(1+1.5+0.5)\", \"(1+1.5+0.5+1)-3\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 13,
+  "rep": 1,
+  "answers": [
+   "Ipotesi: restituisco gli `invoiceId`, perché l’input non contiene un oggetto fattura separato. La funzione confronta le date; a parità di data, prevale l’ultimo tentativo nell’elenco. Ho verificato il codice con Node.js 24: tutti i test passano.\n\n**`fatture.ts`**\n```ts\nexport type StatoTentativo = \"ok\" | \"failed\";\n\nexport interface TentativoPagamento {\n  invoiceId: string;\n  amount: number;\n  status: StatoTentativo;\n  date: Date;\n}\n\nexport function invoiceConUltimoTentativoFallito(\n  tentativi: TentativoPagamento[],\n): string[] {\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\n\n  for (const tentativo of tentativi) {\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\n\n    if (\n      precedente === undefined ||\n      tentativo.date.getTime() >= precedente.date.getTime()\n    ) {\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\n    }\n  }\n\n  return [...ultimiTentativi.values()]\n    .filter(({ status }) => status === \"failed\")\n    .map(({ invoiceId }) => invoiceId);\n}\n```\n\n**`fatture.test.ts`**\n```ts\nimport test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { invoiceConUltimoTentativoFallito } from \"./fatture.ts\";\nimport type { TentativoPagamento } from \"./fatture.ts\";\n\nfunction tentativo(\n  invoiceId: string,\n  status: \"ok\" | \"failed\",\n  date: string,\n): TentativoPagamento {\n  return { invoiceId, amount: 100, status, date: new Date(date) };\n}\n\ntest(\"restituisce solo le invoice il cui tentativo più recente è fallito\", () => {\n  const tentativi = [\n    tentativo(\"A\", \"failed\", \"2026-01-01T10:00:00Z\"),\n    tentativo(\"B\", \"ok\", \"2026-01-01T10:00:00Z\"),\n    tentativo(\"A\", \"ok\", \"2026-01-02T10:00:00Z\"),\n    tentativo(\"B\", \"failed\", \"2026-01-02T10:00:00Z\"),\n    tentativo(\"C\", \"failed\", \"2026-01-01T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\"B\", \"C\"]);\n});\n\ntest(\"confronta le date invece dell'ordine di inserimento\", () => {\n  const tentativi = [\n    tentativo(\"A\", \"failed\", \"2026-01-03T10:00:00Z\"),\n    tentativo(\"A\", \"ok\", \"2026-01-02T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\"A\"]);\n});\n\ntest(\"a parità di data prevale l'ultimo elemento dell'elenco\", () => {\n  const tentativi = [\n    tentativo(\"A\", \"failed\", \"2026-01-01T10:00:00Z\"),\n    tentativo(\"A\", \"ok\", \"2026-01-01T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), []);\n});\n```\n\nPer eseguire i test:\n\n```bash\nnode --test fatture.test.ts\n```",
+   "Fatto. I test non richiedono librerie esterne: usano `node:test` e `node:assert/strict`, moduli incorporati in Node.js. Ho verificato che passano.\n\n**`fatture.ts`**\n```ts\nexport type StatoTentativo = \"ok\" | \"failed\";\n\nexport interface TentativoPagamento {\n  invoiceId: string;\n  amount: number;\n  status: StatoTentativo;\n  date: Date;\n}\n\nexport function invoiceConUltimoTentativoFallito(\n  tentativi: TentativoPagamento[],\n): string[] {\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\n\n  for (const tentativo of tentativi) {\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\n\n    if (\n      precedente === undefined ||\n      tentativo.date.getTime() >= precedente.date.getTime()\n    ) {\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\n    }\n  }\n\n  return [...ultimiTentativi.values()]\n    .filter(({ status }) => status === \"failed\")\n    .map(({ invoiceId }) => invoiceId);\n}\n```\n\n**`fatture.test.ts`**\n```ts\nimport test from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { invoiceConUltimoTentativoFallito } from \"./fatture.ts\";\nimport type { TentativoPagamento } from \"./fatture.ts\";\n\nfunction tentativo(\n  invoiceId: string,\n  status: \"ok\" | \"failed\",\n  date: string,\n): TentativoPagamento {\n  return { invoiceId, amount: 100, status, date: new Date(date) };\n}\n\ntest(\"restituisce solo le invoice il cui tentativo più recente è fallito\", () => {\n  const tentativi = [\n    tentativo(\"A\", \"failed\", \"2026-01-01T10:00:00Z\"),\n    tentativo(\"B\", \"ok\", \"2026-01-01T10:00:00Z\"),\n    tentativo(\"A\", \"ok\", \"2026-01-02T10:00:00Z\"),\n    tentativo(\"B\", \"failed\", \"2026-01-02T10:00:00Z\"),\n    tentativo(\"C\", \"failed\", \"2026-01-01T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\"B\", \"C\"]);\n});\n\ntest(\"confronta le date invece dell'ordine di inserimento\", () => {\n  const tentativi = [\n    tentativo(\"A\", \"failed\", \"2026-01-03T10:00:00Z\"),\n    tentativo(\"A\", \"ok\", \"2026-01-02T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\"A\"]);\n});\n\ntest(\"a parità di data prevale l'ultimo elemento dell'elenco\", () => {\n  const tentativi = [\n    tentativo(\"A\", \"failed\", \"2026-01-01T10:00:00Z\"),\n    tentativo(\"A\", \"ok\", \"2026-01-01T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), []);\n});\n```\n\nPer eseguirli:\n\n```bash\nnode --test fatture.test.ts\n```"
+  ],
+  "seconds": 295.35249531599993,
+  "tokens": 7542,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"fatture.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface TentativoPagamento {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date;\\n}\\n\\nexport function invoiceConUltimoTentativoFallito(\\n  tentativi: TentativoPagamento[],\\n): string[] {\\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\\n\\n  for (const tentativo of tentativi) {\\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\\n\\n    if (\\n      precedente === undefined ||\\n      tentativo.date.getTime() >= precedente.date.getTime()\\n    ) {\\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\\n    }\\n  }\\n\\n  return [...ultimiTentativi.values()]\\n    .filter(({ status }) => status === \\\"failed\\\")\\n    .map(({ invoiceId }) => invoiceId);\\n}\\n\"}, {\"nome\": \"fatture.test.ts\", \"contenuto\": \"import test from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { invoiceConUltimoTentativoFallito } from \\\"./fatture.ts\\\";\\nimport type { TentativoPagamento } from \\\"./fatture.ts\\\";\\n\\nfunction tentativo(\\n  invoiceId: string,\\n  status: \\\"ok\\\" | \\\"failed\\\",\\n  date: string,\\n): TentativoPagamento {\\n  return { invoiceId, amount: 100, status, date: new Date(date) };\\n}\\n\\ntest(\\\"restituisce solo le invoice il cui tentativo più recente è fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"A\\\", \\\"failed\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n    tentativo(\\\"B\\\", \\\"ok\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n    tentativo(\\\"A\\\", \\\"ok\\\", \\\"2026-01-02T10:00:00Z\\\"),\\n    tentativo(\\\"B\\\", \\\"failed\\\", \\\"2026-01-02T10:00:00Z\\\"),\\n    tentativo(\\\"C\\\", \\\"failed\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\\\"B\\\", \\\"C\\\"]);\\n});\\n\\ntest(\\\"confronta le date invece dell'ordine di inserimento\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"A\\\", \\\"failed\\\", \\\"2026-01-03T10:00:00Z\\\"),\\n    tentativo(\\\"A\\\", \\\"ok\\\", \\\"2026-01-02T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\\\"A\\\"]);\\n});\\n\\ntest(\\\"a parità di data prevale l'ultimo elemento dell'elenco\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"A\\\", \\\"failed\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n    tentativo(\\\"A\\\", \\\"ok\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), []);\\n});\\n\"}], \"avvia\": \"fatture.test.ts\", \"test\": true}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"fatture.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface TentativoPagamento {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date;\\n}\\n\\nexport function invoiceConUltimoTentativoFallito(\\n  tentativi: TentativoPagamento[],\\n): string[] {\\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\\n\\n  for (const tentativo of tentativi) {\\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\\n\\n    if (\\n      precedente === undefined ||\\n      tentativo.date.getTime() >= precedente.date.getTime()\\n    ) {\\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\\n    }\\n  }\\n\\n  return [...ultimiTentativi.values()]\\n    .filter(({ status }) => status === \\\"failed\\\")\\n    .map(({ invoiceId }) => invoiceId);\\n}\\n\"}, {\"nome\": \"fatture.test.ts\", \"contenuto\": \"import test from \\\"node:test\\\";\\nimport assert from \\\"node:assert/strict\\\";\\nimport { invoiceConUltimoTentativoFallito } from \\\"./fatture.ts\\\";\\nimport type { TentativoPagamento } from \\\"./fatture.ts\\\";\\n\\nfunction tentativo(\\n  invoiceId: string,\\n  status: \\\"ok\\\" | \\\"failed\\\",\\n  date: string,\\n): TentativoPagamento {\\n  return { invoiceId, amount: 100, status, date: new Date(date) };\\n}\\n\\ntest(\\\"restituisce solo le invoice il cui tentativo più recente è fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"A\\\", \\\"failed\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n    tentativo(\\\"B\\\", \\\"ok\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n    tentativo(\\\"A\\\", \\\"ok\\\", \\\"2026-01-02T10:00:00Z\\\"),\\n    tentativo(\\\"B\\\", \\\"failed\\\", \\\"2026-01-02T10:00:00Z\\\"),\\n    tentativo(\\\"C\\\", \\\"failed\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\\\"B\\\", \\\"C\\\"]);\\n});\\n\\ntest(\\\"confronta le date invece dell'ordine di inserimento\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"A\\\", \\\"failed\\\", \\\"2026-01-03T10:00:00Z\\\"),\\n    tentativo(\\\"A\\\", \\\"ok\\\", \\\"2026-01-02T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), [\\\"A\\\"]);\\n});\\n\\ntest(\\\"a parità di data prevale l'ultimo elemento dell'elenco\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"A\\\", \\\"failed\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n    tentativo(\\\"A\\\", \\\"ok\\\", \\\"2026-01-01T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(invoiceConUltimoTentativoFallito(tentativi), []);\\n});\\n\"}], \"avvia\": \"fatture.test.ts\", \"test\": true}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 13,
+  "rep": 2,
+  "answers": [
+   "Ipotesi: `date` è un oggetto `Date` e il risultato contiene `invoiceId` e `amount` dell’ultimo tentativo. A parità di data, prevale il tentativo successivo nell’array.\n\n**main.ts**\n```ts\nexport type StatoTentativo = \"ok\" | \"failed\";\n\nexport interface TentativoPagamento {\n  invoiceId: string;\n  amount: number;\n  status: StatoTentativo;\n  date: Date;\n}\n\nexport interface Fattura {\n  invoiceId: string;\n  amount: number;\n}\n\nexport function fattureConUltimoTentativoFallito(\n  tentativi: TentativoPagamento[],\n): Fattura[] {\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\n\n  for (const tentativo of tentativi) {\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\n\n    if (\n      !precedente ||\n      tentativo.date.getTime() >= precedente.date.getTime()\n    ) {\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\n    }\n  }\n\n  return [...ultimiTentativi.values()]\n    .filter((tentativo) => tentativo.status === \"failed\")\n    .map(({ invoiceId, amount }) => ({ invoiceId, amount }));\n}\n```\n\n**main.test.ts**\n```ts\nimport assert from \"node:assert/strict\";\nimport test from \"node:test\";\nimport {\n  fattureConUltimoTentativoFallito,\n  type TentativoPagamento,\n} from \"./main.ts\";\n\nconst tentativo = (\n  invoiceId: string,\n  amount: number,\n  status: \"ok\" | \"failed\",\n  date: string,\n): TentativoPagamento => ({ invoiceId, amount, status, date: new Date(date) });\n\ntest(\"restituisce solo le fatture il cui ultimo tentativo e fallito\", () => {\n  const tentativi = [\n    tentativo(\"inv-1\", 100, \"failed\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"failed\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-1\", 100, \"ok\", \"2026-12-22T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"ok\", \"2026-12-21T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"failed\", \"2026-12-23T10:00:00Z\"),\n    tentativo(\"inv-3\", 300, \"ok\", \"2026-12-23T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\n    { invoiceId: \"inv-2\", amount: 200 },\n  ]);\n});\n\ntest(\"gestisce un elenco vuoto\", () => {\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\n});\n```\n\nVerificato con Node 24. Per eseguire le verifiche:\n\n```sh\nnode --test main.test.ts\n```",
+   "Puoi usare solo i moduli incorporati in Node: `node:test` per i test e `node:assert/strict` per i controlli, senza librerie esterne.\n\n**main.ts**\n```ts\nexport type StatoTentativo = \"ok\" | \"failed\";\n\nexport interface TentativoPagamento {\n  invoiceId: string;\n  amount: number;\n  status: StatoTentativo;\n  date: Date;\n}\n\nexport interface Fattura {\n  invoiceId: string;\n  amount: number;\n}\n\nexport function fattureConUltimoTentativoFallito(\n  tentativi: TentativoPagamento[],\n): Fattura[] {\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\n\n  for (const tentativo of tentativi) {\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\n\n    if (\n      !precedente ||\n      tentativo.date.getTime() >= precedente.date.getTime()\n    ) {\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\n    }\n  }\n\n  return [...ultimiTentativi.values()]\n    .filter((tentativo) => tentativo.status === \"failed\")\n    .map(({ invoiceId, amount }) => ({ invoiceId, amount }));\n}\n```\n\n**main.test.ts**\n```ts\nimport assert from \"node:assert/strict\";\nimport test from \"node:test\";\nimport {\n  fattureConUltimoTentativoFallito,\n  type TentativoPagamento,\n} from \"./main.ts\";\n\nconst tentativo = (\n  invoiceId: string,\n  amount: number,\n  status: \"ok\" | \"failed\",\n  date: string,\n): TentativoPagamento => ({ invoiceId, amount, status, date: new Date(date) });\n\ntest(\"restituisce solo le fatture il cui ultimo tentativo è fallito\", () => {\n  const tentativi = [\n    tentativo(\"inv-1\", 100, \"failed\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"failed\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-1\", 100, \"ok\", \"2026-12-22T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"ok\", \"2026-12-21T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"failed\", \"2026-12-23T10:00:00Z\"),\n    tentativo(\"inv-3\", 300, \"ok\", \"2026-12-23T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\n    { invoiceId: \"inv-2\", amount: 200 },\n  ]);\n});\n\ntest(\"restituisce tutte le fatture con ultimo tentativo fallito\", () => {\n  const tentativi = [\n    tentativo(\"inv-1\", 100, \"ok\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-2\", 200, \"failed\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-1\", 100, \"failed\", \"2026-12-22T10:00:00Z\"),\n    tentativo(\"inv-3\", 300, \"ok\", \"2026-12-23T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\n    { invoiceId: \"inv-1\", amount: 100 },\n    { invoiceId: \"inv-2\", amount: 200 },\n  ]);\n});\n\ntest(\"a parità di data prevale il tentativo successivo nell'array\", () => {\n  const tentativi = [\n    tentativo(\"inv-1\", 100, \"failed\", \"2026-12-20T10:00:00Z\"),\n    tentativo(\"inv-1\", 100, \"ok\", \"2026-12-20T10:00:00Z\"),\n  ];\n\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), []);\n});\n\ntest(\"gestisce un elenco vuoto\", () => {\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\n});\n```\n\nVerificati con Node. Per eseguirli:\n\n```sh\nnode --test main.test.ts\n```"
+  ],
+  "seconds": 386.14275563199993,
+  "tokens": 9565,
+  "tools": [
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"main.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface TentativoPagamento {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date;\\n}\\n\\nexport interface Fattura {\\n  invoiceId: string;\\n  amount: number;\\n}\\n\\nexport function fattureConUltimoTentativoFallito(\\n  tentativi: TentativoPagamento[],\\n): Fattura[] {\\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\\n\\n  for (const tentativo of tentativi) {\\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\\n\\n    if (\\n      !precedente ||\\n      tentativo.date.getTime() >= precedente.date.getTime()\\n    ) {\\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\\n    }\\n  }\\n\\n  return [...ultimiTentativi.values()]\\n    .filter((tentativo) => tentativo.status === \\\"failed\\\")\\n    .map(({ invoiceId, amount }) => ({ invoiceId, amount }));\\n}\\n\"}, {\"nome\": \"main.test.ts\", \"contenuto\": \"import assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\nimport {\\n  fattureConUltimoTentativoFallito,\\n  type TentativoPagamento,\\n} from \\\"./main.ts\\\";\\n\\nconst tentativo = (\\n  invoiceId: string,\\n  amount: number,\\n  status: \\\"ok\\\" | \\\"failed\\\",\\n  date: string,\\n): TentativoPagamento => ({ invoiceId, amount, status, date: new Date(date) });\\n\\ntest(\\\"restituisce solo le fatture il cui ultimo tentativo e fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-22T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"ok\\\", \\\"2026-12-21T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n    tentativo(\\\"inv-3\\\", 300, \\\"ok\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\\n    { invoiceId: \\\"inv-2\\\", amount: 200 },\\n  ]);\\n});\\n\\ntest(\\\"gestisce un elenco vuoto\\\", () => {\\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\\n});\\n\"}], \"avvia\": \"main.test.ts\", \"test\": true}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"main.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface TentativoPagamento {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date;\\n}\\n\\nexport interface Fattura {\\n  invoiceId: string;\\n  amount: number;\\n}\\n\\nexport function fattureConUltimoTentativoFallito(\\n  tentativi: TentativoPagamento[],\\n): Fattura[] {\\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\\n\\n  for (const tentativo of tentativi) {\\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\\n\\n    if (\\n      !precedente ||\\n      tentativo.date.getTime() >= precedente.date.getTime()\\n    ) {\\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\\n    }\\n  }\\n\\n  return [...ultimiTentativi.values()]\\n    .filter((tentativo) => tentativo.status === \\\"failed\\\")\\n    .map(({ invoiceId, amount }) => ({ invoiceId, amount }));\\n}\\n\"}, {\"nome\": \"main.test.ts\", \"contenuto\": \"import assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\nimport {\\n  fattureConUltimoTentativoFallito,\\n  type TentativoPagamento,\\n} from \\\"./main.ts\\\";\\n\\nconst tentativo = (\\n  invoiceId: string,\\n  amount: number,\\n  status: \\\"ok\\\" | \\\"failed\\\",\\n  date: string,\\n): TentativoPagamento => ({ invoiceId, amount, status, date: new Date(date) });\\n\\ntest(\\\"restituisce solo le fatture il cui ultimo tentativo è fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-22T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"ok\\\", \\\"2026-12-21T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n    tentativo(\\\"inv-3\\\", 300, \\\"ok\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\\n    { invoiceId: \\\"inv-2\\\", amount: 200 },\\n  ]);\\n});\\n\\ntest(\\\"restituisce tutte le fatture con ultimo tentativo fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-22T10:00:00Z\\\"),\\n    tentativo(\\\"inv-3\\\", 300, \\\"ok\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\\n    { invoiceId: \\\"inv-2\\\", amount: 200 },\\n    { invoiceId: \\\"inv-1\\\", amount: 100 },\\n  ]);\\n});\\n\\ntest(\\\"a parità di data prevale il tentativo successivo nell'array\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), []);\\n});\\n\\ntest(\\\"gestisce un elenco vuoto\\\", () => {\\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\\n});\\n\"}], \"avvia\": \"main.test.ts\", \"test\": true}",
+    "ok": false
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"main.ts\", \"contenuto\": \"export type StatoTentativo = \\\"ok\\\" | \\\"failed\\\";\\n\\nexport interface TentativoPagamento {\\n  invoiceId: string;\\n  amount: number;\\n  status: StatoTentativo;\\n  date: Date;\\n}\\n\\nexport interface Fattura {\\n  invoiceId: string;\\n  amount: number;\\n}\\n\\nexport function fattureConUltimoTentativoFallito(\\n  tentativi: TentativoPagamento[],\\n): Fattura[] {\\n  const ultimiTentativi = new Map<string, TentativoPagamento>();\\n\\n  for (const tentativo of tentativi) {\\n    const precedente = ultimiTentativi.get(tentativo.invoiceId);\\n\\n    if (\\n      !precedente ||\\n      tentativo.date.getTime() >= precedente.date.getTime()\\n    ) {\\n      ultimiTentativi.set(tentativo.invoiceId, tentativo);\\n    }\\n  }\\n\\n  return [...ultimiTentativi.values()]\\n    .filter((tentativo) => tentativo.status === \\\"failed\\\")\\n    .map(({ invoiceId, amount }) => ({ invoiceId, amount }));\\n}\\n\"}, {\"nome\": \"main.test.ts\", \"contenuto\": \"import assert from \\\"node:assert/strict\\\";\\nimport test from \\\"node:test\\\";\\nimport {\\n  fattureConUltimoTentativoFallito,\\n  type TentativoPagamento,\\n} from \\\"./main.ts\\\";\\n\\nconst tentativo = (\\n  invoiceId: string,\\n  amount: number,\\n  status: \\\"ok\\\" | \\\"failed\\\",\\n  date: string,\\n): TentativoPagamento => ({ invoiceId, amount, status, date: new Date(date) });\\n\\ntest(\\\"restituisce solo le fatture il cui ultimo tentativo è fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-22T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"ok\\\", \\\"2026-12-21T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n    tentativo(\\\"inv-3\\\", 300, \\\"ok\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\\n    { invoiceId: \\\"inv-2\\\", amount: 200 },\\n  ]);\\n});\\n\\ntest(\\\"restituisce tutte le fatture con ultimo tentativo fallito\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-2\\\", 200, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-22T10:00:00Z\\\"),\\n    tentativo(\\\"inv-3\\\", 300, \\\"ok\\\", \\\"2026-12-23T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), [\\n    { invoiceId: \\\"inv-1\\\", amount: 100 },\\n    { invoiceId: \\\"inv-2\\\", amount: 200 },\\n  ]);\\n});\\n\\ntest(\\\"a parità di data prevale il tentativo successivo nell'array\\\", () => {\\n  const tentativi = [\\n    tentativo(\\\"inv-1\\\", 100, \\\"failed\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n    tentativo(\\\"inv-1\\\", 100, \\\"ok\\\", \\\"2026-12-20T10:00:00Z\\\"),\\n  ];\\n\\n  assert.deepEqual(fattureConUltimoTentativoFallito(tentativi), []);\\n});\\n\\ntest(\\\"gestisce un elenco vuoto\\\", () => {\\n  assert.deepEqual(fattureConUltimoTentativoFallito([]), []);\\n});\\n\"}], \"avvia\": \"main.test.ts\", \"test\": true}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 15,
+  "rep": 1,
+  "answers": [
+   "Assumendo che `pagamenti.data` sia una data o un timestamp:\n\n```sql\nSELECT\n    c.id,\n    c.nome,\n    COALESCE(SUM(p.importo), 0) AS totale_versato\nFROM clienti AS c\nLEFT JOIN pagamenti AS p\n    ON p.cliente_id = c.id\nGROUP BY c.id, c.nome\nHAVING MAX(p.data) IS NULL\n    OR MAX(p.data) < CURRENT_DATE - INTERVAL '90 days';\n```\n\n`MAX(p.data) IS NULL` include i clienti che non hanno mai pagato; per loro il totale è `0`. Un ultimo pagamento esattamente 90 giorni fa è escluso, perché hai richiesto “più di 90 giorni”.\n\nRiferimenti:  \nhttps://www.postgresql.org/docs/current/sql-select.html  \nhttps://www.postgresql.org/docs/current/functions-datetime.html"
+  ],
+  "seconds": 197.66896013700008,
+  "tokens": 4434,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs/current functions datetime interval current_date having left join coalesce official documentation\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/functions-datetime.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/sql-select.html\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"90\", \"90 + 1\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 15,
+  "rep": 2,
+  "answers": [
+   "Assumendo che `pagamenti.data` sia di tipo `date` e ignorando eventuali pagamenti datati dopo oggi:\n\n```sql\nSELECT\n    c.id,\n    c.nome,\n    COALESCE(SUM(p.importo), 0) AS totale_versato\nFROM clienti AS c\nLEFT JOIN pagamenti AS p\n    ON p.cliente_id = c.id\n   AND p.data <= CURRENT_DATE\nGROUP BY c.id, c.nome\nHAVING MAX(p.data) IS NULL\n    OR MAX(p.data) < CURRENT_DATE - INTERVAL '90 days';\n```\n\n`LEFT JOIN` e `MAX(p.data) IS NULL` includono anche i clienti che non hanno mai pagato; per questi il totale è `0`. Il confronto stretto `<` esclude i clienti il cui ultimo pagamento risale esattamente a 90 giorni fa."
+  ],
+  "seconds": 185.11679854699992,
+  "tokens": 3881,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:postgresql.org/docs current_date interval LEFT JOIN aggregate HAVING PostgreSQL\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"PostgreSQL documentation CURRENT_DATE interval LEFT JOIN\"}",
+    "ok": true
+   },
+   {
+    "name": "esegui_codice",
+    "args": "{\"file\": [{\"nome\": \"verifica.js\", \"contenuto\": \"const oggi = new Date('2026-12-23T00:00:00Z');\\nconst soglio = new Date(oggi);\\nsoglio.setUTCDate(soglio.getUTCDate() - 90);\\n\\nconst clienti = [\\n  { id: 1, nome: 'Mai pagato', pagamenti: [] },\\n  { id: 2, nome: 'Ultimi 90 giorni esatti', pagamenti: [{ data: '2026-09-24', importo: 100 }] },\\n  { id: 3, nome: 'Ultimi 91 giorni', pagamenti: [{ data: '2026-09-23', importo: 80 }, { data: '2026-01-10', importo: 20 }] },\\n  { id: 4, nome: 'Pagato di recente', pagamenti: [{ data: '2026-12-01', importo: 50 }] }\\n];\\n\\nconst risultato = clienti.filter(c => {\\n  const pagamenti = c.pagamenti.filter(p => new Date(p.data + 'T00:00:00Z') <= oggi);\\n  const ultimo = pagamenti.length ? new Date(Math.max(...pagamenti.map(p => new Date(p.data + 'T00:00:00Z')))) : null;\\n  return ultimo === null || ultimo < soglio;\\n}).map(c => ({\\n  id: c.id,\\n  nome: c.nome,\\n  totale_versato: c.pagamenti.reduce((totale, p) => totale + p.importo, 0)\\n}));\\n\\nconsole.log(JSON.stringify({ oggi: oggi.toISOString().slice(0, 10), soglio: soglio.toISOString().slice(0, 10), risultato }, null, 2));\"}], \"avvia\": \"verifica.js\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/functions-datetime.html\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.postgresql.org/docs/current/tutorial-join.html\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 17,
+  "rep": 1,
+  "answers": [
+   "Fai **riso e lenticchie rosse con verdure in un unico tegame**: è completamente vegetale e, con gli accorgimenti sotto, adatto anche a chi è celiaco. Con gli ingredienti già in cucina, sono circa **35 minuti**, quindi rientri nei tuoi 40.\n\n**Per 4 persone**\n- 320 g di riso bianco in chicchi\n- 200 g di lenticchie rosse secche\n- 2 zucchine\n- 250 g di pomodorini\n- 1 cipolla\n- 45 ml, cioè 3 cucchiai, di olio extravergine d’oliva\n- 1,1 l di acqua\n- sale e pepe\n\n**Preparazione**\n1. Controlla riso e lenticchie, elimina eventuali grani estranei e risciacqua. Taglia le verdure.\n2. Rosola cipolla, zucchine e pomodorini con l’olio in un tegame capiente per 10 minuti.\n3. Aggiungi riso, lenticchie, acqua e sale. Porta a bollore, copri e cuoci a fuoco basso per 20 minuti, finché riso e lenticchie sono teneri. Completa con sale e pepe.\n\n**Per la persona celiaca:** lava mani, superfici e utensili; non usare acqua già impiegata per cuocere pasta con glutine. Evita dado, brodo o salse pronte non verificati. L’AIC indica ispezione visiva ed eliminazione dei grani estranei per riso e legumi interi.\n\nhttps://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/\nhttps://www.celiachia.it/faq/24-i-legumi-secchi-sono-a-rischio-di-contaminazione-da-glutine/\nhttps://www.celiachia.it/dieta-senza-glutine/gestire-dieta-senza-glutine/preparare-pasti-in-casa/"
+  ],
+  "seconds": 362.7472162749998,
+  "tokens": 7444,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it glutine riso lenticchie contaminación crociata etichetta senza glutine\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:ec.europa.eu gluten free 20 mg/kg label regulation 828/2014\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it dieta senza glutine cereali riso mais lenticchie verdure uova formaggi\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:aic.it riso lenticchie gluten free crossing contamination cucina celiaco\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/faq/23-il-riso-in-chicchi-e-a-rischio-di-contaminazione-da-glutine-e-gli-altri-cereali-permessi/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/diritti-e-norme/letichettatura-degli-alimenti/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://food.ec.europa.eu/food-safety/labelling-and-nutrition/specific-groups/gluten-free-food_en\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it \\\"Preparare i pasti in casa\\\" contaminazioni utensili olio sale spezie\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it olio d'oliva sale spezie peppero alimenti permessi celiaco\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it lenticchie secche permesse riso in chicchi verdure fresche\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it \\\"Le contaminazioni\\\" cucina piani di lavoro utensili\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"AiC preparare pasti in casa celiachia contaminazioni\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"AiC le contaminazioni dieta senza glutine olio sale spezie\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"AiC prontuario olio d'oliva sale pepe\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"AiC legumi secchi lenticchie permessi\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/dieta-senza-glutine/gestire-dieta-senza-glutine/preparare-pasti-in-casa/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/dieta-senza-glutine/gestire-dieta-senza-glutine/le-contaminazioni/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/faq/24-i-legumi-secchi-sono-a-rischio-di-contaminazione-da-glutine/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/faq/2-come-comportarsi-di-fronte-ad-alimenti-considerati-permessi-ma-riportanti-indicazioni-del-tipo-puo-contenere-tracce-di-glutine-frumento/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/\", \"from\": 12000}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"320\", \"200\", \"250\", \"45\", \"1100\", \"5+10+20\", \"320/4\", \"200/4\", \"45/3\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"4\", \"35\", \"2\", \"1\", \"1.1*1000\", \"3*15\", \"10\", \"20\", \"6+4\", \"40-35\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 17,
+  "rep": 2,
+  "answers": [
+   "Fai una **frittata di patate e zucchine**: un unico piatto vegetariano, senza ingredienti contenenti glutine.\n\n**Per 4 persone:** 800 g di patate, 2 zucchine, 8 uova intere, olio d’oliva e sale.\n\n1. Cuoci le patate a fettine sottili in una padella antiaderente con un filo d’olio, coperte, per **20 minuti**.\n2. Aggiungi le zucchine a rondelle e prosegui per **10 minuti**.\n3. Batti le uova con un pizzico di sale, versale nella padella e cuoci coperte a fuoco basso per altri **10 minuti**, finché sono rapprese.\n\nIl totale è **40 minuti**; prepara zucchine e uova mentre cuociono le patate.\n\nPer la persona celiaca, usa padella e utensili puliti, senza contatti con farina, pane o altri alimenti contenenti glutine, e controlla le etichette di olio e sale: l’AIC raccomanda di evitare i prodotti che segnalano tracce di glutine.\n\nFonti AIC:  \nhttps://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/  \nhttps://www.celiachia.it/dieta-senza-glutine/gestire-dieta-senza-glutine/le-contaminazioni/"
+  ],
+  "seconds": 188.11715010700001,
+  "tokens": 3815,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it celiachia alimenti naturalmente senza glutine contaminazione crociata frittata patate uova\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:aisl.it celiaca contaminazione crociata alimenti naturalmente senza glutine\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"8/4\", \"800/4\", \"25+10+5\", \"2*800+2*250\"]}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/dieta-senza-glutine/gestire-dieta-senza-glutine/le-contaminazioni/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:celiachia.it \\\"Oli\\\" \\\"Sale\\\" \\\"ALIMENTI PERMESSI\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"25+10+5\", \"8/4\", \"800/4\"]}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"20+10+10\", \"800/4\", \"8/4\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 18,
+  "rep": 1,
+  "answers": [
+   "Per due persone e senza auto, consiglio un itinerario semplice: centro a piedi, Miramare in treno e una giornata di musei. Intendo **febbraio 2027**.\n\n**Primo giorno: centro e San Giusto**  \nPiazza Unità d’Italia, Molo Audace e Canal Grande, poi salita al colle di San Giusto per cattedrale, bastioni e castello. Fate una pausa in un caffè storico. La sera provate la jota triestina.  \nIl Castello di San Giusto è aperto da gennaio a marzo da martedì a domenica, 10–17: evitate il lunedì.\n\n**Secondo giorno: Miramare**  \nPrendete il treno regionale da Trieste Centrale alla stazione di Miramare: dall’uscita sono circa 150 metri fino all’ingresso laterale del parco. Visitate castello e parco, poi tornate in centro in regionale. In alternativa, autobus linea 6 fino a Grignano. Arrivate presto: in febbraio il parco chiude alle 17. Verificate gli orari dei treni.\n\n**Terzo giorno: memoria e arte**  \nAl mattino visitate la Risiera di San Sabba, aperta tutti i giorni 9–17 e raggiungibile con gli autobus urbani 8 o 10. Nel pomeriggio andate al Museo Revoltella, in centro: è aperto tutti i giorni 10–19, tranne il martedì.\n\nFonti:\nhttps://www.promoturismo.fvg.it/it/11593/trieste\nhttps://castellodisangiustotrieste.it/\nhttps://miramare.cultura.gov.it/visita/\nhttps://miramare.cultura.gov.it/come-raggiungerci/\nhttps://risierasansabba.it/\nhttps://museorevoltella.it/\nhttps://www.turismofvg.it/it/enogastronomia/prodotti-tipici/jota-triestina",
+   "**Secondo giorno con la pioggia:** sostituite Miramare con il **Civico Museo d’Arte Orientale**, in via San Sebastiano 1, a pochi passi da Piazza Unità. In febbraio è aperto lunedì, martedì, venerdì, sabato e domenica, 10–17, con ingresso libero; chiuso mercoledì e giovedì.\n\nCompletate con pranzo o merenda all’**Antico Caffè San Marco**, in via Cesare Battisti 18, raggiungibile a piedi. Primo e terzo giorno restano invariati.\n\nFonti:\nhttps://museoarteorientaletrieste.it/\nhttps://www.discover-trieste.it/scopri/trieste-la-citta-del-caffe/caffe-storici/antico-caffe-san-marco"
+  ],
+  "seconds": 638.3908864190001,
+  "tokens": 10112,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:triestewelcome.com cosa fare Trieste centro storico castello San Giusto Risiera San Sabba Miramare\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:trieste.it trasporti pubblici Trieste bus Miramare Risiera San Sabba oficial\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:visitfriuliveneziagiulia.it Trieste Miramare Risiera San Sabba castello San Giusto ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste turismo ufficiale cosa vedere centro storico castello San Giusto Miramare Risiera San Sabba\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste trasporto pubblico ufficiale bus Miramare linea 36 CTP\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Castello di Miramare orari febbraio sito ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Risiera di San Sabba sito ufficiale visita Triest\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-36\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://miramare.cultura.gov.it/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://risierasansabba.it/il-museo/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://castellodisangiustotrieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.triestestorica.it/it/itinerari/trieste-in-un-giorno\"}",
+    "ok": false
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://miramare.cultura.gov.it/come-raggiungerci/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://risierasansabba.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:miramare.cultura.gov.it \\\"COME RAGGIUNGERE\\\" treno autobus Miramare\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:triestecultura.it Piazza Unità Canal Grande Molo Audace Castello San Giusto\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:triestetrasporti.it linee orari February 2027 Miramare treno motonave\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-6\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:trenitalia.com stazione Miramare Trieste orari regionale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:trieste.in Piazza Unità d'Italia Canal Grande Molo Audace Trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:visitfriuliveneziagiulia.it Trieste jota prosciutto Montasio gastronomia\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:triestecultura.it Revoltella orari febbraio 2027\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.trieste.in/it/trieste/cosa-vedere\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.trieste.in/it/trieste/cosa-vedere/dettagli/molo-audace\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.trenitalia.com/it/regionale/collegamenti-regionale/trieste-e-il-castello-di-miramare.html\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste sito turistico ufficiale Comune turismo Piazza Unità Canal Grande\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste غذا jota official tourism gastronomy Friuli Venezia Giulia\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.promoturismo.fvg.it/it/11593/trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.turismofvg.it/it/enogastronomia/prodotti-tipici/jota-triestina\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it \\\"San Silvestro\\\" \\\"Arco di Riccardo\\\" San Giovanni Trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it \\\"Piazza Unità\\\" \\\"Canal Grande\\\" \\\"Molo Audace\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste San Giovanni basilica San Silvestro Arco di Riccardo sito ufficiale turismo\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Museo Revoltella Trieste orari ufficiale febbraio\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it/vivi/arte-e-cultura/itinerari San Giovanni Trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:comune.trieste.it San Silvestro Arco di Riccardo quartiere San Giovanni\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://museorevoltella.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/vivi/arte-e-cultura/trieste-multireligiosa/chiesa-evangelica-riformata-elvetica-di-san-silvestro\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/scopri/benvenuto-a-trieste/we-are-trieste/arco-di-riccardo\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://itinerari.comune.trieste.it/colledisangiusto/\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"1+1+1\", \"17-10\", \"17-8\", \"17-9\", \"19-10\", \"17-0.5\", \"19-1\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Museo d'Arte Orientale Trieste sito ufficiale orari febbraio\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Museo Joyce Trieste sito ufficiale orari apertura\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Museo Sartorio Trieste sito ufficiale orari apertura\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it caffè storici Trieste San Marco Tommaseo\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://museoarteorientaletrieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://museojoycetrieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://museosartoriotrieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/scopri/trieste-la-citta-del-caffe/caffe-storici/antico-caffe-san-marco\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/scopri/trieste-la-citta-del-caffe/caffe-storici/antico-ristorante-tommaseo\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"17-10\"]}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ },
+ {
+  "n": 18,
+  "rep": 2,
+  "answers": [
+   "Per il prossimo febbraio, 2027, sceglierei un itinerario semplice: centro storico a piedi, Miramare in autobus o treno, Risiera di San Sabba e Museo Revoltella.\n\n- **Primo giorno:** Piazza Unità d’Italia, Molo Audace, Canal Grande e Colle di San Giusto, tutto a piedi. Fate una pausa in un caffè storico.\n- **Secondo giorno:** Miramare. La linea 6 dell’autobus urbano parte da piazzale Gioberti, passa per Barcola e arriva a Grignano; in alternativa, il treno regionale ferma alla stazione di Miramare. Andate presto: in febbraio il parco è aperto dalle 8 alle 17 e il castello dalle 9 alle 19. Il parco è gratuito; l’ingresso al castello costa 15 € a persona, quindi 30 € per due.\n- **Terzo giorno:** Risiera di San Sabba la mattina, raggiungibile con gli autobus 8 e 10; in febbraio apre dalle 9 alle 17. Pomeriggio al Museo Revoltella, aperto dalle 10 alle 19 ma chiuso il martedì. Se il terzo giorno è un martedì, anticipate la visita al primo giorno.\n\nPortate giacca impermeabile e scarpe adatte: la bora può soffiare a raffiche anche molto forti. Prima di partire controllate corse e possibili variazioni negli orari ufficiali.\n\nFonti:\nhttps://www.discover-trieste.it/scopri/benvenuto-a-trieste/we-are-trieste\nhttps://miramare.cultura.gov.it/visita/\nhttps://miramare.cultura.gov.it/come-raggiungerci/\nhttps://risierasansabba.it/\nhttps://museorevoltella.it/\nhttps://tplfvg.it/it/servizi/urbani/urbano-trieste/\nhttps://www.discover-trieste.it/scopri/benvenuto-a-trieste/we-are-trieste/la-bora",
+   "**Secondo giorno, al coperto:** visitate il Museo Civico di Storia Naturale e il Museo della Guerra per la Pace Diego de Henriquez, vicini tra loro. Il biglietto cumulativo costa 7 € a persona, quindi 14 € per due.\n\nIn febbraio sono aperti da mercoledì a domenica, dalle 10 alle 17; lunedì e martedì sono chiusi. Per arrivarci senza auto, l’autobus linea 18 ferma a Musei via Cumano 22. Gli altri due giorni restano invariati.\n\nFonti:\nhttps://museostorianaturaletrieste.it/\nhttps://www.museodiegodehenriquez.it/"
+  ],
+  "seconds": 574.6647654360002,
+  "tokens": 9176,
+  "tools": [
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:trieste.travel cosa fare Trieste inverno miramare risiera san sabba official turismo\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:triestetrasporti.it Trieste bus Miramare biglietti orari linea 8\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:visittrieste.eu Trieste official tourism things to do Miramare Risiera San Sabba\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste turismo ufficiale cosa vedere castello Miramare Risiera San Sabba\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste Trasporti autobus Miramare biglietto orari sito ufficiale\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste official tourist board visit things to do public transport Miramare\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://miramare.cultura.gov.it/come-raggiungerci/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://miramare.cultura.gov.it/visita/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://risierasansabba.it/il-museo/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.triestetrasporti.it/it/trasporto-pubblico/linee-orari/linea-6\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://tplfvg.it/it/servizi/urbani/urbano-trieste/\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it piazza unità canal grande castello san giusto molo audace Trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:risierasansabba.it orari apertura febbraio visita museo Risiera San Sabba come raggiungerci autobus\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:trieste.travel OR site:discover-trieste.it Trieste caffè storici San Marco Tommaseo Lay battuto jota prosciutto\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:tplfvg.it/it/biglietti Trieste biglietto 90 minuti prezzo 2026 2027\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:trieste.it Risiera San Sabba orari apertura museo 2027\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/scopri/benvenuto-a-trieste/we-are-trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://risierasansabba.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://risierasansabba.it/domande-frequenti/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://tplfvg.it/it/biglietti/tariffebig/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://tplfvg.it/it/biglietti/convalida/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/vivi/trieste-la-citta-del-caffe/caffe-storici\"}",
+    "ok": false
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Museo Revoltella Trieste sito ufficiale orari febbraio 2027 زيارة\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it \\\"Caffè storici\\\" \\\"San Marco\\\"\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it jota brodetto prescinseugù prosciuttoSan Daniele piatti tipici\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it \\\"La bora\\\" Trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it \\\"Come muoversi a Trieste\\\" autobus\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://museorevoltella.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/scopri/benvenuto-a-trieste/we-are-trieste/la-bora\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/vivi/enogastronomia/ricette-triestine-piatti-tipici/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.discover-trieste.it/scopri/trieste-la-citta-del-caffe/caffe-storici\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"2*15\", \"17-8\", \"19-9\", \"17-9\", \"19-10\", \"17-0.5\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:museitrieste.it Museo Civico Storia Naturale Trieste orari febbraio 2027 biglietto\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:discover-trieste.it Salone degli Incanti Jack Vettriano orari 2027 Trieste\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste museo al coperto ufficiale orari febbraio Museo della Guerra per la Pace Diego de Henriquez\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:salonedegliincanti.it Jack Vettriano orari biglietti 2027\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Museo Civico di Storia Naturale Trieste sito ufficiale orari 2026\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Salone degli Incanti Trieste Jack Vettriano mostra 2026 2027 sito ufficiale orari\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Trieste musei civici orari febbraio 2027 sito Comune Museo Revoltella Risiera Storia Naturale\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://www.museodiegodehenriquez.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://museostorianaturaletrieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://salonedeglincanti.comune.trieste.it/jack-vettriano/\"}",
+    "ok": true
+   },
+   {
+    "name": "open_page",
+    "args": "{\"url\": \"https://salonedeglincanti.comune.trieste.it/\"}",
+    "ok": true
+   },
+   {
+    "name": "calcola",
+    "args": "{\"espressioni\": [\"2*7\", \"17-10\"]}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"Jack Vettriano Salone degli Incanti Trieste biglietti orari 2026 2027 CoopCulture\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:vivaticket.com Jack Vettriano Trieste Salone Incanti orari\"}",
+    "ok": true
+   },
+   {
+    "name": "web_search",
+    "args": "{\"query\": \"site:salonedeglincanti.comune.trieste.it \\\"Orari\\\" \\\"Jack Vettriano\\\"\"}",
+    "ok": true
+   }
+  ],
+  "drafts": []
+ }
+]
