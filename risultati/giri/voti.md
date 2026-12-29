@@ -1,4 +1,4 @@
-# Voti di Claude (1-5; "errori" = risposte con almeno un errore)
+# Voti di un operatore umano e di Claude, con il modello Opus (1-5; "errori" = risposte con almeno un errore)
 
 ## Giri sulle 11 domande (2 risposte ciascuna, 22 in tutto; il giro 0 ne ha una)
 | Giro | Qwen4 voto | Qwen4 errori | gpt-oss voto | gpt-oss errori | secondi medi Qwen4 / gpt-oss |

@@ -1,7 +1,7 @@
 {
  "titolo": "Mistral 5 Nano risponde meglio, Qwen4 scrive più in fretta",
  "testo": "Tra i tre modelli provati a fondo in chat, Mistral 5 Nano sbaglia meno anche senza revisore: 3 risposte su 42. Qwen4 scrive una volta e mezza più in fretta. Nelle automazioni sono pari, 57 su 60.",
- "nota": "Voti da 1 a 5 dati da Claude leggendo ogni risposta e controllando conti, codice e fonti; non è un voto alla cieca. Le domande sono poche, 21 in tutto con 2 risposte ciascuna: contano le differenze grandi. Questi voti non entrano nel punteggio della Panoramica.",
+ "nota": "Voti da 1 a 5 dati da un operatore umano e da Claude, con il modello Opus, leggendo ogni risposta e controllando conti, codice e fonti; non è un voto alla cieca. Le domande sono poche, 21 in tutto con 2 risposte ciascuna: contano le differenze grandi. Questi voti non entrano nel punteggio della Panoramica.",
  "tabelle": [
   {
    "titolo": "Confronto",
